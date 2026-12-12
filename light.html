@@ -1,0 +1,3297 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COMICS+ | Enter The World of COMICS+</title>
+  <meta name="description" content="COMICS+ is an Egyptian creative entertainment and intellectual property studio crafting original Egyptian fictional universes, superheroes, comic books, and illustrated stories." />
+
+  <!-- Google Fonts: Bebas Neue & Space Grotesk (EN) + Cairo & Tajawal (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Dynamic Favicon Slot (Populated from Official Logo) -->
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%23FFFFFF' stroke='%23121212' stroke-width='5'/%3E%3Cpath d='M22 46 A42 42 0 1 1 88 86 L96 106 L70 94 A42 42 0 0 1 22 46 Z' fill='%23E31B23' stroke='%23121212' stroke-width='4'/%3E%3Crect x='12' y='44' width='96' height='30' rx='6' transform='rotate(-8 60 59)' fill='%23FFD100' stroke='%23121212' stroke-width='4'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#E31B23',
+            brandRedDark: '#8B1D25',
+            comicYellow: '#FFD100',
+            comicYellowDark: '#D9B000',
+            inkBlack: '#F9E9D4',
+            obsidian: '#F9E9D4',
+            charcoal: '#FFFFFF',
+            charcoalDeep: '#F9E9D4',
+            papyrus: '#121212',
+            sandstone: '#8B1D25'
+          },
+          fontFamily: {
+            displayEn: ['"Bebas Neue"', 'sans-serif'],
+            sansEn: ['"Space Grotesk"', 'sans-serif'],
+            displayAr: ['"Cairo"', 'sans-serif'],
+            sansAr: ['"Tajawal"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --red: #E31B23;
+      --yellow: #FFD100;
+      --black: #121212;
+      --charcoal: #FFFFFF;
+      --deep: #F9E9D4;
+      --papyrus: #F9E9D4;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #121212;
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .font-comic-title {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    html[dir="rtl"] .font-comic-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    /* Ben-Day Halftone Pattern */
+    .halftone-bg {
+      background-image: radial-gradient(rgba(18, 18, 18, 0.09) 1.25px, transparent 1.25px);
+      background-size: 14px 14px;
+    }
+
+    .halftone-red {
+      background-image: radial-gradient(rgba(18,18,18, 0.25) 1.5px, transparent 1.5px);
+      background-size: 11px 11px;
+    }
+
+    /* Tactile Papyrus & Sandstone Grain Accent */
+    .papyrus-surface {
+      background-color: #F9E9D4;
+      color: #121212;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(18,18,18,0.03) 0px, rgba(18,18,18,0.03) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(180,145,80,0.05) 0px, rgba(180,145,80,0.05) 1px, transparent 1px, transparent 5px);
+    }
+
+    /* Architectural Egyptian Geometric Grid (Lotus & Stepped Temple Lattice) */
+    .egypt-temple-grid {
+      background-image:
+        linear-gradient(30deg, rgba(255,209,0, 0.045) 12%, transparent 12.5%, transparent 87%, rgba(255,209,0, 0.045) 87.5%, rgba(255,209,0, 0.045)),
+        linear-gradient(150deg, rgba(255,209,0, 0.045) 12%, transparent 12.5%, transparent 87%, rgba(255,209,0, 0.045) 87.5%, rgba(255,209,0, 0.045)),
+        linear-gradient(60deg, rgba(227,27,35, 0.05) 25%, transparent 25.5%, transparent 75%, rgba(227,27,35, 0.05) 75%, rgba(227,27,35, 0.05));
+      background-size: 56px 98px;
+    }
+
+    /* Subtle Hieroglyphic Frieze Divider Bar */
+    .hieroglyph-band {
+      height: 14px;
+      background-color: #F9E9D4;
+      border-top: 1px solid rgba(255,209,0, 0.35);
+      border-bottom: 1px solid rgba(255,209,0, 0.35);
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='14' viewBox='0 0 120 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFD100' stroke-opacity='0.45' stroke-width='1.1'%3E%3Ccircle cx='12' cy='7' r='3.5'/%3E%3Cpath d='M12 3.5v7M8.5 7h7'/%3E%3Cpolygon points='36,3 42,11 30,11'/%3E%3Cpath d='M56 7c3-4 9-4 12 0c-3 4-9 4-12 0z'/%3E%3Ccircle cx='62' cy='7' r='1.3' fill='%23FFD100'/%3E%3Cpath d='M84 3v8M80 5h8M80 9h8'/%3E%3Crect x='102' y='4' width='6' height='6' transform='rotate(45 105 7)'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+
+    /* Graphic Novel Angular Cuts & Comic Panel Borders */
+    .comic-panel {
+      border: 2px solid #121212;
+      box-shadow: 6px 6px 0px #121212;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    html[dir="rtl"] .comic-panel {
+      box-shadow: -6px 6px 0px #121212;
+    }
+
+    .comic-panel:hover {
+      border-color: #FFD100;
+      transform: translateY(-4px);
+      box-shadow: 8px 8px 0px #E31B23;
+    }
+
+    html[dir="rtl"] .comic-panel:hover {
+      box-shadow: -8px 8px 0px #E31B23;
+    }
+
+    /* Official Logo Aura Container — Preserves Exact Square Aspect Ratio & White Speech-Bubble Outline */
+    .official-logo-badge {
+      background: #FFFFFF;
+      border-radius: 9999px;
+      padding: 4px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 0 2px #FFD100;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .official-logo-badge img,
+    img.official-brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      position: relative;
+      background: #F9E9D4;
+      color: #121212;
+      border: 3px solid #121212;
+      box-shadow: 5px 5px 0px #121212;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 22px;
+      border-width: 14px 14px 0 0;
+      border-style: solid;
+      border-color: #121212 transparent transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      left: 24px;
+      border-width: 10px 10px 0 0;
+      border-style: solid;
+      border-color: #F9E9D4 transparent transparent transparent;
+      z-index: 1;
+    }
+
+    /* Comic Buttons */
+    .btn-comic-yellow {
+      background: #FFD100;
+      color: #121212;
+      border: 2px solid #121212;
+      box-shadow: 4px 4px 0px #121212;
+      transition: all 0.18s ease;
+    }
+
+    .btn-comic-yellow:hover {
+      background: #FFD659;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #E31B23;
+    }
+
+    .btn-comic-yellow:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #121212;
+    }
+
+    .btn-comic-red {
+      background: #E31B23;
+      color: #FFFFFF;
+      border: 2px solid #121212;
+      box-shadow: 4px 4px 0px #121212;
+      transition: all 0.18s ease;
+    }
+
+    .btn-comic-red:hover {
+      background: #EF2D29;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #FFD100;
+    }
+
+    .btn-comic-dark {
+      background: #121212;
+      color: #FFFFFF;
+      border: 2px solid #FFD100;
+      box-shadow: 4px 4px 0px #E31B23;
+      transition: all 0.18s ease;
+    }
+
+    .btn-comic-dark:hover {
+      background: #8B1D25;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #FFD100;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Entrance Keyframes */
+    @keyframes slidePanelLeft {
+      0% { opacity: 0; transform: translateX(-45px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slidePanelRight {
+      0% { opacity: 0; transform: translateX(45px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes solarPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(255,209,0, 0.45)); }
+      50% { transform: scale(1.03); filter: drop-shadow(0 0 32px rgba(227,27,35, 0.75)); }
+    }
+
+    @keyframes emberRise {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      25% { opacity: 0.9; }
+      100% { transform: translateY(-150px) scale(0.4); opacity: 0; }
+    }
+
+    .animate-panel-left {
+      animation: slidePanelLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-panel-right {
+      animation: slidePanelRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .animate-solar-logo {
+      animation: solarPulse 3.6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F9E9D4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E31B23;
+      border: 2px solid #F9E9D4;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FFD100;
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  
+    /* ===== COMIC SHAPES v2 ===== */
+    .comic-panel{border:3px solid #121212;border-radius:26px 26px 26px 6px;overflow:hidden;position:relative;box-shadow:6px 6px 0 #121212}
+    html[dir="rtl"] .comic-panel{border-radius:26px 26px 6px 26px;box-shadow:-6px 6px 0 #121212}
+    .comic-panel:hover{box-shadow:8px 8px 0 #E31B23}
+    html[dir="rtl"] .comic-panel:hover{box-shadow:-8px 8px 0 #E31B23}
+    .comic-panel::after{content:"";position:absolute;top:0;right:0;width:90px;height:90px;pointer-events:none;opacity:.32;
+      background:radial-gradient(#FFD100 24%,transparent 27%) 0 0/9px 9px;
+      -webkit-mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 68%);mask-image:radial-gradient(circle at 100% 0,#000 0,transparent 68%)}
+    html[dir="rtl"] .comic-panel::after{right:auto;left:0;-webkit-mask-image:radial-gradient(circle at 0 0,#000 0,transparent 68%);mask-image:radial-gradient(circle at 0 0,#000 0,transparent 68%)}
+    .btn-comic-yellow,.btn-comic-red,.btn-comic-dark{border-width:3px;border-radius:22px 22px 22px 4px}
+    html[dir="rtl"] .btn-comic-yellow,html[dir="rtl"] .btn-comic-red,html[dir="rtl"] .btn-comic-dark{border-radius:22px 22px 4px 22px}
+    .speech-bubble{border-radius:20px}
+    #lang-toggle-btn{border-radius:999px 999px 999px 4px}
+    html[dir="rtl"] #lang-toggle-btn{border-radius:999px 999px 4px 999px}
+    input,select,textarea{border-radius:14px}
+    span[class*="bg-brandRed"][class*="uppercase"],span[class*="bg-comicYellow"][class*="uppercase"]{
+      clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%);
+      padding-left:.95rem!important;padding-right:.95rem!important}
+    #characters,#comics,#universe,#products,#news,#about{position:relative}
+    #characters::before,#comics::before,#universe::before,#products::before,#news::before,#about::before{
+      content:"";position:absolute;top:-32px;left:50%;width:68px;height:68px;margin-left:-34px;z-index:5;pointer-events:none;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50.0,3.0 58.2,22.2 75.4,10.5 71.9,31.0 92.8,30.5 78.7,45.9 96.5,56.7 76.4,62.0 85.5,80.8 65.7,74.4 63.2,95.1 50.0,79.0 36.8,95.1 34.3,74.4 14.5,80.8 23.6,62.0 3.5,56.7 21.3,45.9 7.2,30.5 28.1,31.0 24.6,10.5 41.8,22.2' fill='%23FFD100' stroke='%23121212' stroke-width='4' stroke-linejoin='round'/%3E%3Cpolygon points='50.0,20.0 55.4,31.8 66.2,24.8 64.4,37.6 77.3,37.5 68.8,47.3 79.7,54.3 67.3,57.9 72.7,69.6 60.3,66.0 58.5,78.8 50.0,69.0 41.5,78.8 39.7,66.0 27.3,69.6 32.7,57.9 20.3,54.3 31.2,47.3 22.7,37.5 35.6,37.6 33.8,24.8 44.6,31.8' fill='%23E31B23' stroke='%23121212' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M54 28 L40 54 L50 54 L44 74 L62 46 L52 46 Z' fill='%23FFD100' stroke='%23121212' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-8deg)}
+
+    /* ===== LIGHT THEME (palette: #E31B23 #FFD100 #F9E9D4 #121212 #8B1D25) ===== */
+    body{background:#F9E9D4!important;color:#121212!important}
+    .bg-black\/95,.bg-black\/85,.bg-black\/80{background-color:rgba(249,233,212,.94)!important}
+    .text-white,.text-white\/95,.text-white\/90{color:#121212!important}
+    .text-gray-200,.text-gray-300,.text-gray-400,.text-gray-500{color:rgba(18,18,18,.78)!important}
+    .text-inkBlack{color:#121212!important}
+    .text-comicYellow{color:#8B1D25!important}
+    .font-comic-title.text-comicYellow{color:#E31B23!important}
+    .border-inkBlack,.border-white,.border-white\/10,.border-white\/15,.border-white\/20,.border-white\/25{border-color:rgba(18,18,18,.55)!important}
+    .border-inkBlack,.border-white{border-color:#121212!important}
+    .border-comicYellow,.border-comicYellow\/40,.border-comicYellow\/45,.border-comicYellow\/50{border-color:#121212!important}
+    .bg-brandRed,.bg-brandRed .text-white,.bg-brandRed.text-white,.btn-comic-red,.btn-comic-red *,.btn-comic-dark,.btn-comic-dark *{color:#FFFFFF!important}
+    .bg-brandRed .text-comicYellow,.bg-brandRed.text-comicYellow,.btn-comic-dark .text-comicYellow,.btn-comic-dark.text-comicYellow,.btn-comic-red .text-comicYellow{color:#FFD100!important}
+    .bg-comicYellow,.bg-comicYellow *{color:#121212!important}
+    .hieroglyph-band{background-color:#E31B23!important;border-color:#121212!important}
+    .comic-panel,.bg-charcoal{border-color:#121212}
+    .papyrus-surface{background-color:#FFFFFF}
+    ::selection{background:#FFD100;color:#121212}
+</style>
+</head>
+<body class="bg-inkBlack text-white selection:bg-comicYellow selection:text-inkBlack">
+
+  <!-- ===================================================================== -->
+  <!-- CINEMATIC LOADING CURTAIN WITH OFFICIAL COMICS+ LOGO                  -->
+  <!-- ===================================================================== -->
+  <div id="loading-curtain" class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center egypt-temple-grid transition-opacity duration-500">
+    <!-- Subtle Solar Rays Behind Official Logo -->
+    <div class="absolute w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-brandRed/30 via-comicYellow/20 to-transparent blur-2xl pointer-events-none"></div>
+
+    <div class="relative flex flex-col items-center px-6 text-center">
+      <!-- Official Logo Container (Preserves Exact Aspect Ratio & Colors) -->
+      <div class="w-44 h-44 sm:w-52 sm:h-52 official-logo-badge p-2.5 mb-6 animate-solar-logo">
+        <img src="logo.png" alt="COMICS+ Official Logo" class="official-brand-logo w-full h-full object-contain" />
+      </div>
+
+      <div class="w-60 h-2 bg-charcoal border border-comicYellow/40 overflow-hidden">
+        <div id="loader-bar" class="h-full bg-comicYellow transition-all duration-700 ease-out" style="width: 18%"></div>
+      </div>
+
+      <p class="mt-3 text-xs tracking-[0.25em] uppercase text-comicYellow font-extrabold" id="loader-caption">
+        ENTER THE WORLD OF COMICS+
+      </p>
+      <p class="mt-1 text-[11px] text-sandstone font-bold">
+        عالم مصري أصيل من القصص المصورة والأبطال
+      </p>
+
+      <button onclick="dismissLoader()" class="mt-5 text-[11px] uppercase tracking-widest text-gray-400 hover:text-white underline">
+        Skip Intro
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[90] max-w-sm pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-comicYellow text-inkBlack border-2 border-inkBlack shadow-[5px_5px_0px_#E31B23] px-4 py-3 flex items-center gap-3">
+      <span class="inline-block w-3 h-3 bg-brandRed rotate-45 shrink-0"></span>
+      <p id="toast-message" class="text-sm font-bold"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP NAVIGATION BAR (WITH OFFICIAL COMICS+ LOGO)                -->
+  <!-- ===================================================================== -->
+  <header id="main-navbar" class="sticky top-0 z-50 bg-inkBlack/95 backdrop-blur-md border-b-2 border-brandRed transition-all">
+    <!-- Top Micro-Bar: Studio Identity & CMS Trigger -->
+    <div class="bg-charcoalDeep border-b border-white/10 px-4 py-1.5 text-xs hidden md:block">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3 text-sandstone">
+          <span class="inline-block px-2 py-0.5 bg-brandRed text-white font-extrabold uppercase tracking-wider text-[10px]">EGYPT • مصر</span>
+          <span data-i18n="topBarTagline">ENTER THE WORLD OF COMICS+ — AN ORIGINAL EGYPTIAN COMIC BOOK UNIVERSE</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="openCmsDrawer()" class="flex items-center gap-1.5 text-comicYellow hover:text-white font-bold uppercase tracking-wider text-[11px] transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+            <span data-i18n="cmsButton">Studio CMS & Artwork Upload</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Nav Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Official Brand Logo (Unaltered Square Ratio in Crisp Circular Aura) -->
+      <a href="#home" onclick="navigateToSection('home')" class="flex items-center gap-3 shrink-0 focus:outline-none group" aria-label="COMICS+ Home">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 official-logo-badge transition-transform duration-200 group-hover:scale-105">
+          <img src="logo.png" alt="COMICS+ Official Logo" class="official-brand-logo" />
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-comic-title text-xl sm:text-2xl tracking-wider text-white">COMICS<span class="text-comicYellow">+</span></span>
+          <span class="text-[10px] font-bold tracking-[0.18em] text-sandstone uppercase">كوميكس+ • EGYPT</span>
+        </div>
+      </a>
+
+      <!-- Desktop 8-Section Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1">
+        <a href="#home" onclick="navigateToSection('home')" data-nav="home" class="nav-link px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:text-comicYellow transition" data-i18n="navHome">Home</a>
+        <a href="#about" onclick="navigateToSection('about')" data-nav="about" class="nav-link px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-comicYellow transition" data-i18n="navAbout">About Comics+</a>
+        <a href="#universe" onclick="navigateToSection('universe')" data-nav="universe" class="nav-link px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-comicYellow transition" data-i18n="navUniverse">Our Universe</a>
+        <a href="#characters" onclick="navigateToSection('characters')" data-nav="characters" class="nav-link px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-comicYellow transition" data-i18n="navCharacters">Characters</a>
+        <a href="#comics" onclick="navigateToSection('comics')" data-nav="comics" class="nav-link px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-comicYellow transition" data-i18n="navComics">Comic Issues</a>
+        <a href="#products" onclick="navigateToSection('products')" data-nav="products" class="nav-link px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-comicYellow transition" data-i18n="navProducts">Our Products</a>
+        <a href="#news" onclick="navigateToSection('news')" data-nav="news" class="nav-link px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-comicYellow transition" data-i18n="navNews">News & Updates</a>
+        <a href="#contact" onclick="navigateToSection('contact')" data-nav="contact" class="nav-link px-2.5 py-2 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-comicYellow transition" data-i18n="navContact">Contact Us</a>
+      </nav>
+
+      <!-- Right Actions: Language Switch + Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <!-- Bilingual EN / AR Switch -->
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-charcoal border-2 border-comicYellow text-comicYellow hover:bg-comicYellow hover:text-inkBlack font-bold text-xs uppercase tracking-wider transition flex items-center gap-1.5" aria-label="Switch Language">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+          <span id="lang-toggle-label">عربي</span>
+        </button>
+
+        <!-- Studio CMS Quick Button on Tablet/Mobile -->
+        <button onclick="openCmsDrawer()" class="xl:hidden p-2 bg-charcoal border border-white/20 text-comicYellow hover:border-comicYellow" title="Studio CMS & Artwork Upload">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        </button>
+
+        <!-- Mobile Menu Hamburger -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden p-2 bg-brandRed text-white border-2 border-white focus:outline-none" aria-label="Open Navigation Menu">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer (Includes Official Logo) -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden bg-charcoalDeep border-t-2 border-comicYellow px-4 py-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 official-logo-badge">
+            <img src="logo.png" alt="COMICS+ Official Logo" class="official-brand-logo" />
+          </div>
+          <div>
+            <div class="font-comic-title text-lg text-comicYellow">COMICS+ EGYPT</div>
+            <div class="text-[11px] text-gray-400">Original Egyptian Comic Universe</div>
+          </div>
+        </div>
+        <button onclick="toggleMobileMenu(); openCmsDrawer();" class="px-3 py-1.5 bg-comicYellow text-inkBlack font-bold text-xs uppercase" data-i18n="cmsButton">Studio CMS</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <a href="#home" onclick="navigateToSection('home'); toggleMobileMenu()" class="block px-4 py-3 bg-charcoal border-l-4 border-brandRed font-bold uppercase text-sm text-white hover:text-comicYellow" data-i18n="navHome">Home</a>
+        <a href="#about" onclick="navigateToSection('about'); toggleMobileMenu()" class="block px-4 py-3 bg-charcoal border-l-4 border-transparent hover:border-comicYellow font-bold uppercase text-sm text-gray-200" data-i18n="navAbout">About Comics+</a>
+        <a href="#universe" onclick="navigateToSection('universe'); toggleMobileMenu()" class="block px-4 py-3 bg-charcoal border-l-4 border-transparent hover:border-comicYellow font-bold uppercase text-sm text-gray-200" data-i18n="navUniverse">Our Universe</a>
+        <a href="#characters" onclick="navigateToSection('characters'); toggleMobileMenu()" class="block px-4 py-3 bg-charcoal border-l-4 border-transparent hover:border-comicYellow font-bold uppercase text-sm text-gray-200" data-i18n="navCharacters">Characters</a>
+        <a href="#comics" onclick="navigateToSection('comics'); toggleMobileMenu()" class="block px-4 py-3 bg-charcoal border-l-4 border-transparent hover:border-comicYellow font-bold uppercase text-sm text-gray-200" data-i18n="navComics">Comic Issues</a>
+        <a href="#products" onclick="navigateToSection('products'); toggleMobileMenu()" class="block px-4 py-3 bg-charcoal border-l-4 border-transparent hover:border-comicYellow font-bold uppercase text-sm text-gray-200" data-i18n="navProducts">Our Products</a>
+        <a href="#news" onclick="navigateToSection('news'); toggleMobileMenu()" class="block px-4 py-3 bg-charcoal border-l-4 border-transparent hover:border-comicYellow font-bold uppercase text-sm text-gray-200" data-i18n="navNews">News & Updates</a>
+        <a href="#contact" onclick="navigateToSection('contact'); toggleMobileMenu()" class="block px-4 py-3 bg-charcoal border-l-4 border-transparent hover:border-comicYellow font-bold uppercase text-sm text-gray-200" data-i18n="navContact">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- DEDICATED SUB-PAGE VIEW: CHARACTER PROFILE PAGE                       -->
+  <!-- ===================================================================== -->
+  <section id="character-profile-view" class="hidden min-h-screen bg-charcoalDeep relative overflow-hidden pb-20">
+    <div id="character-profile-content"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- DEDICATED SUB-PAGE VIEW: COMIC ISSUE DETAILS PAGE                     -->
+  <!-- ===================================================================== -->
+  <section id="issue-details-view" class="hidden min-h-screen bg-charcoalDeep relative overflow-hidden pb-20">
+    <div id="issue-details-content"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN EXPERIENCE VIEW (ALL 8 SECTIONS)                                 -->
+  <!-- ===================================================================== -->
+  <main id="main-experience">
+
+    <!-- 1. HOMEPAGE — CINEMATIC EGYPTIAN HERO SECTION -->
+    <section id="home" class="relative min-h-[92vh] flex items-center overflow-hidden bg-gradient-to-br from-brandRedDark via-inkBlack to-obsidian border-b-4 border-comicYellow">
+      <!-- Layered Egyptian Temple Lattice & Ben-Day Textures -->
+      <div class="absolute inset-0 halftone-bg opacity-70 pointer-events-none"></div>
+      <div class="absolute inset-0 egypt-temple-grid pointer-events-none"></div>
+      <div class="absolute -top-32 -left-32 w-[540px] h-[540px] rounded-full bg-brandRed/35 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-comicYellow/15 blur-3xl pointer-events-none"></div>
+
+      <!-- Subtle Animated Golden Sand & Solar Embers -->
+      <div id="hero-particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+      <!-- Authentic Cairo & Giza Horizon Silhouette (Minarets, Citadel Domes, Nile Bridge & Pyramids) -->
+      <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-48 text-obsidian/90 pointer-events-none" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,200 L0,162 L75,162 L75,125 L115,125 L115,150 L175,150 L175,105 L192,72 L209,105 L209,138 L280,138 L365,58 L450,138 L485,138 L585,34 L685,138 L745,138 L810,75 L875,138 L925,138 L938,48 L951,138 L1015,138 L1015,102 L1085,102 L1085,142 L1160,142 L1160,88 L1190,64 L1220,88 L1220,138 L1315,138 L1315,112 L1395,112 L1395,148 L1440,148 L1440,200 Z"/>
+      </svg>
+
+      <!-- Main Hero Grid -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Story, Official Logo Crest & Headline Column -->
+        <div class="lg:col-span-7 space-y-6 animate-panel-left">
+          <!-- Official Logo Crest + Studio Tag + Speech Bubble -->
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 official-logo-badge shrink-0 animate-float">
+              <img src="logo.png" alt="COMICS+ Official Logo" class="official-brand-logo" />
+            </div>
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 bg-comicYellow text-inkBlack font-extrabold text-xs uppercase tracking-[0.18em] border-2 border-inkBlack shadow-[3px_3px_0px_#121212]" data-i18n="heroEyebrow">
+                ENTER THE WORLD OF COMICS+
+              </span>
+              <div class="speech-bubble px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider w-fit" data-i18n="heroBubble1">
+                "AN ORIGINAL EGYPTIAN UNIVERSE AWAKENS!"
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Cinematic Headline -->
+          <h1 class="font-comic-title text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.95] text-white drop-shadow-[4px_4px_0px_#121212]">
+            <span class="block" data-i18n="heroHeadlineLine1">YOUR NEXT FAVORITE</span>
+            <span class="block text-comicYellow" data-i18n="heroHeadlineLine2">UNIVERSE STARTS HERE.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-papyrus/90 max-w-2xl leading-relaxed font-medium" data-i18n="heroSubtitle">
+            An original Egyptian comic book and entertainment universe—forging unforgettable heroes, ancient temple mysteries, and contemporary Cairo storytelling with world-class graphic-novel artistry.
+          </p>
+
+          <!-- Primary Dual Calls-To-Action -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#universe" onclick="navigateToSection('universe')" class="btn-comic-yellow px-7 py-4 font-comic-title text-2xl tracking-wider uppercase inline-flex items-center gap-3">
+              <span data-i18n="ctaExploreUniverse">EXPLORE OUR UNIVERSE</span>
+              <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#comics" onclick="navigateToSection('comics')" class="btn-comic-red px-7 py-4 font-comic-title text-2xl tracking-wider uppercase inline-flex items-center gap-3">
+              <span data-i18n="ctaDiscoverComics">DISCOVER OUR COMICS</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </a>
+          </div>
+
+          <!-- Comic Panel Strip Quick Stats -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl">
+            <a href="#universe" class="bg-inkBlack/90 border-2 border-sandstone/30 hover:border-comicYellow p-3 transition group">
+              <div class="font-comic-title text-2xl sm:text-3xl text-comicYellow group-hover:translate-x-1 transition-transform" id="stat-universes">03</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-papyrus font-bold" data-i18n="statWorlds">Egyptian Worlds</div>
+            </a>
+            <a href="#characters" class="bg-inkBlack/90 border-2 border-sandstone/30 hover:border-comicYellow p-3 transition group">
+              <div class="font-comic-title text-2xl sm:text-3xl text-brandRed group-hover:translate-x-1 transition-transform" id="stat-characters">04</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-papyrus font-bold" data-i18n="statHeroes">Original Heroes</div>
+            </a>
+            <a href="#comics" class="bg-inkBlack/90 border-2 border-sandstone/30 hover:border-comicYellow p-3 transition group">
+              <div class="font-comic-title text-2xl sm:text-3xl text-white group-hover:translate-x-1 transition-transform" id="stat-issues">04</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-wider text-papyrus font-bold" data-i18n="statIssues">Comic Issues</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Centerpiece: Original Egyptian Graphic-Novel Showcase -->
+        <div class="lg:col-span-5 relative animate-panel-right" id="hero-parallax-stage">
+          <div class="relative mx-auto max-w-md lg:max-w-none">
+            <!-- Floating Comic Issue Tag Top-Left -->
+            <div class="hidden sm:block absolute -top-5 -left-6 z-20 papyrus-surface border-2 border-inkBlack shadow-[5px_5px_0px_#E31B23] px-3.5 py-2 -rotate-2 animate-float">
+              <div class="text-[10px] font-black uppercase tracking-widest text-brandRed">COMICS+ EGYPT • ORIGINAL IP</div>
+              <div class="font-comic-title text-lg leading-none text-inkBlack" data-i18n="heroFloatingTag">CHRONICLES OF THE NILE & CAIRO</div>
+            </div>
+
+            <!-- Main Comic Frame -->
+            <div class="relative bg-charcoalDeep border-4 border-white shadow-[12px_12px_0px_#E31B23] overflow-hidden">
+              <!-- Top Comic Caption Bar with Official Mini Logo -->
+              <div class="bg-comicYellow text-inkBlack px-3.5 py-1.5 border-b-2 border-inkBlack flex items-center justify-between text-xs font-extrabold uppercase tracking-wider">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 official-logo-badge !p-[1px] !shadow-none">
+                    <img src="logo.png" alt="COMICS+" class="official-brand-logo" />
+                  </span>
+                  <span>ORIGINAL EGYPTIAN UNIVERSE</span>
+                </div>
+                <span>EGYPT // 01</span>
+              </div>
+
+              <!-- Custom Original Egyptian Centerpiece Illustration -->
+              <div id="hero-centerpiece-art" class="w-full aspect-[4/4.3] bg-gradient-to-b from-brandRed/30 via-inkBlack to-charcoalDeep"></div>
+
+              <!-- Bottom Dynamic Caption Strip -->
+              <div class="bg-inkBlack border-t-2 border-white/20 p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest text-comicYellow font-bold block" data-i18n="heroArtCaptionLabel">ORIGINAL ART DIRECTION</span>
+                  <span class="text-xs sm:text-sm font-bold text-white" data-i18n="heroArtCaptionTitle">Born From Egyptian Heritage & Modern Cairo</span>
+                </div>
+                <a href="#characters" class="px-3 py-1.5 bg-brandRed hover:bg-comicYellow hover:text-inkBlack text-white text-xs font-extrabold uppercase transition shrink-0" data-i18n="meetHeroesMini">
+                  Character Slots →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIEROGLYPHIC FRIEZE TRANSITION DIVIDER -->
+    <div class="hieroglyph-band" aria-hidden="true"></div>
+
+    <!-- 2. ABOUT US — THE STORY BEHIND COMICS+ -->
+    <section id="about" class="py-20 sm:py-28 bg-charcoalDeep relative border-b-2 border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <!-- Section Header with Official Logo Emblem -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-on-scroll">
+          <div class="flex items-start sm:items-center gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 official-logo-badge shrink-0">
+              <img src="logo.png" alt="COMICS+ Official Logo" class="official-brand-logo" />
+            </div>
+            <div>
+              <div class="inline-block px-3 py-1 bg-brandRed text-white text-xs font-extrabold uppercase tracking-[0.2em] mb-2" data-i18n="aboutBadge">
+                OUR ORIGIN & IDENTITY
+              </div>
+              <h2 class="font-comic-title text-4xl sm:text-6xl text-white leading-none">
+                <span data-i18n="aboutTitle1">THE STORY BEHIND</span>
+                <span class="text-comicYellow"> COMICS+</span>
+              </h2>
+            </div>
+          </div>
+          <p class="text-papyrus/85 max-w-xl text-sm sm:text-base leading-relaxed" data-i18n="aboutLead">
+            COMICS+ is an Egyptian creative entertainment and intellectual property studio building an original universe of stories—crafted from Egypt's living heritage, mythology, and contemporary urban pulse.
+          </p>
+        </div>
+
+        <!-- Comic-Strip Multi-Panel Storytelling Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Panel 01: Large Feature Panel -->
+          <article class="md:col-span-7 bg-charcoal comic-panel p-6 sm:p-8 relative overflow-hidden reveal-on-scroll">
+            <div class="absolute top-0 right-0 bg-comicYellow text-inkBlack font-comic-title text-xl px-4 py-1 border-b-2 border-l-2 border-inkBlack">
+              PANEL 01
+            </div>
+            <div class="w-12 h-12 bg-brandRed border-2 border-comicYellow flex items-center justify-center mb-5">
+              <!-- Winged Solar Scarab / Ankh-Inspired Egyptian Motif -->
+              <svg class="w-7 h-7 text-comicYellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="7" r="3.5" fill="currentColor"/>
+                <path d="M12 10.5v9M8 14h8M3 9c3 0 5 2 6 4M21 9c-3 0-5 2-6 4"/>
+              </svg>
+            </div>
+            <h3 class="font-comic-title text-3xl sm:text-4xl text-comicYellow mb-3" data-i18n="aboutP1Title">
+              ORIGINAL EGYPTIAN HEROES & LIVING HERITAGE
+            </h3>
+            <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-5" data-i18n="aboutP1Desc">
+              We do not imitate foreign superheroes. COMICS+ builds original Egyptian heroes and characters shaped by pharaonic legends, sacred symbols, Egyptian folklore, and the humor, courage, and spirit of everyday Egyptian streets.
+            </p>
+            <div class="papyrus-surface border-l-4 border-brandRed p-4 text-xs sm:text-sm font-bold" data-i18n="aboutP1Quote">
+              "An unmistakably Egyptian creative universe—authentic to our roots, competitive on the world stage."
+            </div>
+          </article>
+
+          <!-- Panel 02 -->
+          <article class="md:col-span-5 bg-brandRed comic-panel p-6 sm:p-8 relative overflow-hidden halftone-red reveal-on-scroll">
+            <div class="absolute top-0 right-0 bg-inkBlack text-comicYellow font-comic-title text-xl px-4 py-1 border-b-2 border-l-2 border-white">
+              PANEL 02
+            </div>
+            <div class="w-12 h-12 bg-inkBlack border-2 border-comicYellow flex items-center justify-center mb-5">
+              <svg class="w-7 h-7 text-comicYellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polygon points="12,3 21,19 3,19"/>
+                <circle cx="12" cy="13" r="2.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="font-comic-title text-3xl sm:text-4xl text-white mb-3" data-i18n="aboutP2Title">
+              INTERCONNECTED EGYPTIAN WORLDS
+            </h3>
+            <p class="text-white/95 text-sm sm:text-base leading-relaxed" data-i18n="aboutP2Desc">
+              From hidden temple sanctuaries beneath Upper Egypt to futuristic Cairo skylines and desert anomalies, every story expands a cohesive, deeply researched universe.
+            </p>
+          </article>
+
+          <!-- Panel 03 -->
+          <article class="md:col-span-5 bg-charcoal comic-panel p-6 sm:p-8 relative overflow-hidden reveal-on-scroll">
+            <div class="absolute top-0 right-0 bg-comicYellow text-inkBlack font-comic-title text-xl px-4 py-1 border-b-2 border-l-2 border-inkBlack">
+              PANEL 03
+            </div>
+            <h3 class="font-comic-title text-3xl text-comicYellow mb-3" data-i18n="aboutP3Title">
+              COMIC BOOKS & ILLUSTRATED STORIES
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed" data-i18n="aboutP3Desc">
+              Serialized comic issues and graphic novels crafted with bold ink work, papyrus-inspired warmth, dramatic desert and night lighting, and compelling Arabic and English storytelling.
+            </p>
+          </article>
+
+          <!-- Panel 04: Transmedia IP Expansion -->
+          <article class="md:col-span-7 bg-inkBlack comic-panel p-6 sm:p-8 relative overflow-hidden reveal-on-scroll">
+            <div class="absolute top-0 right-0 bg-brandRed text-white font-comic-title text-xl px-4 py-1 border-b-2 border-l-2 border-white">
+              PANEL 04 • IP UNIVERSE
+            </div>
+            <h3 class="font-comic-title text-3xl text-white mb-3" data-i18n="aboutP4Title">
+              BEYOND THE PAGE: ANIMATION, FILM, GAMES & MERCH
+            </h3>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-5" data-i18n="aboutP4Desc">
+              Every character and world in COMICS+ is engineered as original Egyptian intellectual property ready to expand into animated series, cinema, video games, and official collectibles.
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/10">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 bg-charcoal border border-comicYellow/40 text-comicYellow text-xs font-bold uppercase">Comics</span>
+                <span class="px-2.5 py-1 bg-charcoal border border-comicYellow/40 text-comicYellow text-xs font-bold uppercase">Animation</span>
+                <span class="px-2.5 py-1 bg-charcoal border border-comicYellow/40 text-comicYellow text-xs font-bold uppercase">Film & Series</span>
+                <span class="px-2.5 py-1 bg-charcoal border border-comicYellow/40 text-comicYellow text-xs font-bold uppercase">Games & Merch</span>
+              </div>
+              <a href="#contact" onclick="selectContactTab('partnership')" class="text-xs font-extrabold uppercase tracking-wider text-comicYellow hover:underline" data-i18n="aboutPartnerCta">
+                Partner With Us →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="hieroglyph-band" aria-hidden="true"></div>
+
+    <!-- 3. OUR UNIVERSE — EGYPTIAN VISUAL ENVIRONMENTS & WORLD SELECTOR -->
+    <section id="universe" class="py-20 sm:py-28 bg-inkBlack relative egypt-temple-grid border-b-2 border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+          <div>
+            <div class="inline-block px-3 py-1 bg-comicYellow text-inkBlack text-xs font-extrabold uppercase tracking-[0.2em] mb-3" data-i18n="universeBadge">
+              EGYPTIAN ENVIRONMENTS & WORLDS
+            </div>
+            <h2 class="font-comic-title text-4xl sm:text-6xl text-white leading-none">
+              <span data-i18n="universeTitle1">EXPLORE OUR</span>
+              <span class="text-comicYellow" data-i18n="universeTitle2"> UNIVERSES</span>
+            </h2>
+          </div>
+          <p class="text-papyrus/85 max-w-xl text-sm sm:text-base" data-i18n="universeLead">
+            Switch between distinct Egyptian story atmospheres—from ancient temple mysteries and desert archaeology to vibrant modern Cairo nights. All titles are editable slots ready for official deployment.
+          </p>
+        </div>
+
+        <!-- Featured Widescreen Universe Stage -->
+        <div id="featured-universe-stage" class="mb-10 reveal-on-scroll"></div>
+
+        <!-- Universe Selector Cards Grid -->
+        <div id="universes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll"></div>
+      </div>
+    </section>
+
+    <div class="hieroglyph-band" aria-hidden="true"></div>
+
+    <!-- 4. CHARACTERS — ORIGINAL EGYPTIAN HEROES & ARTWORK UPLOAD SLOTS -->
+    <section id="characters" class="py-20 sm:py-28 bg-charcoalDeep relative border-b-2 border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <!-- Section Header + Filter Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+          <div>
+            <div class="inline-block px-3 py-1 bg-brandRed text-white text-xs font-extrabold uppercase tracking-[0.2em] mb-3" data-i18n="charsBadge">
+              ORIGINAL EGYPTIAN CHARACTER ROSTER
+            </div>
+            <h2 class="font-comic-title text-4xl sm:text-6xl text-white leading-none">
+              <span data-i18n="charsTitle1">MEET OUR</span>
+              <span class="text-comicYellow" data-i18n="charsTitle2"> HEROES</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-sandstone mt-2" data-i18n="charsUploadHint">
+              Dedicated character artwork slots: click "Upload Artwork" on any card or open Studio CMS to place your official character illustrations.
+            </p>
+          </div>
+
+          <!-- Universe & Category Filters -->
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="char-filter-universe" onchange="renderCharacters()" class="bg-charcoal border-2 border-white/25 focus:border-comicYellow text-white text-xs font-bold uppercase px-3.5 py-2.5 outline-none">
+              <option value="ALL" data-i18n="filterAllUniverses">All Universes</option>
+            </select>
+            <select id="char-filter-category" onchange="renderCharacters()" class="bg-charcoal border-2 border-white/25 focus:border-comicYellow text-white text-xs font-bold uppercase px-3.5 py-2.5 outline-none">
+              <option value="ALL" data-i18n="filterAllCategories">All Categories</option>
+            </select>
+            <button onclick="resetCharacterFilters()" class="px-3 py-2.5 bg-inkBlack border border-white/20 hover:border-comicYellow text-xs text-gray-300 uppercase font-bold">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Hidden File Input for Direct Character Artwork Replacement -->
+        <input type="file" id="direct-char-art-input" accept="image/*" class="hidden" onchange="handleDirectCharArtUpload(event)" />
+
+        <!-- Character Gallery Grid (Reusable Template System) -->
+        <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <div class="hieroglyph-band" aria-hidden="true"></div>
+
+    <!-- 5. COMIC ISSUES — EGYPTIAN COMIC COLLECTION & COVER SLOTS -->
+    <section id="comics" class="py-20 sm:py-28 bg-inkBlack relative halftone-bg border-b-2 border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+          <div>
+            <div class="inline-block px-3 py-1 bg-comicYellow text-inkBlack text-xs font-extrabold uppercase tracking-[0.2em] mb-3" data-i18n="comicsBadge">
+              EGYPTIAN COMIC BOOK COLLECTION
+            </div>
+            <h2 class="font-comic-title text-4xl sm:text-6xl text-white leading-none">
+              <span data-i18n="comicsTitle1">EXPLORE OUR</span>
+              <span class="text-comicYellow" data-i18n="comicsTitle2"> PUBLICATIONS</span>
+            </h2>
+          </div>
+          <p class="text-papyrus/85 max-w-lg text-sm sm:text-base" data-i18n="comicsLead">
+            Browse original COMICS+ publications. Each cover slot supports official cover artwork upload, issue metadata, story synopsis, and interactive online reading.
+          </p>
+        </div>
+
+        <!-- Hidden File Input for Direct Comic Cover Upload -->
+        <input type="file" id="direct-comic-cover-input" accept="image/*" class="hidden" onchange="handleDirectComicCoverUpload(event)" />
+
+        <!-- Comprehensive Publication Filters Bar -->
+        <div class="bg-charcoal border-2 border-white/15 p-4 mb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 reveal-on-scroll">
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-comicYellow font-bold mb-1" data-i18n="filterUniverseLabel">Universe</label>
+            <select id="comic-filter-universe" onchange="renderComics()" class="w-full bg-inkBlack border border-white/25 focus:border-comicYellow text-white text-xs font-bold px-3 py-2 outline-none">
+              <option value="ALL">All Universes</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-comicYellow font-bold mb-1" data-i18n="filterCharacterLabel">Character</label>
+            <select id="comic-filter-character" onchange="renderComics()" class="w-full bg-inkBlack border border-white/25 focus:border-comicYellow text-white text-xs font-bold px-3 py-2 outline-none">
+              <option value="ALL">All Characters</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-comicYellow font-bold mb-1" data-i18n="filterGenreLabel">Genre</label>
+            <select id="comic-filter-genre" onchange="renderComics()" class="w-full bg-inkBlack border border-white/25 focus:border-comicYellow text-white text-xs font-bold px-3 py-2 outline-none">
+              <option value="ALL">All Genres</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-comicYellow font-bold mb-1" data-i18n="filterIssueNumLabel">Issue Number</label>
+            <select id="comic-filter-number" onchange="renderComics()" class="w-full bg-inkBlack border border-white/25 focus:border-comicYellow text-white text-xs font-bold px-3 py-2 outline-none">
+              <option value="ALL">All Issues</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-comicYellow font-bold mb-1" data-i18n="filterSortLabel">Sort By</label>
+            <select id="comic-sort" onchange="renderComics()" class="w-full bg-inkBlack border border-white/25 focus:border-comicYellow text-white text-xs font-bold px-3 py-2 outline-none">
+              <option value="NEWEST">Newest Releases</option>
+              <option value="ISSUE_ASC">Issue # (Low to High)</option>
+              <option value="ISSUE_DESC">Issue # (High to Low)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dynamic Comic Books Grid -->
+        <div id="comics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+      </div>
+    </section>
+
+    <div class="hieroglyph-band" aria-hidden="true"></div>
+
+    <!-- 6. PRODUCTS & MERCHANDISE (FUTURE STOREFRONT READY) -->
+    <section id="products" class="py-20 sm:py-28 bg-charcoalDeep relative border-b-2 border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+          <div>
+            <div class="inline-block px-3 py-1 bg-brandRed text-white text-xs font-extrabold uppercase tracking-[0.2em] mb-3" data-i18n="productsBadge">
+              OFFICIAL MERCHANDISE VAULT
+            </div>
+            <h2 class="font-comic-title text-4xl sm:text-6xl text-white leading-none">
+              <span data-i18n="productsTitle1">OUR</span>
+              <span class="text-comicYellow" data-i18n="productsTitle2"> PRODUCTS</span>
+            </h2>
+          </div>
+          <p class="text-papyrus/85 max-w-lg text-sm sm:text-base" data-i18n="productsLead">
+            Preview upcoming COMICS+ collectibles, apparel, and limited Egyptian art editions. Official pricing and storefront checkout will launch alongside our debut releases.
+          </p>
+        </div>
+
+        <!-- Product Category Tabs -->
+        <div id="product-category-tabs" class="flex flex-wrap gap-2 mb-8 reveal-on-scroll"></div>
+
+        <!-- Products Grid (Placeholder Slots - Zero Fake Prices) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 7. NEWS & UPDATES -->
+    <section id="news" class="py-20 sm:py-28 bg-inkBlack relative halftone-bg border-b-2 border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+          <div>
+            <div class="inline-block px-3 py-1 bg-comicYellow text-inkBlack text-xs font-extrabold uppercase tracking-[0.2em] mb-3" data-i18n="newsBadge">
+              STUDIO DISPATCHES
+            </div>
+            <h2 class="font-comic-title text-4xl sm:text-6xl text-white leading-none">
+              <span data-i18n="newsTitle1">NEWS &</span>
+              <span class="text-comicYellow" data-i18n="newsTitle2"> UPDATES</span>
+            </h2>
+          </div>
+          <p class="text-papyrus/85 max-w-lg text-sm sm:text-base" data-i18n="newsLead">
+            Announcements from the COMICS+ Cairo studio: new Egyptian comic releases, character reveals, behind-the-scenes art, and exhibitions.
+          </p>
+        </div>
+
+        <!-- Editorial News Grid -->
+        <div id="news-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT & COMMUNITY -->
+    <section id="contact" class="py-20 sm:py-28 bg-gradient-to-b from-charcoalDeep via-inkBlack to-brandRedDark/40 relative overflow-hidden">
+      <div class="absolute inset-0 egypt-temple-grid pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <!-- Bold Closing Banner -->
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
+          <div class="inline-block px-4 py-1 bg-comicYellow text-inkBlack text-xs font-black uppercase tracking-[0.22em] mb-4 border-2 border-inkBlack" data-i18n="contactBadge">
+            JOIN THE COMICS+ COMMUNITY
+          </div>
+          <h2 class="font-comic-title text-5xl sm:text-7xl text-white leading-none mb-4" data-i18n="contactHeadline">
+            THE STORY DOESN'T END HERE.
+          </h2>
+          <p class="text-papyrus/90 text-base sm:text-lg" data-i18n="contactSub">
+            Whether you are a comic reader, Egyptian illustrator, writer, media partner, or investor—connect with our Cairo studio and help shape the future of Egyptian storytelling.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Column: Inquiry Form -->
+          <div class="lg:col-span-7 bg-charcoal comic-panel p-6 sm:p-8 reveal-on-scroll">
+            <!-- Inquiry Type Selector Tabs -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/15 pb-4">
+              <button type="button" onclick="selectContactTab('general')" id="tab-contact-general" class="contact-tab px-4 py-2 bg-comicYellow text-inkBlack font-extrabold text-xs uppercase tracking-wider">
+                General & Fan Mail
+              </button>
+              <button type="button" onclick="selectContactTab('collaboration')" id="tab-contact-collaboration" class="contact-tab px-4 py-2 bg-inkBlack text-gray-300 hover:text-white font-extrabold text-xs uppercase tracking-wider border border-white/15">
+                Creative Collaboration
+              </button>
+              <button type="button" onclick="selectContactTab('partnership')" id="tab-contact-partnership" class="contact-tab px-4 py-2 bg-inkBlack text-gray-300 hover:text-white font-extrabold text-xs uppercase tracking-wider border border-white/15">
+                Business & IP Partnership
+              </button>
+            </div>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <input type="hidden" id="contact-inquiry-type" value="General & Fan Mail" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5" data-i18n="formName">Your Name *</label>
+                  <input type="text" id="contact-name" required placeholder="e.g. Nour El-Din" class="w-full bg-inkBlack border-2 border-white/20 focus:border-comicYellow px-4 py-3 text-sm text-white outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5" data-i18n="formEmail">Email Address *</label>
+                  <input type="email" id="contact-email" required placeholder="you@example.com" class="w-full bg-inkBlack border-2 border-white/20 focus:border-comicYellow px-4 py-3 text-sm text-white outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5" data-i18n="formSubject">Subject / Portfolio or Company Link</label>
+                <input type="text" id="contact-subject" placeholder="Collaboration / Licensing / Reader Feedback" class="w-full bg-inkBlack border-2 border-white/20 focus:border-comicYellow px-4 py-3 text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-gray-300 mb-1.5" data-i18n="formMessage">Message *</label>
+                <textarea id="contact-message" rows="4" required placeholder="Share your message, portfolio, or partnership inquiry..." class="w-full bg-inkBlack border-2 border-white/20 focus:border-comicYellow px-4 py-3 text-sm text-white outline-none"></textarea>
+              </div>
+              <button type="submit" class="btn-comic-yellow px-8 py-3.5 font-comic-title text-2xl tracking-wider uppercase w-full sm:w-auto">
+                <span data-i18n="formSubmit">TRANSMIT MESSAGE</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right Column: Studio Direct Info + Newsletter + Socials -->
+          <div class="lg:col-span-5 space-y-6 reveal-on-scroll">
+            <!-- Direct Studio Card -->
+            <div class="bg-inkBlack comic-panel p-6 sm:p-7">
+              <h3 class="font-comic-title text-2xl text-comicYellow mb-4" data-i18n="studioChannelsTitle">DIRECT STUDIO CHANNELS</h3>
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <span class="px-2 py-1 bg-brandRed text-white font-bold text-xs uppercase shrink-0">HQ</span>
+                  <div>
+                    <div class="font-bold text-white" data-i18n="studioLocationLabel">Cairo Creative Studio — Egypt</div>
+                    <div class="text-gray-400 text-xs" data-i18n="studioLocationSub">Original Egyptian IP, Illustration & Publishing</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="px-2 py-1 bg-comicYellow text-inkBlack font-bold text-xs uppercase shrink-0">EMAIL</span>
+                  <div>
+                    <div class="font-bold text-white">hello@comicsplus-studio.example</div>
+                    <div class="text-gray-400 text-xs" data-i18n="studioEmailNote">Official contact placeholder — editable in Studio CMS</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="mt-6 pt-5 border-t border-white/15">
+                <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3" data-i18n="followUs">Follow COMICS+</div>
+                <div class="flex flex-wrap gap-2.5">
+                  <a href="#contact" onclick="showToast('Instagram official link placeholder ready for COMICS+ handle')" class="px-3.5 py-2 bg-charcoal hover:bg-brandRed border border-white/20 text-xs font-bold uppercase transition">Instagram</a>
+                  <a href="#contact" onclick="showToast('X / Twitter official link placeholder ready')" class="px-3.5 py-2 bg-charcoal hover:bg-brandRed border border-white/20 text-xs font-bold uppercase transition">X / Twitter</a>
+                  <a href="#contact" onclick="showToast('YouTube channel placeholder ready for trailers & motion comics')" class="px-3.5 py-2 bg-charcoal hover:bg-brandRed border border-white/20 text-xs font-bold uppercase transition">YouTube</a>
+                  <a href="#contact" onclick="showToast('Behance / ArtStation portfolio placeholder ready')" class="px-3.5 py-2 bg-charcoal hover:bg-brandRed border border-white/20 text-xs font-bold uppercase transition">Behance</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Newsletter Subscription Box -->
+            <div class="bg-brandRed comic-panel p-6 sm:p-7 halftone-red">
+              <div class="inline-block px-2.5 py-0.5 bg-inkBlack text-comicYellow text-[10px] font-black uppercase tracking-widest mb-2">
+                DISPATCH ALERT
+              </div>
+              <h3 class="font-comic-title text-3xl text-white mb-2" data-i18n="newsletterTitle">JOIN THE INNER CIRCLE</h3>
+              <p class="text-white/90 text-xs sm:text-sm mb-4" data-i18n="newsletterDesc">
+                Get first access to Issue #01 digital drops, original character reveals, and Cairo launch events.
+              </p>
+              <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2">
+                <input type="email" id="newsletter-email" required placeholder="reader@domain.com" class="flex-1 bg-inkBlack border-2 border-inkBlack px-3.5 py-2.5 text-sm text-white outline-none focus:border-comicYellow" />
+                <button type="submit" class="btn-comic-yellow px-5 py-2.5 font-comic-title text-xl uppercase shrink-0" data-i18n="newsletterBtn">
+                  SUBSCRIBE
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (WITH OFFICIAL COMICS+ LOGO)                                   -->
+  <!-- ===================================================================== -->
+  <footer class="bg-charcoalDeep border-t-4 border-brandRed py-12 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 official-logo-badge shrink-0">
+          <img src="logo.png" alt="COMICS+ Official Logo" class="official-brand-logo" />
+        </div>
+        <div class="text-xs text-gray-400 border-l border-white/15 pl-4">
+          <div class="font-bold text-white uppercase">COMICS+ Entertainment Studio • كوميكس+</div>
+          <div class="text-sandstone">AN ORIGINAL EGYPTIAN COMIC BOOK UNIVERSE</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs font-bold uppercase text-gray-400">
+        <a href="#home" onclick="navigateToSection('home')" class="hover:text-comicYellow">Home</a>
+        <a href="#about" onclick="navigateToSection('about')" class="hover:text-comicYellow">About</a>
+        <a href="#universe" onclick="navigateToSection('universe')" class="hover:text-comicYellow">Universe</a>
+        <a href="#characters" onclick="navigateToSection('characters')" class="hover:text-comicYellow">Characters</a>
+        <a href="#comics" onclick="navigateToSection('comics')" class="hover:text-comicYellow">Comics</a>
+        <a href="#products" onclick="navigateToSection('products')" class="hover:text-comicYellow">Products</a>
+        <a href="#news" onclick="navigateToSection('news')" class="hover:text-comicYellow">News</a>
+        <a href="#contact" onclick="navigateToSection('contact')" class="hover:text-comicYellow">Contact</a>
+      </div>
+      <div class="text-xs text-gray-500">
+        © 2026 COMICS+ Egypt. All Original IP & Characters Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: INTERACTIVE ONLINE COMIC READER                              -->
+  <!-- ===================================================================== -->
+  <div id="reader-modal" class="fixed inset-0 z-[80] hidden bg-black/95 backdrop-blur-md flex flex-col">
+    <div class="bg-inkBlack border-b-2 border-comicYellow px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-0.5 bg-brandRed text-white text-xs font-black uppercase">DIGITAL EDITION</span>
+        <h3 id="reader-title" class="font-comic-title text-xl sm:text-2xl text-comicYellow">ISSUE READER</h3>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="reader-page-indicator" class="text-xs font-bold text-gray-300">Page 1 / 3</span>
+        <button onclick="closeReaderModal()" class="px-3 py-1.5 bg-brandRed text-white text-xs font-extrabold uppercase border border-white">Close ✕</button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto flex items-center justify-center p-4 sm:p-8">
+      <div id="reader-canvas" class="max-w-3xl w-full bg-charcoal border-4 border-white shadow-[10px_10px_0px_#E31B23] p-4 sm:p-6"></div>
+    </div>
+    <div class="bg-inkBlack border-t border-white/15 px-4 py-3 flex items-center justify-center gap-4">
+      <button onclick="changeReaderPage(-1)" class="btn-comic-dark px-5 py-2 font-comic-title text-lg uppercase">← Previous Page</button>
+      <button onclick="changeReaderPage(1)" class="btn-comic-yellow px-5 py-2 font-comic-title text-lg uppercase">Next Page →</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: GENERAL DETAILS / PRODUCT / NEWS / BUY MODAL                 -->
+  <!-- ===================================================================== -->
+  <div id="generic-modal" class="fixed inset-0 z-[75] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-charcoal border-3 border-comicYellow shadow-[10px_10px_0px_#E31B23] max-w-2xl w-full relative my-8 overflow-hidden">
+      <div class="bg-inkBlack px-5 py-3.5 border-b border-white/15 flex items-center justify-between">
+        <span id="generic-modal-tag" class="text-xs font-extrabold uppercase tracking-widest text-comicYellow">COMICS+ ARCHIVE</span>
+        <button onclick="closeGenericModal()" class="text-gray-300 hover:text-white font-bold text-sm px-2 py-1 bg-charcoal border border-white/20">✕</button>
+      </div>
+      <div id="generic-modal-body" class="p-6 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DRAWER: SCALABLE STUDIO CMS MANAGER (UPLOAD ARTWORK & ADD CONTENT)    -->
+  <!-- ===================================================================== -->
+  <div id="cms-drawer" class="fixed inset-0 z-[85] hidden bg-black/80 backdrop-blur-sm flex justify-end">
+    <div class="bg-charcoalDeep border-l-4 border-comicYellow w-full max-w-xl h-full flex flex-col shadow-2xl">
+      <div class="bg-inkBlack px-5 py-4 border-b border-white/15 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 official-logo-badge !p-[2px]">
+            <img src="logo.png" alt="COMICS+" class="official-brand-logo" />
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-widest text-brandRed block">SCALABLE CONTENT & ARTWORK ENGINE</span>
+            <h3 class="font-comic-title text-2xl text-comicYellow">COMICS+ STUDIO CMS</h3>
+          </div>
+        </div>
+        <button onclick="closeCmsDrawer()" class="px-3 py-1.5 bg-charcoal border border-white/25 text-xs font-bold uppercase hover:border-comicYellow">Close ✕</button>
+      </div>
+
+      <!-- CMS Entity Tabs -->
+      <div class="bg-charcoal px-4 py-2.5 border-b border-white/10 flex flex-wrap gap-1.5">
+        <button onclick="switchCmsTab('universe')" id="cms-tab-universe" class="cms-tab-btn px-3 py-1.5 bg-comicYellow text-inkBlack text-xs font-extrabold uppercase">+ Universe</button>
+        <button onclick="switchCmsTab('character')" id="cms-tab-character" class="cms-tab-btn px-3 py-1.5 bg-inkBlack text-gray-300 text-xs font-extrabold uppercase">+ Character</button>
+        <button onclick="switchCmsTab('comic')" id="cms-tab-comic" class="cms-tab-btn px-3 py-1.5 bg-inkBlack text-gray-300 text-xs font-extrabold uppercase">+ Comic Issue</button>
+        <button onclick="switchCmsTab('product')" id="cms-tab-product" class="cms-tab-btn px-3 py-1.5 bg-inkBlack text-gray-300 text-xs font-extrabold uppercase">+ Product</button>
+        <button onclick="switchCmsTab('news')" id="cms-tab-news" class="cms-tab-btn px-3 py-1.5 bg-inkBlack text-gray-300 text-xs font-extrabold uppercase">+ News</button>
+      </div>
+
+      <!-- CMS Dynamic Form Container -->
+      <div id="cms-form-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <!-- CMS Footer Actions -->
+      <div class="bg-inkBlack px-5 py-3 border-t border-white/15 flex items-center justify-between">
+        <button onclick="resetCmsDemoData()" class="text-xs text-gray-400 hover:text-brandRed underline font-bold">Reset Default Studio Data</button>
+        <button onclick="exportStudioJson()" class="px-3 py-1.5 bg-charcoal border border-comicYellow text-comicYellow text-xs font-bold uppercase">Export JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC, BILINGUAL DICTIONARY, EGYPTIAN ART & CMS STORE     -->
+  <!-- ===================================================================== -->
+  <script>
+    // Official Uploaded Brand Logo File Path (Used Exclusively Across Entire Application)
+    const OFFICIAL_LOGO_SRC = "logo.png";
+
+    // Crisp self-contained fallback SVG data URI preserving the red halftone ring, speech pointer, and golden-yellow emblem silhouette if external PNG path isn't resolved in preview
+    const OFFICIAL_LOGO_FALLBACK_URI = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="192" fill="#FFFFFF"/>
+        <path d="M72 152 A136 136 0 1 1 286 282 L310 348 L226 306 A136 136 0 0 1 72 152 Z" fill="#E31B23" stroke="#121212" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M92 154 A116 116 0 1 1 272 268 L290 318 L220 284 A116 116 0 0 1 92 154 Z" fill="none" stroke="#121212" stroke-width="4" stroke-dasharray="7 11" opacity="0.55"/>
+        <g transform="rotate(-10 200 202)">
+          <rect x="34" y="156" width="332" height="92" rx="18" fill="#121212" transform="translate(8, 10)"/>
+          <rect x="34" y="156" width="332" height="92" rx="18" fill="#E31B23" stroke="#121212" stroke-width="10" transform="translate(4, 5)"/>
+          <rect x="34" y="156" width="332" height="92" rx="18" fill="#FFD100" stroke="#121212" stroke-width="10"/>
+          <text x="200" y="218" text-anchor="middle" font-family="Cairo, Tajawal, Arial, sans-serif" font-weight="900" font-size="56" fill="#121212" stroke="#FFD100" stroke-width="2">كوميكس+</text>
+        </g>
+      </svg>
+    `);
+
+    function hydrateOfficialLogos() {
+      document.querySelectorAll('img.official-brand-logo').forEach(img => {
+        img.setAttribute('src', OFFICIAL_LOGO_SRC);
+        img.onerror = function () {
+          if (this.dataset.fallbackApplied) return;
+          this.dataset.fallbackApplied = '1';
+          this.src = OFFICIAL_LOGO_FALLBACK_URI;
+        };
+      });
+      const fav = document.getElementById('dynamic-favicon');
+      if (fav) {
+        fav.href = OFFICIAL_LOGO_SRC;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. BILINGUAL DICTIONARY (ENGLISH LTR & ARABIC RTL)
+    // -----------------------------------------------------------------------
+    const I18N = {
+      en: {
+        topBarTagline: "ENTER THE WORLD OF COMICS+ — AN ORIGINAL EGYPTIAN COMIC BOOK UNIVERSE",
+        cmsButton: "Studio CMS & Artwork Upload",
+        navHome: "Home",
+        navAbout: "About Comics+",
+        navUniverse: "Our Universe",
+        navCharacters: "Characters",
+        navComics: "Comic Issues",
+        navProducts: "Our Products",
+        navNews: "News & Updates",
+        navContact: "Contact Us",
+        heroEyebrow: "ENTER THE WORLD OF COMICS+",
+        heroBubble1: '"AN ORIGINAL EGYPTIAN UNIVERSE AWAKENS!"',
+        heroHeadlineLine1: "YOUR NEXT FAVORITE",
+        heroHeadlineLine2: "UNIVERSE STARTS HERE.",
+        heroSubtitle: "An original Egyptian comic book and entertainment universe—forging unforgettable heroes, ancient temple mysteries, and contemporary Cairo storytelling with world-class graphic-novel artistry.",
+        ctaExploreUniverse: "EXPLORE OUR UNIVERSE",
+        ctaDiscoverComics: "DISCOVER OUR COMICS",
+        statWorlds: "Egyptian Worlds",
+        statHeroes: "Original Heroes",
+        statIssues: "Comic Issues",
+        heroFloatingTag: "CHRONICLES OF THE NILE & CAIRO",
+        heroArtCaptionLabel: "ORIGINAL ART DIRECTION",
+        heroArtCaptionTitle: "Born From Egyptian Heritage & Modern Cairo",
+        meetHeroesMini: "Character Slots →",
+        aboutBadge: "OUR ORIGIN & IDENTITY",
+        aboutTitle1: "THE STORY BEHIND",
+        aboutLead: "COMICS+ is an Egyptian creative entertainment and intellectual property studio building an original universe of stories—crafted from Egypt's living heritage, mythology, and contemporary urban pulse.",
+        aboutP1Title: "ORIGINAL EGYPTIAN HEROES & LIVING HERITAGE",
+        aboutP1Desc: "We do not imitate foreign superheroes. COMICS+ builds original Egyptian heroes and characters shaped by pharaonic legends, sacred symbols, Egyptian folklore, and the humor, courage, and spirit of everyday Egyptian streets.",
+        aboutP1Quote: '"An unmistakably Egyptian creative universe—authentic to our roots, competitive on the world stage."',
+        aboutP2Title: "INTERCONNECTED EGYPTIAN WORLDS",
+        aboutP2Desc: "From hidden temple sanctuaries beneath Upper Egypt to futuristic Cairo skylines and desert anomalies, every story expands a cohesive, deeply researched universe.",
+        aboutP3Title: "COMIC BOOKS & ILLUSTRATED STORIES",
+        aboutP3Desc: "Serialized comic issues and graphic novels crafted with bold ink work, papyrus-inspired warmth, dramatic desert and night lighting, and compelling Arabic and English storytelling.",
+        aboutP4Title: "BEYOND THE PAGE: ANIMATION, FILM, GAMES & MERCH",
+        aboutP4Desc: "Every character and world in COMICS+ is engineered as original Egyptian intellectual property ready to expand into animated series, cinema, video games, and official collectibles.",
+        aboutPartnerCta: "Partner With Us →",
+        universeBadge: "EGYPTIAN ENVIRONMENTS & WORLDS",
+        universeTitle1: "EXPLORE OUR",
+        universeTitle2: " UNIVERSES",
+        universeLead: "Switch between distinct Egyptian story atmospheres—from ancient temple mysteries and desert archaeology to vibrant modern Cairo nights. All titles are editable slots ready for official deployment.",
+        charsBadge: "ORIGINAL EGYPTIAN CHARACTER ROSTER",
+        charsTitle1: "MEET OUR",
+        charsTitle2: " HEROES",
+        charsUploadHint: 'Dedicated character artwork slots: click "Upload Artwork" on any card or open Studio CMS to place your official character illustrations.',
+        filterAllUniverses: "All Universes",
+        filterAllCategories: "All Categories",
+        comicsBadge: "EGYPTIAN COMIC BOOK COLLECTION",
+        comicsTitle1: "EXPLORE OUR",
+        comicsTitle2: " PUBLICATIONS",
+        comicsLead: "Browse original COMICS+ publications. Each cover slot supports official cover artwork upload, issue metadata, story synopsis, and interactive online reading.",
+        filterUniverseLabel: "Universe",
+        filterCharacterLabel: "Character",
+        filterGenreLabel: "Genre",
+        filterIssueNumLabel: "Issue Number",
+        filterSortLabel: "Sort By",
+        productsBadge: "OFFICIAL MERCHANDISE VAULT",
+        productsTitle1: "OUR",
+        productsTitle2: " PRODUCTS",
+        productsLead: "Preview upcoming COMICS+ collectibles, apparel, and limited Egyptian art editions. Official pricing and storefront checkout will launch alongside our debut releases.",
+        newsBadge: "STUDIO DISPATCHES",
+        newsTitle1: "NEWS &",
+        newsTitle2: " UPDATES",
+        newsLead: "Announcements from the COMICS+ Cairo studio: new Egyptian comic releases, character reveals, behind-the-scenes art, and exhibitions.",
+        contactBadge: "JOIN THE COMICS+ COMMUNITY",
+        contactHeadline: "THE STORY DOESN'T END HERE.",
+        contactSub: "Whether you are a comic reader, Egyptian illustrator, writer, media partner, or investor—connect with our Cairo studio and help shape the future of Egyptian storytelling.",
+        formName: "Your Name *",
+        formEmail: "Email Address *",
+        formSubject: "Subject / Portfolio or Company Link",
+        formMessage: "Message *",
+        formSubmit: "TRANSMIT MESSAGE",
+        studioChannelsTitle: "DIRECT STUDIO CHANNELS",
+        studioLocationLabel: "Cairo Creative Studio — Egypt",
+        studioLocationSub: "Original Egyptian IP, Illustration & Publishing",
+        studioEmailNote: "Official contact placeholder — editable in Studio CMS",
+        followUs: "Follow COMICS+",
+        newsletterTitle: "JOIN THE INNER CIRCLE",
+        newsletterDesc: "Get first access to Issue #01 digital drops, original character reveals, and Cairo launch events.",
+        newsletterBtn: "SUBSCRIBE"
+      },
+      ar: {
+        topBarTagline: "ادخل عالم كوميكس+ — عالم مصري أصيل للقصص المصورة والأبطال الخارقين",
+        cmsButton: "إدارة الاستوديو ورفع الرسومات",
+        navHome: "الرئيسية",
+        navAbout: "عن كوميكس+",
+        navUniverse: "عالمنا",
+        navCharacters: "الشخصيات",
+        navComics: "إصدارات الكوميكس",
+        navProducts: "منتجاتنا",
+        navNews: "الأخبار والتحديثات",
+        navContact: "تواصل معنا",
+        heroEyebrow: "ادخل عالم كوميكس+",
+        heroBubble1: '"عالم مصري أصيل من الأبطال بيبدأ دلوقتي!"',
+        heroHeadlineLine1: "عالمك الجديد من الأبطال",
+        heroHeadlineLine2: "بيبدأ من هنا.",
+        heroSubtitle: "عالم مصري أصيل للقصص المصورة والترفيه الإبداعي—نبتكر أبطالاً وشخصيات مصرية خالدة تجمع بين أسرار الحضارة المصرية ونبض القاهرة المعاصرة.",
+        ctaExploreUniverse: "استكشف عالمنا",
+        ctaDiscoverComics: "اكتشف إصداراتنا",
+        statWorlds: "عوالم مصرية",
+        statHeroes: "أبطال أصليون",
+        statIssues: "أعداد كوميكس",
+        heroFloatingTag: "حكايات النيل والقاهرة",
+        heroArtCaptionLabel: "هوية فنية مصرية",
+        heroArtCaptionTitle: "مستوحاة من التراث المصري والقاهرة الحديثة",
+        meetHeroesMini: "مساحات الشخصيات ←",
+        aboutBadge: "قصتنا وهويتنا",
+        aboutTitle1: "الحكاية وراء",
+        aboutLead: "كوميكس+ هو استوديو مصري للإنتاج الإبداعي وتطوير الملكية الفكرية، يبني عالماً أصيلاً من القصص المصورة ينبع من روح مصر وتاريخها وحاضرها.",
+        aboutP1Title: "أبطال مصريون أصليون وتراث حي",
+        aboutP1Desc: "نحن لا نقلد الأبطال الأجانب. نصنع في كوميكس+ أبطالاً وشخصيات مصرية أصيلة مستلهمة من الأساطير الفرعونية والرموز الحضارية والفلكلور المصري وروح الشارع المصري.",
+        aboutP1Quote: '"عالم إبداعي مصري الهوية بامتياز—أصيل في جذوره ومنافس على المستوى العالمي."',
+        aboutP2Title: "عوالم مصرية مترابطة",
+        aboutP2Desc: "من أسرار المعابد في صعيد مصر إلى أفق القاهرة الحديث وغموض الصحراء، كل قصة توسّع عالماً متكاملاً ومترابطاً.",
+        aboutP3Title: "كتب كوميكس وقصص مصورة",
+        aboutP3Desc: "إصدارات كوميكس متسلسلة وروايات مصورة تجمع بين قوة التحبير ودفء ملمس البردي والإضاءة السينمائية.",
+        aboutP4Title: "ما وراء الصفحات: أنيميشن، سينما، ألعاب ومنتجات",
+        aboutP4Desc: "نطور ملكية فكرية مصرية قابلة للتوسع نحو مسلسلات الرسوم المتحركة، الأفلام، ألعاب الفيديو، والمقتنيات الرسمية.",
+        aboutPartnerCta: "تعاون معنا ←",
+        universeBadge: "بيئات وعوالم مصرية",
+        universeTitle1: "استكشف",
+        universeTitle2: " عوالمنا",
+        universeLead: "تنقّل بين أجواء قصصية مصرية متنوعة—من أسرار المعابد والآثار إلى ليالي القاهرة المعاصرة. جميع العناوين قابلة للتعديل الفوري.",
+        charsBadge: "أرشيف الشخصيات المصرية الأصلية",
+        charsTitle1: "تعرف على",
+        charsTitle2: " أبطالنا",
+        charsUploadHint: 'مساحات مخصصة لرسومات الشخصيات: اضغط "رفع رسم الشخصية" على أي بطاقة أو استخدم إدارة الاستوديو لإضافة الرسومات الرسمية.',
+        filterAllUniverses: "كل العوالم",
+        filterAllCategories: "كل التصنيفات",
+        comicsBadge: "مكتبة الكوميكس المصرية",
+        comicsTitle1: "اكتشف",
+        comicsTitle2: " إصداراتنا",
+        comicsLead: "تصفح إصدارات كوميكس+ الأصلية. كل عدد يدعم رفع الغلاف الرسمي وعرض تفاصيل القصة والقراءة الرقمية.",
+        filterUniverseLabel: "العالم",
+        filterCharacterLabel: "الشخصية",
+        filterGenreLabel: "النوع",
+        filterIssueNumLabel: "رقم العدد",
+        filterSortLabel: "ترتيب حسب",
+        productsBadge: "متجر المقتنيات والمنتجات",
+        productsTitle1: "استكشف",
+        productsTitle2: " منتجاتنا",
+        productsLead: "نظرة أولى على مقتنيات وملابس ولوحات كوميكس+ القادمة. سيتم تفعيل الأسعار والشراء مع الإطلاق الرسمي.",
+        newsBadge: "نشرة الاستوديو",
+        newsTitle1: "الأخبار",
+        newsTitle2: " والتحديثات",
+        newsLead: "أحدث أخبار استوديو كوميكس+ في القاهرة: إطلاق الأعداد الجديدة، الكشف عن الشخصيات، وكواليس الرسم.",
+        contactBadge: "انضم لمجتمع كوميكس+",
+        contactHeadline: "القصة لسه مخلصتش.",
+        contactSub: "سواء كنت قارئاً، رساماً مصرياً، كاتباً، أو شريك إنتاج—تواصل مع استوديو القاهرة وكن جزءاً من صناعة المستقبل.",
+        formName: "الاسم بالكامل *",
+        formEmail: "البريد الإلكتروني *",
+        formSubject: "الموضوع / رابط الأعمال أو الشركة",
+        formMessage: "رسالتك *",
+        formSubmit: "إرسال الرسالة",
+        studioChannelsTitle: "قنوات التواصل المباشر",
+        studioLocationLabel: "استوديو القاهرة الإبداعي — مصر",
+        studioLocationSub: "تطوير الملكية الفكرية المصرية، الرسم والنشر",
+        studioEmailNote: "بريد تواصل رسمي تجريبي — قابل للتعديل",
+        followUs: "تابع كوميكس+",
+        newsletterTitle: "اشترك في النشرة الحصرية",
+        newsletterDesc: "كن أول من يعلم بإطلاق العدد الأول والكشف عن الشخصيات وفعاليات القاهرة.",
+        newsletterBtn: "اشترك الآن"
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. AUTHENTIC EGYPTIAN VISUAL ARTWORK & NEUTRAL UPLOAD PLACEHOLDERS
+    // -----------------------------------------------------------------------
+    // Renders either uploaded official artwork (dataURL) OR authentic Egyptian graphic-novel SVG environments / marked placeholder slots
+    function renderArtworkSurface(item, mode = 'character') {
+      if (item && item.customImage) {
+        return `
+          <img src="${item.customImage}" alt="${tField(item, mode === 'comic' ? 'title' : 'name')}" class="w-full h-full object-cover block" />
+        `;
+      }
+
+      const variant = item?.artVariant || 'hero-egypt';
+
+      // Original Hero Centerpiece: Contemporary Cairo Rooftop + Pyramids + Solar Scarab Guardian (Zero Western Cape/Batman Tropes)
+      if (variant === 'hero-egypt') {
+        return `
+          <svg viewBox="0 0 420 450" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cairoTwilight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E31B23"/>
+                <stop offset="52%" stop-color="#FFD100"/>
+                <stop offset="100%" stop-color="#F9E9D4"/>
+              </linearGradient>
+              <radialGradient id="solarDisc" cx="50%" cy="38%" r="48%">
+                <stop offset="0%" stop-color="#FFD100" stop-opacity="0.95"/>
+                <stop offset="55%" stop-color="#FFD100" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#FFD100" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="420" height="450" fill="url(#cairoTwilight)"/>
+            <!-- Sacred Solar Disc & Hieroglyphic Ring -->
+            <circle cx="210" cy="165" r="145" fill="url(#solarDisc)"/>
+            <circle cx="210" cy="165" r="102" fill="none" stroke="#FFD100" stroke-width="2.5" stroke-dasharray="10 6"/>
+            <circle cx="210" cy="165" r="84" fill="none" stroke="#F9E9D4" stroke-opacity="0.4" stroke-width="1.5"/>
+
+            <!-- Distant Giza Pyramids & Desert Horizon -->
+            <polygon points="15,295 105,190 195,295" fill="#8B1D25" stroke="#FFD100" stroke-opacity="0.35" stroke-width="1.5"/>
+            <polygon points="105,190 142,295 195,295" fill="#8B1D25" opacity="0.7"/>
+            <polygon points="245,295 320,210 395,295" fill="#8B1D25" stroke="#FFD100" stroke-opacity="0.3" stroke-width="1.5"/>
+
+            <!-- Modern Cairo Skyline & Nile Reflection -->
+            <path d="M0,335 L0,285 L45,285 L45,260 L82,260 L82,290 L130,290 L142,248 L154,290 L265,290 L278,242 L291,290 L350,290 L350,265 L395,265 L395,295 L420,295 L420,335 Z" fill="#F9E9D4"/>
+            <rect x="0" y="335" width="420" height="115" fill="#F9E9D4"/>
+            <!-- Golden Nile Light Shimmer -->
+            <g stroke="#FFD100" stroke-opacity="0.45" stroke-width="2">
+              <line x1="150" y1="355" x2="270" y2="355"/>
+              <line x1="170" y1="372" x2="250" y2="372"/>
+              <line x1="185" y1="390" x2="235" y2="390"/>
+            </g>
+
+            <!-- Original Egyptian Guardian Silhouette (Hooded Modern Cairo Jacket + Ancient Solar Collar & Staff) -->
+            <!-- Solar Staff / Spear -->
+            <line x1="292" y1="95" x2="262" y2="410" stroke="#FFD100" stroke-width="4.5"/>
+            <polygon points="292,74 303,102 292,114 281,102" fill="#FFD100" stroke="#121212" stroke-width="2"/>
+            <circle cx="292" cy="96" r="16" fill="#FFD100" fill-opacity="0.3"/>
+
+            <!-- Hero Torso in Contemporary Cairo Tactical-Heritage Coat -->
+            <path d="M148,200 L272,200 L286,345 L134,345 Z" fill="#8B1D25" stroke="#121212" stroke-width="4"/>
+            <!-- Pharaonic Usekh-Inspired Geometric Collar -->
+            <path d="M156,202 L264,202 L244,242 L176,242 Z" fill="#FFD100" stroke="#121212" stroke-width="3"/>
+            <polygon points="210,210 223,222 210,234 197,222" fill="#E31B23" stroke="#121212" stroke-width="2"/>
+            <!-- Crimson Sash -->
+            <path d="M162,272 L258,286 L254,306 L158,292 Z" fill="#E31B23" stroke="#121212" stroke-width="2.5"/>
+
+            <!-- Hero Head & Modern Street Hood + Golden Brow Circlet -->
+            <path d="M172,135 Q210,104 248,135 L254,195 L210,206 L166,195 Z" fill="#8B1D25" stroke="#121212" stroke-width="4"/>
+            <path d="M180,148 L240,148 L234,186 L210,196 L186,186 Z" fill="#C98A5B" stroke="#121212" stroke-width="2.5"/>
+            <!-- Golden Khepri Brow Emblem -->
+            <rect x="180" y="143" width="60" height="7" fill="#FFD100" stroke="#121212" stroke-width="1.5"/>
+            <circle cx="210" cy="146" r="5" fill="#E31B23"/>
+            <!-- Determined Eyes -->
+            <polygon points="187,160 203,163 189,167" fill="#FFD100"/>
+            <polygon points="233,160 217,163 231,167" fill="#FFD100"/>
+
+            <!-- Comic Ink Frame -->
+            <rect x="6" y="6" width="408" height="438" fill="none" stroke="#121212" stroke-width="6"/>
+          </svg>
+        `;
+      }
+
+      // Egyptian Environments for Worlds & News
+      const envScenes = {
+        'env-temple': {
+          title: 'ANCIENT TEMPLE SANCTUARY',
+          bg1: '#FFD100', bg2: '#F9E9D4', accent: '#FFD100',
+          motif: `
+            <!-- Stepped Pylon Temple & Obelisk -->
+            <polygon points="40,380 85,120 165,120 185,380" fill="#8B1D25" stroke="#FFD100" stroke-opacity="0.45" stroke-width="2"/>
+            <polygon points="235,380 255,120 335,120 380,380" fill="#8B1D25" stroke="#FFD100" stroke-opacity="0.45" stroke-width="2"/>
+            <polygon points="200,75 212,115 216,380 184,380 188,115" fill="#E31B23" stroke="#FFD100" stroke-width="2"/>
+            <circle cx="200" cy="145" r="52" fill="none" stroke="#FFD100" stroke-width="2" stroke-dasharray="6 4"/>
+          `
+        },
+        'env-cairo': {
+          title: 'MODERN CAIRO NIGHTS',
+          bg1: '#E31B23', bg2: '#F9E9D4', accent: '#FFD100',
+          motif: `
+            <!-- Cairo Tower & Islamic Domes + Nile Bridge -->
+            <rect x="190" y="65" width="20" height="275" fill="#8B1D25" stroke="#FFD100" stroke-width="2"/>
+            <polygon points="182,65 218,65 210,42 190,42" fill="#FFD100"/>
+            <path d="M45,340 Q85,265 125,340 Z" fill="#8B1D25" stroke="#FFD100" stroke-opacity="0.5" stroke-width="2"/>
+            <path d="M275,340 Q315,265 355,340 Z" fill="#8B1D25" stroke="#FFD100" stroke-opacity="0.5" stroke-width="2"/>
+            <line x1="0" y1="345" x2="400" y2="345" stroke="#FFD100" stroke-width="3"/>
+          `
+        },
+        'env-desert': {
+          title: 'SOLAR DESERT REALM',
+          bg1: '#E31B23', bg2: '#FFD100', accent: '#FFD100',
+          motif: `
+            <!-- White Desert Monoliths & Solar Eclipse -->
+            <circle cx="200" cy="145" r="68" fill="#FFD100" fill-opacity="0.22" stroke="#FFD100" stroke-width="3"/>
+            <path d="M70,360 L95,210 L135,210 L150,360 Z" fill="#8B1D25" stroke="#FFD100" stroke-opacity="0.4" stroke-width="2"/>
+            <path d="M265,360 L285,185 L325,185 L345,360 Z" fill="#8B1D25" stroke="#FFD100" stroke-opacity="0.4" stroke-width="2"/>
+            <path d="M0,350 Q120,315 240,350 T400,340 L400,440 L0,440 Z" fill="#8B1D25"/>
+          `
+        }
+      };
+
+      if (envScenes[variant]) {
+        const sc = envScenes[variant];
+        return `
+          <svg viewBox="0 0 400 440" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g-${variant}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="${sc.bg1}"/>
+                <stop offset="100%" stop-color="${sc.bg2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="440" fill="url(#g-${variant})"/>
+            ${sc.motif}
+            <rect x="6" y="6" width="388" height="428" fill="none" stroke="#121212" stroke-width="6"/>
+          </svg>
+        `;
+      }
+
+      // Neutral, Clearly Marked Official Artwork Replacement Placeholder for Characters & Comic Covers
+      const slotLabel = mode === 'comic'
+        ? 'OFFICIAL COVER ARTWORK SLOT'
+        : 'ORIGINAL CHARACTER ARTWORK SLOT';
+      const subLabel = mode === 'comic'
+        ? 'Upload Official COMICS+ Issue Cover'
+        : 'Upload Original Egyptian Character Art';
+
+      return `
+        <div class="w-full h-full bg-gradient-to-b from-charcoal via-inkBlack to-obsidian egypt-temple-grid flex flex-col items-center justify-center p-5 text-center border-2 border-dashed border-comicYellow/45 relative select-none">
+          <!-- Subtle Egyptian Stepped Frame -->
+          <div class="w-20 h-20 rounded-full bg-inkBlack/90 border-2 border-comicYellow flex items-center justify-center mb-3 shadow-[0_0_24px_rgba(255,209,0,0.2)]">
+            <svg class="w-10 h-10 text-comicYellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12,3 21,19 3,19"/>
+              <circle cx="12" cy="13" r="2.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="px-2.5 py-0.5 bg-comicYellow text-inkBlack text-[10px] font-black uppercase tracking-widest mb-1.5">
+            ${slotLabel}
+          </span>
+          <p class="text-xs text-papyrus/80 font-bold max-w-[200px] leading-snug">
+            ${subLabel}
+          </p>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. SCALABLE CONTENT REPOSITORY (CMS DATA WITH EDITABLE PLACEHOLDERS)
+    // -----------------------------------------------------------------------
+    const DEFAULT_STUDIO_DATA = {
+      universes: [
+        {
+          id: "univ-01",
+          titleEn: "[UNIVERSE SLOT 01 — EDITABLE TITLE]",
+          titleAr: "[اسم العالم 01 — قابل للتعديل]",
+          genreEn: "Egyptian Mythic Sci-Fi / Urban Heroes",
+          genreAr: "خيال علمي مصري / أبطال القاهرة",
+          descEn: "Placeholder Universe Lore: Beneath the historic quarters and modern skyline of Cairo lies an ancient network of solar conduits awakened after millennia—forging a new generation of Egyptian protectors.",
+          descAr: "وصف تجريبي للعالم: تحت أحياء القاهرة التاريخية وأفقها الحديث تستيقظ شبكة طاقة شمسية قديمة بعد آلاف السنين، لتصنع جيلاً جديداً من الحماة المصريين.",
+          artVariant: "env-cairo",
+          leadHeroId: "char-01"
+        },
+        {
+          id: "univ-02",
+          titleEn: "[UNIVERSE SLOT 02 — EDITABLE TITLE]",
+          titleAr: "[اسم العالم 02 — قابل للتعديل]",
+          genreEn: "Temple Mystery / Archaeological Thrillers",
+          genreAr: "أسرار المعابد / تشويق أثري",
+          descEn: "Placeholder Universe Lore: Across Luxor, Aswan, and hidden subterranean sanctuaries, guardians of ancient knowledge confront secret orders seeking forbidden relics.",
+          descAr: "وصف تجريبي للعالم: بين الأقصر وأسوان والمعابد السرية، يواجه حراس المعرفة القديمة منظمات غامضة تبحث عن آثار محظورة.",
+          artVariant: "env-temple",
+          leadHeroId: "char-02"
+        },
+        {
+          id: "univ-03",
+          titleEn: "[UNIVERSE SLOT 03 — EDITABLE TITLE]",
+          titleAr: "[اسم العالم 03 — قابل للتعديل]",
+          genreEn: "Desert Legends / Cosmic Adventure",
+          genreAr: "أساطير الصحراء / مغامرات كونية",
+          descEn: "Placeholder Universe Lore: Deep within Egypt's Western Desert and Siwa oasis, shifting dunes conceal celestial gateways defended by nomadic keepers.",
+          descAr: "وصف تجريبي للعالم: في أعماق الصحراء الغربية وواحة سيوة، تخفي الكثبان المتحركة بوابات سماوية يدافع عنها حراس الصحراء.",
+          artVariant: "env-desert",
+          leadHeroId: "char-04"
+        }
+      ],
+      characters: [
+        {
+          id: "char-01",
+          nameEn: "[CHARACTER PLACEHOLDER 01]",
+          nameAr: "[اسم الشخصية 01 — قابل للتعديل]",
+          aliasEn: "Title / Epithet Placeholder",
+          aliasAr: "اللقب — قابل للتعديل",
+          universeId: "univ-01",
+          categoryEn: "Hero",
+          categoryAr: "بطل",
+          shortBioEn: "Neutral character profile placeholder. Replace with official COMICS+ character biography, Egyptian heritage background, and role in the universe.",
+          shortBioAr: "نبذة تعريفية تجريبية. استبدلها بالسيرة الرسمية للشخصية ودورها في عالم كوميكس+.",
+          backstoryEn: "Placeholder Backstory: Born and raised in Cairo, discovering an ancient Egyptian legacy that transforms ordinary life into an extraordinary duty.",
+          backstoryAr: "قصة الخلفية (نص تجريبي): نشأ في القاهرة واكتشف إرثاً مصرياً قديماً يحول حياته إلى مسؤولية استثنائية.",
+          personalityEn: "Courageous, witty, rooted in community and Egyptian humor.",
+          personalityAr: "شجاع، سريع البديهة، ومرتبط بأهله وشارعه المصري.",
+          abilities: ["Ability Slot 01", "Ability Slot 02", "Ability Slot 03"],
+          powerStats: { strength: 88, speed: 90, intellect: 85, heritage: 95 },
+          artVariant: "slot-char-1",
+          customImage: ""
+        },
+        {
+          id: "char-02",
+          nameEn: "[CHARACTER PLACEHOLDER 02]",
+          nameAr: "[اسم الشخصية 02 — قابل للتعديل]",
+          aliasEn: "Title / Epithet Placeholder",
+          aliasAr: "اللقب — قابل للتعديل",
+          universeId: "univ-02",
+          categoryEn: "Guardian",
+          categoryAr: "حارس",
+          shortBioEn: "Neutral character profile placeholder. Upload your original character illustration and edit biography fields via Studio CMS.",
+          shortBioAr: "نبذة تعريفية تجريبية. ارفع الرسم الأصلي للشخصية وعدّل البيانات من إدارة الاستوديو.",
+          backstoryEn: "Placeholder Backstory: Trained in ancient Egyptian martial traditions and archaeological lore along the Nile Valley.",
+          backstoryAr: "قصة الخلفية (نص تجريبي): متمرس في الفنون القتالية المصرية وأسرار الآثار على ضفاف النيل.",
+          personalityEn: "Analytical, observant, guided by an unbreakable moral compass.",
+          personalityAr: "تحليلي، حاد الملاحظة، ويقوده مبدأ لا يتزعزع.",
+          abilities: ["Ability Slot 01", "Ability Slot 02", "Ability Slot 03"],
+          powerStats: { strength: 80, speed: 86, intellect: 96, heritage: 92 },
+          artVariant: "slot-char-2",
+          customImage: ""
+        },
+        {
+          id: "char-03",
+          nameEn: "[CHARACTER PLACEHOLDER 03]",
+          nameAr: "[اسم الشخصية 03 — قابل للتعديل]",
+          aliasEn: "Title / Epithet Placeholder",
+          aliasAr: "اللقب — قابل للتعديل",
+          universeId: "univ-01",
+          categoryEn: "Innovator",
+          categoryAr: "مبتكر",
+          shortBioEn: "Neutral character profile placeholder. Ready for official character artwork, origin story, and issue appearances.",
+          shortBioAr: "نبذة تعريفية تجريبية. جاهزة لإضافة الرسم الرسمي وقصة النشأة والأعداد المرتبطة.",
+          backstoryEn: "Placeholder Backstory: A brilliant Egyptian engineer from Alexandria bridging modern science with ancient geometric principles.",
+          backstoryAr: "قصة الخلفية (نص تجريبي): مهندسة مصرية نابغة من الإسكندرية تجمع بين العلوم الحديثة والهندسة القديمة.",
+          personalityEn: "Inventive, fearless, optimistic, resourceful.",
+          personalityAr: "مبتكرة، جريئة، ومتفائلة.",
+          abilities: ["Ability Slot 01", "Ability Slot 02"],
+          powerStats: { strength: 78, speed: 88, intellect: 97, heritage: 89 },
+          artVariant: "slot-char-3",
+          customImage: ""
+        },
+        {
+          id: "char-04",
+          nameEn: "[CHARACTER PLACEHOLDER 04]",
+          nameAr: "[اسم الشخصية 04 — قابل للتعديل]",
+          aliasEn: "Title / Epithet Placeholder",
+          aliasAr: "اللقب — قابل للتعديل",
+          universeId: "univ-03",
+          categoryEn: "Mystic",
+          categoryAr: "أسطوري",
+          shortBioEn: "Neutral character profile placeholder. Designed to showcase original Egyptian folklore and desert mythology characters.",
+          shortBioAr: "نبذة تعريفية تجريبية. مخصصة لعرض شخصيات الفلكلور المصري وأساطير الصحراء.",
+          backstoryEn: "Placeholder Backstory: Keeper of desert traditions and ancient star maps across the Western Desert.",
+          backstoryAr: "قصة الخلفية (نص تجريبي): حارس تقاليد الصحراء وخرائط النجوم القديمة في الصحراء الغربية.",
+          personalityEn: "Wise, poetic, steadfast.",
+          personalityAr: "حكيم، عميق، وثابت.",
+          abilities: ["Ability Slot 01", "Ability Slot 02"],
+          powerStats: { strength: 82, speed: 84, intellect: 91, heritage: 98 },
+          artVariant: "slot-char-4",
+          customImage: ""
+        }
+      ],
+      comics: [
+        {
+          id: "issue-01",
+          issueNumber: 1,
+          titleEn: "[ISSUE #01 — EDITABLE STORY TITLE]",
+          titleAr: "[العدد 01 — عنوان القصة القابل للتعديل]",
+          releaseDate: "2026-03-15",
+          universeId: "univ-01",
+          characterIds: ["char-01", "char-03"],
+          genreEn: "Egyptian Action / Origin",
+          genreAr: "أكشن مصري / بداية القصة",
+          synopsisEn: "Placeholder Story Description: Upload the official COMICS+ Issue #01 cover artwork and update this synopsis with the debut chapter of our Egyptian universe.",
+          synopsisAr: "وصف تجريبي للقصة: ارفع غلاف العدد الأول الرسمي وحدّث هذا الملخص بالفصل الافتتاحي لعالمنا المصري.",
+          writer: "COMICS+ Narrative Team",
+          artist: "COMICS+ Art Studio",
+          pagesCount: 32,
+          digitalAvailable: true,
+          purchaseAvailable: true,
+          artVariant: "slot-comic-1",
+          customImage: "",
+          readerPanels: [
+            { caption: "PAGE 01 — CAIRO, DUSK OVER THE NILE.", dialog: '"Every legend in Egypt begins with a single spark..."', variant: "env-cairo" },
+            { caption: "PAGE 02 — BENEATH THE ANCIENT STONE.", dialog: '"The sanctuary seal has awakened after centuries."', variant: "env-temple" }
+          ]
+        },
+        {
+          id: "issue-02",
+          issueNumber: 2,
+          titleEn: "[ISSUE #02 — EDITABLE STORY TITLE]",
+          titleAr: "[العدد 02 — عنوان القصة القابل للتعديل]",
+          releaseDate: "2026-05-01",
+          universeId: "univ-02",
+          characterIds: ["char-02"],
+          genreEn: "Temple Mystery / Adventure",
+          genreAr: "غموض المعابد / مغامرة",
+          synopsisEn: "Placeholder Story Description: Dedicated slot for Issue #02 official cover artwork, credits, and synopsis.",
+          synopsisAr: "وصف تجريبي للقصة: مساحة مخصصة لغلاف العدد الثاني الرسمي وبيانات القصة.",
+          writer: "COMICS+ Narrative Team",
+          artist: "COMICS+ Art Studio",
+          pagesCount: 28,
+          digitalAvailable: true,
+          purchaseAvailable: true,
+          artVariant: "slot-comic-2",
+          customImage: "",
+          readerPanels: [
+            { caption: "PAGE 01 — LUXOR SANCTUARY ARCHIVES.", dialog: '"Follow the hieroglyphic cipher before midnight."', variant: "env-temple" }
+          ]
+        },
+        {
+          id: "issue-03",
+          issueNumber: 3,
+          titleEn: "[ISSUE #03 — EDITABLE STORY TITLE]",
+          titleAr: "[العدد 03 — عنوان القصة القابل للتعديل]",
+          releaseDate: "2026-07-10",
+          universeId: "univ-01",
+          characterIds: ["char-03", "char-01"],
+          genreEn: "Sci-Fi / Cairo Urban",
+          genreAr: "خيال علمي / القاهرة",
+          synopsisEn: "Placeholder Story Description: Dedicated slot for Issue #03 official cover artwork and storyline details.",
+          synopsisAr: "وصف تجريبي للقصة: مساحة مخصصة لغلاف العدد الثالث الرسمي وتفاصيل الأحداث.",
+          writer: "COMICS+ Narrative Team",
+          artist: "COMICS+ Art Studio",
+          pagesCount: 30,
+          digitalAvailable: true,
+          purchaseAvailable: false,
+          artVariant: "slot-comic-3",
+          customImage: "",
+          readerPanels: [
+            { caption: "PAGE 01 — ALEXANDRIA HARBOR.", dialog: '"The signal is coming from across the Mediterranean."', variant: "env-cairo" }
+          ]
+        },
+        {
+          id: "issue-04",
+          issueNumber: 4,
+          titleEn: "[ISSUE #04 — EDITABLE STORY TITLE]",
+          titleAr: "[العدد 04 — عنوان القصة القابل للتعديل]",
+          releaseDate: "2026-09-20",
+          universeId: "univ-03",
+          characterIds: ["char-04"],
+          genreEn: "Desert Mythology / Fantasy",
+          genreAr: "أساطير الصحراء / فانتازيا",
+          synopsisEn: "Placeholder Story Description: Dedicated slot for Issue #04 official cover artwork and storyline details.",
+          synopsisAr: "وصف تجريبي للقصة: مساحة مخصصة لغلاف العدد الرابع الرسمي وتفاصيل الأحداث.",
+          writer: "COMICS+ Narrative Team",
+          artist: "COMICS+ Art Studio",
+          pagesCount: 36,
+          digitalAvailable: false,
+          purchaseAvailable: true,
+          artVariant: "slot-comic-4",
+          customImage: "",
+          readerPanels: []
+        }
+      ],
+      products: [
+        {
+          id: "prod-01",
+          category: "Character Merchandise",
+          nameEn: "[PRODUCT PLACEHOLDER — OFFICIAL APPAREL]",
+          nameAr: "[منتج تجريبي — ملابس رسمية]",
+          descEn: "Official COMICS+ merchandise concept slot. Specs, sizes, and pricing will be published upon storefront launch.",
+          descAr: "نموذج مبدئي لمنتجات كوميكس+ الرسمية. المقاسات والأسعار تُعلن عند الإطلاق.",
+          priceLabel: "Price: TBD / Coming Soon",
+          artVariant: "env-cairo"
+        },
+        {
+          id: "prod-02",
+          category: "Posters",
+          nameEn: "[PRODUCT PLACEHOLDER — ISSUE #01 ART POSTER]",
+          nameAr: "[منتج تجريبي — ملصق العدد الأول]",
+          descEn: "Archival art print slot featuring official COMICS+ key artwork. Dimensions and edition details coming soon.",
+          descAr: "ملصق فني مطبوع للعمل الرسمي. المقاسات والتفاصيل قريباً.",
+          priceLabel: "Price: TBD / Coming Soon",
+          artVariant: "env-temple"
+        },
+        {
+          id: "prod-03",
+          category: "Figurines",
+          nameEn: "[PRODUCT PLACEHOLDER — COLLECTOR STATUE]",
+          nameAr: "[منتج تجريبي — مجسم لهواة الجمع]",
+          descEn: "Sculpted collectible figurine concept slot for original COMICS+ characters. Pre-order schedule coming soon.",
+          descAr: "مجسم تذكاري لشخصيات كوميكس+ الأصلية. مواعيد الحجز قريباً.",
+          priceLabel: "Price: TBD / Coming Soon",
+          artVariant: "env-desert"
+        },
+        {
+          id: "prod-04",
+          category: "T-Shirts",
+          nameEn: "[PRODUCT PLACEHOLDER — COMICS+ EDITION TEE]",
+          nameAr: "[منتج تجريبي — تي شيرت كوميكس+]",
+          descEn: "Egyptian cotton graphic T-shirt slot featuring official COMICS+ artwork.",
+          descAr: "تي شيرت قطن مصري بطباعة كوميكس+ الرسمية.",
+          priceLabel: "Price: TBD / Coming Soon",
+          artVariant: "env-cairo"
+        },
+        {
+          id: "prod-05",
+          category: "Collectibles",
+          nameEn: "[PRODUCT PLACEHOLDER — EMBLEM PIN SET]",
+          nameAr: "[منتج تجريبي — مجموعة شارات معدنية]",
+          descEn: "Collector enamel pin set representing the fictional worlds of COMICS+.",
+          descAr: "مجموعة شارات معدنية تمثل عوالم كوميكس+.",
+          priceLabel: "Price: TBD / Coming Soon",
+          artVariant: "env-temple"
+        },
+        {
+          id: "prod-06",
+          category: "Art Prints",
+          nameEn: "[PRODUCT PLACEHOLDER — SIGNED CONCEPT FOLIO]",
+          nameAr: "[منتج تجريبي — ملف لوحات فنية]",
+          descEn: "Curated portfolio of Egyptian worldbuilding plates from the Cairo studio.",
+          descAr: "مجموعة مختارة من لوحات بناء العوالم من استوديو القاهرة.",
+          priceLabel: "Price: TBD / Coming Soon",
+          artVariant: "env-desert"
+        }
+      ],
+      news: [
+        {
+          id: "news-01",
+          tagEn: "STUDIO ANNOUNCEMENT",
+          tagAr: "إعلان الاستوديو",
+          date: "2026-12-04",
+          titleEn: "COMICS+ UNVEILS ITS ORIGINAL EGYPTIAN COMIC UNIVERSE IDENTITY",
+          titleAr: "كوميكس+ تكشف عن هويتها الرسمية لعالم القصص المصورة المصري",
+          excerptEn: "Rooted in Egyptian heritage and contemporary Cairo storytelling, COMICS+ opens its official portal for readers, creators, and partners.",
+          excerptAr: "انطلاقاً من التراث المصري وسرديات القاهرة المعاصرة، تفتتح كوميكس+ منصتها الرسمية للقراء والمبدعين.",
+          bodyEn: "COMICS+ is building an original Egyptian intellectual property universe—combining authentic Egyptian mythology, historical mystery, and vibrant modern urban life with international comic book production quality.",
+          bodyAr: "تبني كوميكس+ عالماً مصرياً أصيلاً للملكية الفكرية يجمع بين الأساطير المصرية والتاريخ والواقع المعاصر بجودة إنتاج عالمية.",
+          artVariant: "env-cairo",
+          featured: true
+        },
+        {
+          id: "news-02",
+          tagEn: "ART DIRECTION",
+          tagAr: "التوجيه الفني",
+          date: "2026-11-20",
+          titleEn: "DESIGNING AUTHENTIC EGYPTIAN WORLDS: TEMPLES, DESERTS & CAIRO STREETS",
+          titleAr: "تصميم عوالم مصرية أصيلة: المعابد والصحراء وشوارع القاهرة",
+          excerptEn: "How our art team blends hieroglyphic geometry, papyrus textures, and dramatic Egyptian lighting.",
+          excerptAr: "كيف يمزج فريقنا الفني بين الهندسة الفرعونية وملمس البردي والإضاءة السينمائية.",
+          bodyEn: "Every environment in COMICS+ is grounded in real Egyptian geography and cultural detail—creating an unmistakable visual signature.",
+          bodyAr: "كل بيئة في كوميكس+ تستند إلى الجغرافيا والثقافة المصرية الأصيلة لصناعة بصمة بصرية فريدة.",
+          artVariant: "env-temple",
+          featured: false
+        },
+        {
+          id: "news-03",
+          tagEn: "COMMUNITY & EXHIBITIONS",
+          tagAr: "فعاليات ومعارض",
+          date: "2026-11-05",
+          titleEn: "CALL FOR EGYPTIAN COMIC ILLUSTRATORS & STORYTELLERS",
+          titleAr: "دعوة للرسامين وكتّاب القصص المصورة المصريين",
+          excerptEn: "Our Cairo studio welcomes portfolio submissions from artists, colorists, and writers.",
+          excerptAr: "يرحب استوديو القاهرة بأعمال الرسامين والملونين والكتاب المصريين.",
+          bodyEn: "Use the Creative Collaboration tab in our Contact section to share your portfolio with the COMICS+ editorial team.",
+          bodyAr: "استخدم قسم التعاون الإبداعي في نموذج التواصل لمشاركة أعمالك مع فريق التحرير في كوميكس+.",
+          artVariant: "env-desert",
+          featured: false
+        }
+      ]
+    };
+
+    // -----------------------------------------------------------------------
+    // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // -----------------------------------------------------------------------
+    let studioData = loadStudioData();
+    let currentLang = 'en';
+    let selectedUniverseId = studioData.universes[0]?.id || 'univ-01';
+    let selectedProductCategory = 'ALL';
+    let currentReaderIssue = null;
+    let currentReaderPageIdx = 0;
+    let currentCmsTab = 'universe';
+    let pendingUploadTargetId = null;
+
+    function loadStudioData() {
+      try {
+        const saved = localStorage.getItem('comics_plus_egypt_studio_v2');
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn('Storage unavailable, using default studio dataset.');
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+    }
+
+    function saveStudioData() {
+      try {
+        localStorage.setItem('comics_plus_egypt_studio_v2', JSON.stringify(studioData));
+      } catch (e) {
+        console.warn('Could not persist to localStorage.');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. INITIALIZATION, FAVICON SYNC & LOADER
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Ensure official emblem renders reliably everywhere
+      hydrateOfficialLogos();
+
+      // Inject Hero Centerpiece Original Egyptian SVG Art
+      document.getElementById('hero-centerpiece-art').innerHTML = renderArtworkSurface({ artVariant: 'hero-egypt' });
+
+      // Spawn subtle golden sand/solar embers in Hero
+      spawnHeroParticles();
+
+      // Populate dynamic filters & render all sections
+      refreshAllViews();
+
+      // Setup Scroll Reveal Observer
+      initScrollObserver();
+
+      // Setup subtle mouse parallax on hero artwork
+      initHeroParallax();
+
+      // Animate Loader Bar & Dismiss Curtain
+      const loaderBar = document.getElementById('loader-bar');
+      if (loaderBar) {
+        setTimeout(() => { loaderBar.style.width = '100%'; }, 100);
+      }
+      setTimeout(dismissLoader, 1100);
+    });
+
+    function dismissLoader() {
+      const curtain = document.getElementById('loading-curtain');
+      if (!curtain || curtain.classList.contains('hidden')) return;
+      curtain.style.opacity = '0';
+      setTimeout(() => curtain.classList.add('hidden'), 450);
+    }
+
+    function spawnHeroParticles() {
+      const container = document.getElementById('hero-particles');
+      if (!container) return;
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('span');
+        const size = Math.random() * 5 + 2;
+        dot.style.position = 'absolute';
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.background = i % 2 === 0 ? '#FFD100' : '#F9E9D4';
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.bottom = `${Math.random() * 35}%`;
+        dot.style.opacity = '0';
+        dot.style.animation = `emberRise ${4 + Math.random() * 5}s linear ${Math.random() * 4}s infinite`;
+        container.appendChild(dot);
+      }
+    }
+
+    function initHeroParallax() {
+      const stage = document.getElementById('hero-parallax-stage');
+      if (!stage) return;
+      window.addEventListener('mousemove', (e) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const x = (e.clientX / window.innerWidth - 0.5) * 14;
+        const y = (e.clientY / window.innerHeight - 0.5) * 14;
+        stage.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    }
+
+    function initScrollObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+    }
+
+
+    // ---- Full-page Arabic layer (dictionary + brand name + attributes) ----
+    const AR_EXTRA = {"ENTER THE WORLD OF COMICS+":"ادخل عالم كوميكس+","COMICS+ EGYPT • ORIGINAL IP":"كوميكس+ مصر • ملكية فكرية أصلية","UNIV-01":"عالم-01","ORIGINAL CHARACTER ARTWORK SLOT":"مكان صورة الشخصية الأصلية","Upload Original Egyptian Character Art":"ارفع صورة الشخصية المصرية الأصلية","Ability Slot 01":"القدرة 01","Ability Slot 02":"القدرة 02","OFFICIAL COVER ARTWORK SLOT":"مكان الغلاف الرسمي","Upload Official COMICS+ Issue Cover":"ارفع الغلاف الرسمي للعدد","+ Comic Issue":"+ عدد كوميكس","Reset Default Studio Data":"إعادة البيانات الافتراضية","Export JSON":"تصدير JSON","Skip Intro": "تخطي المقدمة", "Original Egyptian Comic Universe": "عالم كوميكس مصري أصلي", "ORIGINAL EGYPTIAN UNIVERSE": "عالم مصري أصلي", "EGYPT // 01": "مصر // 01", "PANEL 01": "لوحة 01", "PANEL 02": "لوحة 02", "PANEL 03": "لوحة 03", "PANEL 04 • IP UNIVERSE": "لوحة 04 • عالم الملكية الفكرية", "COMICS": "كوميكس", "Comics": "كوميكس", "Animation": "رسوم متحركة", "Film & Series": "أفلام ومسلسلات", "Games & Merch": "ألعاب ومنتجات", "Reset": "إعادة ضبط", "All Universes": "كل العوالم", "All Characters": "كل الشخصيات", "All Genres": "كل الأنواع", "All Issues": "كل الأعداد", "Newest Releases": "أحدث الإصدارات", "Issue # (Low to High)": "رقم العدد (من الأقل للأعلى)", "Issue # (High to Low)": "رقم العدد (من الأعلى للأقل)", "General & Fan Mail": "رسائل عامة ومعجبين", "Creative Collaboration": "تعاون إبداعي", "Business & IP Partnership": "شراكات الأعمال والملكية الفكرية", "EMAIL": "البريد الإلكتروني", "Instagram": "إنستجرام", "X / Twitter": "إكس / تويتر", "YouTube": "يوتيوب", "Behance": "بيهانس", "DISPATCH ALERT": "تنبيه عاجل", "COMICS+ Entertainment Studio • كوميكس+": "استوديو كوميكس+ للترفيه", "AN ORIGINAL EGYPTIAN COMIC BOOK UNIVERSE": "عالم كوميكس مصري أصلي", "Home": "الرئيسية", "About": "من نحن", "Universe": "العالم", "Characters": "الشخصيات", "Products": "المنتجات", "News": "الأخبار", "Contact": "تواصل معنا", "© 2026 COMICS+ Egypt. All Original IP & Characters Reserved.": "© 2026 كوميكس+ مصر. جميع حقوق الملكية الفكرية والشخصيات الأصلية محفوظة.", "DIGITAL EDITION": "النسخة الرقمية", "ISSUE READER": "قارئ العدد", "Close ✕": "إغلاق ✕", "← Previous Page": "الصفحة السابقة →", "Next Page →": "← الصفحة التالية", "COMICS+ ARCHIVE": "أرشيف كوميكس+", "SCALABLE CONTENT & ARTWORK ENGINE": "نظام إدارة المحتوى والأعمال الفنية", "COMICS+ STUDIO CMS": "لوحة تحكم استوديو كوميكس+", "+ Universe": "+ عالم", "+ Character": "+ شخصية", "+ Comic": "+ كوميك", "+ Product": "+ منتج", "+ News": "+ خبر", "No universes added yet. Use Studio CMS to add one.": "لا توجد عوالم بعد. استخدم لوحة التحكم لإضافة عالم.", "EGYPTIAN WORLD DOSSIER": "ملف العالم المصري", "Reset Filters": "إعادة ضبط الفلاتر", "Read Issue Details →": "← تفاصيل العدد", "No linked comic issues yet.": "لا توجد أعداد مرتبطة بعد.", "Digital Edition Coming Soon": "النسخة الرقمية قريبًا", "Story / Script": "القصة / السيناريو", "Art & Colors": "الرسم والألوان", "Page Count": "عدد الصفحات", "Origin": "الأصل", "COMICS+ Egypt": "كوميكس+ مصر", "Reserve your collector print copy or request distributor availability in Egypt & MENA.": "احجز نسختك المطبوعة للمقتنيات أو اسأل عن التوفر لدى الموزعين في مصر والشرق الأوسط وشمال أفريقيا.", "CONFIRM COPY RESERVATION": "تأكيد حجز النسخة", "NOTIFY ME ON LAUNCH": "نبهني عند الإطلاق", "Modern Cairo Nights Environment": "أجواء ليالي القاهرة الحديثة", "Ancient Egyptian Temple Environment": "أجواء المعبد المصري القديم", "Solar Desert Realm Environment": "أجواء مملكة الصحراء الشمسية", "CREATE NEW EGYPTIAN UNIVERSE": "إنشاء عالم مصري جديد", "PUBLISH UNIVERSE": "نشر العالم", "ADD ORIGINAL CHARACTER": "إضافة شخصية أصلية", "Upload Official Character Artwork (Optional)": "ارفع الصورة الرسمية للشخصية (اختياري)", "ADD CHARACTER TO ROSTER": "إضافة الشخصية للقائمة", "PUBLISH NEW COMIC ISSUE": "نشر عدد كوميكس جديد", "Upload Official Cover Artwork (Optional)": "ارفع الغلاف الرسمي (اختياري)", "PUBLISH COMIC ISSUE": "نشر العدد", "ADD MERCHANDISE SLOT": "إضافة منتج", "Character Merchandise": "منتجات الشخصيات", "Posters": "بوسترات", "T-Shirts": "تيشرتات", "Collectibles": "مقتنيات", "Figurines": "مجسمات", "Art Prints": "مطبوعات فنية", "ADD PRODUCT SLOT": "إضافة المنتج", "PUBLISH NEWS / ANNOUNCEMENT": "نشر خبر / إعلان", "PUBLISH NEWS": "نشر الخبر", "Upload Official Character Illustration": "ارفع الرسم الرسمي للشخصية", "Digital preview pages will be uploaded soon.": "صفحات المعاينة الرقمية هتتضاف قريبًا.", "COMICS+ PRINT EDITION ORDER": "طلب النسخة المطبوعة من كوميكس+", "Full Name": "الاسم بالكامل", "Email Address": "البريد الإلكتروني", "City / Governorate (e.g. Cairo, Giza, Alexandria)": "المدينة / المحافظة (مثال: القاهرة، الجيزة، الإسكندرية)", "Added to launch notification watchlist!": "تمت إضافتك لقائمة التنبيه عند الإطلاق!", "Universe Title (English)": "عنوان العالم (إنجليزي)", "Genre (e.g. Temple Mystery / Sci-Fi)": "النوع (مثال: غموض المعابد / خيال علمي)", "World Lore & Description (EN)": "قصة ووصف العالم (إنجليزي)", "Character Name (English)": "اسم الشخصية (إنجليزي)", "Character Title / Epithet": "لقب الشخصية", "Category (e.g. Hero, Guardian, Mystic)": "الفئة (مثال: بطل، حارس، غامض)", "Short Biography (EN)": "نبذة مختصرة (إنجليزي)", "Origin Backstory (EN)": "قصة الأصل (إنجليزي)", "Abilities (comma separated)": "القدرات (مفصولة بفاصلة)", "Issue #": "رقم العدد", "Story Title (English)": "عنوان القصة (إنجليزي)", "Genre (e.g. Egyptian Action / Mystery)": "النوع (مثال: أكشن مصري / غموض)", "Story Description (EN)": "وصف القصة (إنجليزي)", "Product Name (EN)": "اسم المنتج (إنجليزي)", "Product Description (EN)": "وصف المنتج (إنجليزي)", "Headline (EN)": "العنوان (إنجليزي)", "Short Summary (EN)": "ملخص قصير (إنجليزي)", "Full Article Body (EN)": "نص المقال كاملًا (إنجليزي)", "New Egyptian Universe added to COMICS+!": "تمت إضافة عالم مصري جديد إلى كوميكس+!", "New Character added to COMICS+ roster!": "تمت إضافة شخصية جديدة إلى كوميكس+!", "New Comic Issue published!": "تم نشر عدد كوميكس جديد!", "New Product slot added!": "تمت إضافة منتج جديد!", "News article published!": "تم نشر الخبر!", "Studio CMS reset to default Egyptian placeholders.": "تمت إعادة ضبط لوحة التحكم للمحتوى الافتراضي.", "Studio CMS JSON copied to clipboard!": "تم نسخ بيانات لوحة التحكم!", "Switched to English": "تم التبديل إلى اللغة الإنجليزية", "COMICS+ Narrative Team": "فريق السرد في كوميكس+", "COMICS+ Art Studio": "استوديو الفن في كوميكس+", "Price: TBD / Coming Soon": "السعر: يُحدد لاحقًا / قريبًا", "ART DIRECTION": "التوجيه الفني", "COMMUNITY & EXHIBITIONS": "المجتمع والمعارض", "STUDIO ANNOUNCEMENT": "إعلان من الاستوديو", "PAGE 01 — ALEXANDRIA HARBOR.": "صفحة 01 — ميناء الإسكندرية.", "PAGE 01 — CAIRO, DUSK OVER THE NILE.": "صفحة 01 — القاهرة، الغروب فوق النيل.", "PAGE 01 — LUXOR SANCTUARY ARCHIVES.": "صفحة 01 — أرشيف معبد الأقصر.", "PAGE 01 — OPENING SCENE": "صفحة 01 — المشهد الافتتاحي", "PAGE 02 — BENEATH THE ANCIENT STONE.": "صفحة 02 — تحت الحجر القديم.", "PREVIEW PANEL 01": "لوحة معاينة 01", "PREVIEW PANEL 02": "لوحة معاينة 02", "\"Every legend in Egypt begins with a single spark...\"": "\"كل أسطورة في مصر بتبدأ بشرارة واحدة...\"", "\"Exclusive Egyptian story preview slot.\"": "\"مساحة حصرية لمعاينة قصة مصرية.\"", "\"Follow the hieroglyphic cipher before midnight.\"": "\"اتبع شفرة الهيروغليفية قبل منتصف الليل.\"", "\"Temple mystery environment study.\"": "\"دراسة لأجواء غموض المعبد.\"", "\"The sanctuary seal has awakened after centuries.\"": "\"ختم المعبد صحي بعد قرون.\"", "\"The signal is coming from across the Mediterranean.\"": "\"الإشارة جاية من عبر البحر المتوسط.\""};
+    const AR_PATTERNS = [
+      [/^Page (\d+) \/ (\d+)$/i, 'صفحة $1 / $2'],
+      [/^ISSUE #?\s*(\d+)$/i, 'العدد $1'],
+      [/^Issue #?\s*(\d+)$/, 'العدد $1'],
+      [/^PAGE (\d+) — (.*)$/, 'صفحة $1 — $2']
+    ];
+    const textOrig = new WeakMap();
+    let domBusy = false, domTimer = null;
+    function trAr(raw) {
+      const t = raw.replace(/\s+/g, ' ').trim();
+      if (!t || !/[A-Za-z]/.test(t)) return null;
+      let out = AR_EXTRA[t];
+      if (out === undefined) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(t)) {
+          try { out = new Date(t + 'T12:00:00').toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) {}
+        }
+      }
+      if (out === undefined) {
+        for (const [re, rep] of AR_PATTERNS) { if (re.test(t)) { out = t.replace(re, rep); break; } }
+      }
+      if (out === undefined) out = t;
+      out = out.replace(/COMICS\+\s*EGYPT/gi, 'كوميكس+ مصر').replace(/COMICS\+/gi, 'كوميكس+').replace(/\bEGYPT\b/g, 'مصر');
+      return out === t ? null : out;
+    }
+    function applyDomTranslation() {
+      domBusy = true;
+      try {
+        const ar = currentLang === 'ar';
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+        for (const n of nodes) {
+          const tag = n.parentElement ? n.parentElement.tagName : '';
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+          const rec = textOrig.get(n);
+          if (ar) {
+            const base = (rec && n.nodeValue === rec.tr) ? rec.orig : n.nodeValue;
+            const tr = trAr(base);
+            if (tr !== null) {
+              const v = base.match(/^\s*/)[0] + tr + base.match(/\s*$/)[0];
+              textOrig.set(n, { orig: base, tr: v });
+              if (n.nodeValue !== v) n.nodeValue = v;
+            }
+          } else if (rec) {
+            if (n.nodeValue === rec.tr) n.nodeValue = rec.orig;
+            textOrig.delete(n);
+          }
+        }
+        document.querySelectorAll('[placeholder],[title],[alt],[aria-label]').forEach(el => {
+          ['placeholder', 'title', 'alt', 'aria-label'].forEach(a => {
+            if (!el.hasAttribute(a) && !el.hasAttribute('data-o-' + a)) return;
+            const k = 'data-o-' + a;
+            if (ar) {
+              const cur = el.getAttribute(a);
+              const base = el.hasAttribute(k) && el.getAttribute(a) === el.__arTr?.[a] ? el.getAttribute(k) : cur;
+              const tr = base ? trAr(base) : null;
+              if (tr !== null) { el.setAttribute(k, base); el.setAttribute(a, tr); (el.__arTr = el.__arTr || {})[a] = tr; }
+            } else if (el.hasAttribute(k)) {
+              el.setAttribute(a, el.getAttribute(k)); el.removeAttribute(k);
+            }
+          });
+        });
+        document.title = ar ? 'كوميكس+ | ادخل عالم كوميكس+' : 'COMICS+ | Enter The World of COMICS+';
+      } finally {
+        domBusy = false;
+        if (domObserver) domObserver.takeRecords();
+      }
+    }
+    const domObserver = new MutationObserver(() => {
+      if (domBusy || currentLang !== 'ar') return;
+      clearTimeout(domTimer);
+      domTimer = setTimeout(applyDomTranslation, 40);
+    });
+    domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+    // -----------------------------------------------------------------------
+    // 6. BILINGUAL SWITCHING (ENGLISH LTR <-> ARABIC RTL)
+    // -----------------------------------------------------------------------
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const html = document.documentElement;
+      html.setAttribute('lang', currentLang);
+      html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+      document.getElementById('lang-toggle-label').textContent = currentLang === 'en' ? 'عربي' : 'EN';
+
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      refreshAllViews();
+      applyDomTranslation();
+      showToast(currentLang === 'ar' ? 'تم التبديل إلى اللغة العربية' : 'Switched to English');
+    }
+
+    function tField(obj, fieldBase) {
+      if (!obj) return '';
+      return currentLang === 'ar'
+        ? (obj[fieldBase + 'Ar'] || obj[fieldBase + 'En'] || '')
+        : (obj[fieldBase + 'En'] || obj[fieldBase + 'Ar'] || '');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. NAVIGATION & MULTI-VIEW ROUTING
+    // -----------------------------------------------------------------------
+    function navigateToSection(sectionId) {
+      document.getElementById('character-profile-view').classList.add('hidden');
+      document.getElementById('issue-details-view').classList.add('hidden');
+      document.getElementById('main-experience').classList.remove('hidden');
+
+      const target = document.getElementById(sectionId);
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 30);
+      }
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. RENDER ALL SECTIONS & FILTERS
+    // -----------------------------------------------------------------------
+    function refreshAllViews() {
+      updateHeroStats();
+      populateFilterDropdowns();
+      renderUniverses();
+      renderCharacters();
+      renderComics();
+      renderProducts();
+      renderNews();
+    }
+
+    function updateHeroStats() {
+      document.getElementById('stat-universes').textContent = String(studioData.universes.length).padStart(2, '0');
+      document.getElementById('stat-characters').textContent = String(studioData.characters.length).padStart(2, '0');
+      document.getElementById('stat-issues').textContent = String(studioData.comics.length).padStart(2, '0');
+    }
+
+    function populateFilterDropdowns() {
+      const charUnivSel = document.getElementById('char-filter-universe');
+      const prevCharUniv = charUnivSel.value;
+      charUnivSel.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل العوالم' : 'All Universes'}</option>` +
+        studioData.universes.map(u => `<option value="${u.id}">${tField(u, 'title')}</option>`).join('');
+      if ([...charUnivSel.options].some(o => o.value === prevCharUniv)) charUnivSel.value = prevCharUniv;
+
+      const charCatSel = document.getElementById('char-filter-category');
+      const prevCharCat = charCatSel.value;
+      const categories = [...new Set(studioData.characters.map(c => tField(c, 'category')))];
+      charCatSel.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل التصنيفات' : 'All Categories'}</option>` +
+        categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+      if ([...charCatSel.options].some(o => o.value === prevCharCat)) charCatSel.value = prevCharCat;
+
+      const comicUnivSel = document.getElementById('comic-filter-universe');
+      comicUnivSel.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل العوالم' : 'All Universes'}</option>` +
+        studioData.universes.map(u => `<option value="${u.id}">${tField(u, 'title')}</option>`).join('');
+
+      const comicCharSel = document.getElementById('comic-filter-character');
+      comicCharSel.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل الشخصيات' : 'All Characters'}</option>` +
+        studioData.characters.map(c => `<option value="${c.id}">${tField(c, 'name')}</option>`).join('');
+
+      const comicGenreSel = document.getElementById('comic-filter-genre');
+      const genres = [...new Set(studioData.comics.map(i => tField(i, 'genre')))];
+      comicGenreSel.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل الأنواع' : 'All Genres'}</option>` +
+        genres.map(g => `<option value="${g}">${g}</option>`).join('');
+
+      const comicNumSel = document.getElementById('comic-filter-number');
+      const nums = [...new Set(studioData.comics.map(i => i.issueNumber))].sort((a, b) => a - b);
+      comicNumSel.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل الأعداد' : 'All Issues'}</option>` +
+        nums.map(n => `<option value="${n}">#${String(n).padStart(2, '0')}</option>`).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. UNIVERSE SECTION RENDERER (EGYPTIAN VISUAL ENVIRONMENTS)
+    // -----------------------------------------------------------------------
+    function renderUniverses() {
+      const stage = document.getElementById('featured-universe-stage');
+      const grid = document.getElementById('universes-grid');
+      if (!studioData.universes.length) {
+        stage.innerHTML = `<div class="p-8 bg-charcoal border border-white/20 text-center text-gray-400">No universes added yet. Use Studio CMS to add one.</div>`;
+        grid.innerHTML = '';
+        return;
+      }
+
+      const activeUniv = studioData.universes.find(u => u.id === selectedUniverseId) || studioData.universes[0];
+      const leadHero = studioData.characters.find(c => c.id === activeUniv.leadHeroId) || studioData.characters[0];
+
+      stage.innerHTML = `
+        <div class="bg-charcoal border-4 border-comicYellow shadow-[10px_10px_0px_#E31B23] grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+          <div class="lg:col-span-5 relative min-h-[280px] bg-inkBlack">
+            ${renderArtworkSurface(activeUniv, 'universe')}
+            <div class="absolute top-3 left-3 bg-inkBlack/90 border border-comicYellow px-3 py-1 text-[11px] font-extrabold uppercase text-comicYellow">
+              ${tField(activeUniv, 'genre')}
+            </div>
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-charcoal to-inkBlack">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-2.5 py-0.5 bg-brandRed text-white text-xs font-black uppercase tracking-wider">EGYPTIAN WORLD DOSSIER</span>
+                <span class="text-xs text-sandstone font-bold uppercase">${activeUniv.id.toUpperCase()}</span>
+              </div>
+              <h3 class="font-comic-title text-3xl sm:text-5xl text-comicYellow mb-4">${tField(activeUniv, 'title')}</h3>
+              <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">${tField(activeUniv, 'desc')}</p>
+              ${leadHero ? `
+                <div class="bg-inkBlack/80 border border-white/15 p-3.5 inline-flex items-center gap-3 mb-6">
+                  <span class="text-xs uppercase text-gray-400 font-bold">${currentLang === 'ar' ? 'الشخصية المحورية:' : 'Featured Character Slot:'}</span>
+                  <button onclick="openCharacterProfile('${leadHero.id}')" class="text-sm font-extrabold text-comicYellow hover:underline">
+                    ${tField(leadHero, 'name')} →
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+            <div class="flex flex-wrap gap-3 pt-4 border-t border-white/10">
+              <button onclick="filterByUniverseAndJump('${activeUniv.id}', 'characters')" class="btn-comic-yellow px-6 py-3 font-comic-title text-xl uppercase">
+                ${currentLang === 'ar' ? 'استكشف شخصيات هذا العالم' : 'EXPLORE UNIVERSE CHARACTERS'}
+              </button>
+              <button onclick="filterByUniverseAndJump('${activeUniv.id}', 'comics')" class="btn-comic-dark px-6 py-3 font-comic-title text-xl uppercase">
+                ${currentLang === 'ar' ? 'إصدارات هذا العالم' : 'VIEW UNIVERSE COMICS'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = studioData.universes.map(u => {
+        const isSelected = u.id === activeUniv.id;
+        return `
+          <div onclick="selectUniverse('${u.id}')" class="cursor-pointer bg-charcoal comic-panel overflow-hidden flex flex-col ${isSelected ? 'ring-4 ring-comicYellow' : ''}">
+            <div class="h-44 relative overflow-hidden bg-inkBlack">
+              ${renderArtworkSurface(u, 'universe')}
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+              <span class="absolute bottom-2 left-3 px-2.5 py-0.5 bg-brandRed text-white text-[10px] font-extrabold uppercase">
+                ${tField(u, 'genre')}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-comic-title text-2xl text-white mb-2">${tField(u, 'title')}</h4>
+                <p class="text-gray-300 text-xs leading-relaxed line-clamp-3 mb-4">${tField(u, 'desc')}</p>
+              </div>
+              <button class="w-full py-2.5 ${isSelected ? 'bg-comicYellow text-inkBlack' : 'bg-inkBlack text-comicYellow border border-comicYellow'} font-comic-title text-lg uppercase tracking-wider transition">
+                ${isSelected ? (currentLang === 'ar' ? 'العالم المختار ✓' : 'SELECTED WORLD ✓') : (currentLang === 'ar' ? 'استكشف العالم' : 'EXPLORE UNIVERSE')}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectUniverse(univId) {
+      selectedUniverseId = univId;
+      renderUniverses();
+    }
+
+    function filterByUniverseAndJump(univId, targetSection) {
+      if (targetSection === 'characters') {
+        document.getElementById('char-filter-universe').value = univId;
+        renderCharacters();
+        navigateToSection('characters');
+      } else {
+        document.getElementById('comic-filter-universe').value = univId;
+        renderComics();
+        navigateToSection('comics');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. CHARACTERS SECTION (WITH DIRECT ARTWORK UPLOAD) & PROFILE PAGE
+    // -----------------------------------------------------------------------
+    function renderCharacters() {
+      const grid = document.getElementById('characters-grid');
+      const univVal = document.getElementById('char-filter-universe').value;
+      const catVal = document.getElementById('char-filter-category').value;
+
+      const filtered = studioData.characters.filter(c => {
+        const matchU = univVal === 'ALL' || c.universeId === univVal;
+        const matchC = catVal === 'ALL' || tField(c, 'category') === catVal;
+        return matchU && matchC;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-charcoal border-2 border-dashed border-white/25 p-10 text-center">
+            <p class="text-gray-300 font-bold mb-3">${currentLang === 'ar' ? 'لا توجد شخصيات مطابقة للتصفية الحالية.' : 'No characters match the current filter.'}</p>
+            <button onclick="resetCharacterFilters()" class="btn-comic-yellow px-5 py-2 font-comic-title text-lg uppercase">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const univ = studioData.universes.find(u => u.id === c.universeId);
+        return `
+          <article class="bg-charcoal comic-panel flex flex-col overflow-hidden group">
+            <!-- Character Artwork Slot Container -->
+            <div class="relative aspect-[4/4.4] bg-inkBlack overflow-hidden">
+              <div onclick="openCharacterProfile('${c.id}')" class="w-full h-full cursor-pointer transition-transform duration-500 group-hover:scale-105">
+                ${renderArtworkSurface(c, 'character')}
+              </div>
+
+              <!-- Top Badges: Category + Upload Artwork Action -->
+              <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">
+                <span class="px-2.5 py-1 bg-brandRed text-white text-[10px] font-black uppercase tracking-wider border border-white">
+                  ${tField(c, 'category')}
+                </span>
+                <button onclick="triggerDirectCharUpload('${c.id}')" class="px-2.5 py-1 bg-inkBlack/90 hover:bg-comicYellow hover:text-inkBlack text-comicYellow border border-comicYellow text-[10px] font-extrabold uppercase transition" title="Upload Official Character Illustration">
+                  ↑ ${currentLang === 'ar' ? 'رفع رسم' : 'Upload Art'}
+                </button>
+              </div>
+
+              <!-- Bottom Title Overlay -->
+              <div onclick="openCharacterProfile('${c.id}')" class="cursor-pointer absolute bottom-0 inset-x-0 bg-gradient-to-t from-inkBlack via-inkBlack/85 to-transparent p-4">
+                <div class="text-[11px] font-bold uppercase text-comicYellow">${tField(c, 'alias')}</div>
+                <h3 class="font-comic-title text-2xl sm:text-3xl text-white leading-tight">${tField(c, 'name')}</h3>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between bg-charcoal">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-sandstone mb-2">
+                  ${univ ? tField(univ, 'title') : 'COMICS+ Universe'}
+                </div>
+                <p class="text-gray-300 text-xs leading-relaxed mb-3 line-clamp-3">
+                  ${tField(c, 'shortBio')}
+                </p>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  ${(c.abilities || []).slice(0, 2).map(ab => `
+                    <span class="px-2 py-0.5 bg-inkBlack border border-comicYellow/30 text-comicYellow text-[10px] font-bold">${ab}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <button onclick="openCharacterProfile('${c.id}')" class="btn-comic-yellow w-full py-2.5 font-comic-title text-xl uppercase tracking-wider">
+                ${currentLang === 'ar' ? 'ملف الشخصية' : 'DISCOVER MORE'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function triggerDirectCharUpload(charId) {
+      pendingUploadTargetId = charId;
+      document.getElementById('direct-char-art-input').click();
+    }
+
+    function handleDirectCharArtUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !pendingUploadTargetId) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const char = studioData.characters.find(c => c.id === pendingUploadTargetId);
+        if (char) {
+          char.customImage = e.target.result;
+          saveStudioData();
+          refreshAllViews();
+          if (!document.getElementById('character-profile-view').classList.contains('hidden')) {
+            openCharacterProfile(char.id);
+          }
+          showToast(currentLang === 'ar' ? 'تم تحديث رسم الشخصية بنجاح!' : 'Character artwork updated!');
+        }
+        event.target.value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCharacterFilters() {
+      document.getElementById('char-filter-universe').value = 'ALL';
+      document.getElementById('char-filter-category').value = 'ALL';
+      renderCharacters();
+    }
+
+    // Dedicated Full-Screen Character Profile Page
+    function openCharacterProfile(charId) {
+      const char = studioData.characters.find(c => c.id === charId);
+      if (!char) return;
+
+      const univ = studioData.universes.find(u => u.id === char.universeId);
+      const relatedIssues = studioData.comics.filter(i => (i.characterIds || []).includes(char.id));
+      const relatedChars = studioData.characters.filter(c => c.id !== char.id).slice(0, 3);
+
+      const view = document.getElementById('character-profile-view');
+      const content = document.getElementById('character-profile-content');
+
+      content.innerHTML = `
+        <!-- Top Breadcrumb / Back Action Bar -->
+        <div class="bg-inkBlack border-b-2 border-comicYellow px-4 sm:px-6 py-4">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateToSection('characters')" class="btn-comic-yellow px-4 py-2 font-comic-title text-lg uppercase inline-flex items-center gap-2">
+              <span>←</span>
+              <span>${currentLang === 'ar' ? 'العودة إلى الشخصيات' : 'BACK TO CHARACTERS'}</span>
+            </button>
+            <div class="flex items-center gap-3">
+              <button onclick="triggerDirectCharUpload('${char.id}')" class="px-3.5 py-1.5 bg-charcoal border border-comicYellow text-comicYellow hover:bg-comicYellow hover:text-inkBlack text-xs font-extrabold uppercase transition">
+                ↑ ${currentLang === 'ar' ? 'رفع رسم الشخصية الرسمي' : 'Upload Official Character Art'}
+              </button>
+              <span class="hidden sm:inline text-xs font-extrabold uppercase tracking-widest text-gray-400">
+                COMICS+ DOSSIER // ${char.id.toUpperCase()}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Bleed Hero Showcase with Egyptian Backdrop -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Full Character Art Slot -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-inkBlack border-4 border-white shadow-[10px_10px_0px_#E31B23] aspect-[4/4.5] overflow-hidden">
+                ${renderArtworkSurface(char, 'character')}
+              </div>
+              <div class="bg-charcoal border border-white/15 p-3.5 flex items-center justify-between text-xs">
+                <span class="text-sandstone font-bold">${currentLang === 'ar' ? 'بيئة العالم:' : 'World Environment:'}</span>
+                <span class="text-comicYellow font-extrabold uppercase">${univ ? tField(univ, 'genre') : 'Egyptian Universe'}</span>
+              </div>
+            </div>
+
+            <!-- Right Complete Dossier -->
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="px-3 py-1 bg-brandRed text-white text-xs font-black uppercase">${tField(char, 'category')}</span>
+                  ${univ ? `<button onclick="filterByUniverseAndJump('${univ.id}', 'universe')" class="px-3 py-1 bg-charcoal border border-comicYellow text-comicYellow text-xs font-bold uppercase hover:bg-comicYellow hover:text-inkBlack transition">${tField(univ, 'title')}</button>` : ''}
+                </div>
+                <div class="text-sm font-extrabold uppercase tracking-widest text-comicYellow mb-1">${tField(char, 'alias')}</div>
+                <h1 class="font-comic-title text-5xl sm:text-7xl text-white leading-none mb-4">${tField(char, 'name')}</h1>
+                <p class="text-base sm:text-lg text-papyrus/90 leading-relaxed font-medium">
+                  ${tField(char, 'shortBio')}
+                </p>
+              </div>
+
+              <!-- Origin Backstory & Personality Panels -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-charcoal comic-panel p-5">
+                  <h3 class="font-comic-title text-2xl text-comicYellow mb-2">${currentLang === 'ar' ? 'قصة النشأة' : 'ORIGIN BACKSTORY'}</h3>
+                  <p class="text-gray-300 text-sm leading-relaxed">${tField(char, 'backstory')}</p>
+                </div>
+                <div class="bg-charcoal comic-panel p-5">
+                  <h3 class="font-comic-title text-2xl text-comicYellow mb-2">${currentLang === 'ar' ? 'الشخصية والسمات' : 'PERSONALITY & TRAITS'}</h3>
+                  <p class="text-gray-300 text-sm leading-relaxed">${tField(char, 'personality')}</p>
+                </div>
+              </div>
+
+              <!-- Abilities & Attributes -->
+              <div class="bg-inkBlack border-2 border-white/20 p-6">
+                <h3 class="font-comic-title text-2xl text-white mb-4">${currentLang === 'ar' ? 'القدرات والسمات الخاصة' : 'ABILITIES & ATTRIBUTES'}</h3>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  ${(char.abilities || []).map(ab => `
+                    <span class="px-3 py-1.5 bg-brandRed/20 border border-brandRed text-white text-xs font-bold uppercase">${ab}</span>
+                  `).join('')}
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  ${Object.entries(char.powerStats || { strength: 85, speed: 85, intellect: 85, heritage: 90 }).map(([stat, val]) => `
+                    <div class="bg-charcoal p-3 border border-white/10">
+                      <div class="flex justify-between text-xs font-bold uppercase mb-1.5">
+                        <span class="text-gray-400">${stat}</span>
+                        <span class="text-comicYellow">${val}%</span>
+                      </div>
+                      <div class="w-full h-2 bg-inkBlack overflow-hidden">
+                        <div class="h-full bg-comicYellow" style="width: ${val}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Related Comic Issues -->
+              <div>
+                <h3 class="font-comic-title text-3xl text-comicYellow mb-4">${currentLang === 'ar' ? 'إصدارات كوميكس مرتبطة' : 'APPEARS IN COMIC ISSUES'}</h3>
+                ${relatedIssues.length ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    ${relatedIssues.map(iss => `
+                      <div onclick="openIssueDetails('${iss.id}')" class="cursor-pointer bg-charcoal comic-panel p-4 flex items-center gap-4">
+                        <div class="w-16 h-20 shrink-0 bg-inkBlack border border-white/20 overflow-hidden">
+                          ${renderArtworkSurface(iss, 'comic')}
+                        </div>
+                        <div>
+                          <span class="text-[10px] font-black uppercase text-brandRed">ISSUE #${String(iss.issueNumber).padStart(2, '0')}</span>
+                          <h4 class="font-comic-title text-xl text-white leading-tight">${tField(iss, 'title')}</h4>
+                          <span class="text-xs text-comicYellow font-bold mt-1 inline-block">Read Issue Details →</span>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `<p class="text-sm text-gray-400">No linked comic issues yet.</p>`}
+              </div>
+
+              <!-- Related Characters -->
+              <div class="pt-4 border-t border-white/15">
+                <h3 class="font-comic-title text-2xl text-white mb-4">${currentLang === 'ar' ? 'شخصيات أخرى في العالم' : 'RELATED CHARACTERS'}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  ${relatedChars.map(rc => `
+                    <button onclick="openCharacterProfile('${rc.id}')" class="bg-charcoal hover:border-comicYellow border border-white/20 p-3 text-left flex items-center gap-3 transition">
+                      <div class="w-12 h-12 shrink-0 overflow-hidden bg-inkBlack">${renderArtworkSurface(rc, 'character')}</div>
+                      <div>
+                        <div class="font-comic-title text-lg text-white leading-none">${tField(rc, 'name')}</div>
+                        <div class="text-[11px] text-comicYellow mt-1">${tField(rc, 'alias')}</div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('main-experience').classList.add('hidden');
+      document.getElementById('issue-details-view').classList.add('hidden');
+      view.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. COMIC ISSUES LIBRARY (WITH COVER UPLOAD) & ISSUE DETAILS PAGE
+    // -----------------------------------------------------------------------
+    function renderComics() {
+      const grid = document.getElementById('comics-grid');
+      const uVal = document.getElementById('comic-filter-universe').value;
+      const cVal = document.getElementById('comic-filter-character').value;
+      const gVal = document.getElementById('comic-filter-genre').value;
+      const nVal = document.getElementById('comic-filter-number').value;
+      const sortVal = document.getElementById('comic-sort').value;
+
+      let list = studioData.comics.filter(iss => {
+        const matchU = uVal === 'ALL' || iss.universeId === uVal;
+        const matchC = cVal === 'ALL' || (iss.characterIds || []).includes(cVal);
+        const matchG = gVal === 'ALL' || tField(iss, 'genre') === gVal;
+        const matchN = nVal === 'ALL' || String(iss.issueNumber) === nVal;
+        return matchU && matchC && matchG && matchN;
+      });
+
+      if (sortVal === 'NEWEST') {
+        list.sort((a, b) => new Date(b.releaseDate) - new Date(a.releaseDate));
+      } else if (sortVal === 'ISSUE_ASC') {
+        list.sort((a, b) => a.issueNumber - b.issueNumber);
+      } else if (sortVal === 'ISSUE_DESC') {
+        list.sort((a, b) => b.issueNumber - a.issueNumber);
+      }
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-charcoal border-2 border-dashed border-white/25 p-10 text-center">
+            <p class="text-gray-300 font-bold mb-3">${currentLang === 'ar' ? 'لا توجد إصدارات مطابقة لخيارات البحث.' : 'No comic issues match your selected filters.'}</p>
+            <button onclick="resetComicFilters()" class="btn-comic-yellow px-5 py-2 font-comic-title text-lg uppercase">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(iss => {
+        const univ = studioData.universes.find(u => u.id === iss.universeId);
+        return `
+          <article class="bg-charcoal comic-panel flex flex-col overflow-hidden group">
+            <!-- Comic Cover Art Display Slot -->
+            <div class="relative aspect-[3/4.1] bg-inkBlack overflow-hidden border-b-2 border-white/15">
+              <div onclick="openIssueDetails('${iss.id}')" class="w-full h-full cursor-pointer transition-transform duration-500 group-hover:scale-105">
+                ${renderArtworkSurface(iss, 'comic')}
+              </div>
+
+              <!-- Comic Book Corner Issue Box + Official Logo Mark -->
+              <div class="absolute top-3 left-3 bg-comicYellow text-inkBlack border-2 border-inkBlack px-2.5 py-1 shadow-[3px_3px_0px_#121212] flex items-center gap-1.5">
+                <span class="w-5 h-5 official-logo-badge !p-[1px] !shadow-none">
+                  <img src="logo.png" alt="COMICS+" class="official-brand-logo" />
+                </span>
+                <div class="font-comic-title text-xl leading-none">#${String(iss.issueNumber).padStart(2, '0')}</div>
+              </div>
+
+              <!-- Upload Cover Button -->
+              <button onclick="triggerDirectComicCoverUpload('${iss.id}')" class="absolute top-3 right-3 px-2 py-1 bg-inkBlack/90 hover:bg-comicYellow hover:text-inkBlack text-comicYellow border border-comicYellow text-[10px] font-extrabold uppercase transition z-10">
+                ↑ ${currentLang === 'ar' ? 'رفع غلاف' : 'Upload Cover'}
+              </button>
+            </div>
+
+            <!-- Metadata & Synopsis -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-sandstone font-bold mb-1">
+                  <span>${iss.releaseDate}</span>
+                  <span>${tField(iss, 'genre')}</span>
+                </div>
+                <h3 class="font-comic-title text-2xl text-white leading-tight mb-2 group-hover:text-comicYellow transition cursor-pointer" onclick="openIssueDetails('${iss.id}')">
+                  ${tField(iss, 'title')}
+                </h3>
+                <p class="text-gray-300 text-xs leading-relaxed line-clamp-3 mb-4">
+                  ${tField(iss, 'synopsis')}
+                </p>
+              </div>
+              <button onclick="openIssueDetails('${iss.id}')" class="btn-comic-yellow w-full py-2.5 font-comic-title text-xl uppercase tracking-wider">
+                ${currentLang === 'ar' ? 'تفاصيل العدد' : 'READ MORE'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function triggerDirectComicCoverUpload(issueId) {
+      pendingUploadTargetId = issueId;
+      document.getElementById('direct-comic-cover-input').click();
+    }
+
+    function handleDirectComicCoverUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !pendingUploadTargetId) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const iss = studioData.comics.find(i => i.id === pendingUploadTargetId);
+        if (iss) {
+          iss.customImage = e.target.result;
+          saveStudioData();
+          refreshAllViews();
+          if (!document.getElementById('issue-details-view').classList.contains('hidden')) {
+            openIssueDetails(iss.id);
+          }
+          showToast(currentLang === 'ar' ? 'تم رفع غلاف العدد بنجاح!' : 'Official comic cover updated!');
+        }
+        event.target.value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetComicFilters() {
+      document.getElementById('comic-filter-universe').value = 'ALL';
+      document.getElementById('comic-filter-character').value = 'ALL';
+      document.getElementById('comic-filter-genre').value = 'ALL';
+      document.getElementById('comic-filter-number').value = 'ALL';
+      document.getElementById('comic-sort').value = 'NEWEST';
+      renderComics();
+    }
+
+    // Dedicated Comic Issue Details Page
+    function openIssueDetails(issueId) {
+      const idx = studioData.comics.findIndex(i => i.id === issueId);
+      if (idx === -1) return;
+      const iss = studioData.comics[idx];
+      const prevIssue = idx > 0 ? studioData.comics[idx - 1] : null;
+      const nextIssue = idx < studioData.comics.length - 1 ? studioData.comics[idx + 1] : null;
+      const univ = studioData.universes.find(u => u.id === iss.universeId);
+      const featuredChars = studioData.characters.filter(c => (iss.characterIds || []).includes(c.id));
+
+      const view = document.getElementById('issue-details-view');
+      const content = document.getElementById('issue-details-content');
+
+      content.innerHTML = `
+        <!-- Top Bar -->
+        <div class="bg-inkBlack border-b-2 border-comicYellow px-4 sm:px-6 py-4">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateToSection('comics')" class="btn-comic-yellow px-4 py-2 font-comic-title text-lg uppercase inline-flex items-center gap-2">
+              <span>←</span>
+              <span>${currentLang === 'ar' ? 'العودة إلى الإصدارات' : 'BACK TO COMIC LIBRARY'}</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="triggerDirectComicCoverUpload('${iss.id}')" class="px-3 py-1.5 bg-charcoal border border-comicYellow text-comicYellow text-xs font-extrabold uppercase">
+                ↑ ${currentLang === 'ar' ? 'رفع غلاف رسمي' : 'Upload Official Cover'}
+              </button>
+              ${prevIssue ? `<button onclick="openIssueDetails('${prevIssue.id}')" class="px-3 py-1.5 bg-charcoal border border-white/25 hover:border-comicYellow text-xs font-bold uppercase">← Prev #${prevIssue.issueNumber}</button>` : ''}
+              ${nextIssue ? `<button onclick="openIssueDetails('${nextIssue.id}')" class="px-3 py-1.5 bg-charcoal border border-white/25 hover:border-comicYellow text-xs font-bold uppercase">Next #${nextIssue.issueNumber} →</button>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Large Comic Book Cover -->
+            <div class="lg:col-span-4">
+              <div class="bg-inkBlack border-4 border-white shadow-[12px_12px_0px_#FFD100] aspect-[3/4.2] overflow-hidden relative">
+                ${renderArtworkSurface(iss, 'comic')}
+                <div class="absolute top-4 left-4 bg-comicYellow text-inkBlack border-2 border-inkBlack px-3 py-1.5 flex items-center gap-2">
+                  <span class="w-6 h-6 official-logo-badge !p-[1px] !shadow-none">
+                    <img src="logo.png" alt="COMICS+" class="official-brand-logo" />
+                  </span>
+                  <div class="font-comic-title text-2xl leading-none">#${String(iss.issueNumber).padStart(2, '0')}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Complete Issue Information & Actions -->
+            <div class="lg:col-span-8 space-y-6">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="px-3 py-1 bg-brandRed text-white text-xs font-black uppercase">${tField(iss, 'genre')}</span>
+                  ${univ ? `<span class="px-3 py-1 bg-charcoal border border-comicYellow text-comicYellow text-xs font-bold uppercase">${tField(univ, 'title')}</span>` : ''}
+                  <span class="text-xs text-sandstone font-bold">Release Date: ${iss.releaseDate}</span>
+                </div>
+                <h1 class="font-comic-title text-4xl sm:text-6xl text-white leading-none mb-4">${tField(iss, 'title')}</h1>
+                <p class="text-papyrus/90 text-base sm:text-lg leading-relaxed">${tField(iss, 'synopsis')}</p>
+              </div>
+
+              <!-- Primary Action Buttons: Read Online & Buy Now -->
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                ${iss.digitalAvailable ? `
+                  <button onclick="openReaderModal('${iss.id}')" class="btn-comic-yellow px-7 py-3.5 font-comic-title text-2xl uppercase inline-flex items-center gap-2">
+                    <span>📖</span>
+                    <span>${currentLang === 'ar' ? 'اقرأ العدد أونلاين' : 'READ ONLINE'}</span>
+                  </button>
+                ` : `
+                  <span class="px-5 py-3 bg-charcoal border border-white/20 text-xs font-bold uppercase text-gray-400">Digital Edition Coming Soon</span>
+                `}
+
+                ${iss.purchaseAvailable ? `
+                  <button onclick="openBuyIssueModal('${iss.id}')" class="btn-comic-red px-7 py-3.5 font-comic-title text-2xl uppercase inline-flex items-center gap-2">
+                    <span>🛒</span>
+                    <span>${currentLang === 'ar' ? 'اطلب النسخة المطبوعة' : 'BUY NOW'}</span>
+                  </button>
+                ` : ''}
+              </div>
+
+              <!-- Credits & Specs Box -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-charcoal border border-white/15 p-4">
+                <div>
+                  <div class="text-[10px] uppercase text-gray-400 font-bold">Story / Script</div>
+                  <div class="text-sm font-bold text-white">${iss.writer || 'COMICS+ Studio'}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase text-gray-400 font-bold">Art & Colors</div>
+                  <div class="text-sm font-bold text-white">${iss.artist || 'COMICS+ Art Team'}</div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase text-gray-400 font-bold">Page Count</div>
+                  <div class="text-sm font-bold text-comicYellow">${iss.pagesCount || 32} Pages</div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase text-gray-400 font-bold">Origin</div>
+                  <div class="text-sm font-bold text-white">COMICS+ Egypt</div>
+                </div>
+              </div>
+
+              <!-- Featured Characters -->
+              <div>
+                <h3 class="font-comic-title text-2xl text-comicYellow mb-3">${currentLang === 'ar' ? 'الشخصيات المشاركة في العدد' : 'MAIN CHARACTERS'}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  ${featuredChars.map(fc => `
+                    <div onclick="openCharacterProfile('${fc.id}')" class="cursor-pointer bg-charcoal comic-panel p-3.5 flex items-center gap-3.5">
+                      <div class="w-14 h-14 bg-inkBlack shrink-0 overflow-hidden">${renderArtworkSurface(fc, 'character')}</div>
+                      <div>
+                        <div class="font-comic-title text-xl text-white leading-none">${tField(fc, 'name')}</div>
+                        <div class="text-xs text-comicYellow font-bold mt-1">${tField(fc, 'alias')} • View Profile →</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Preview Panels Strip -->
+              <div>
+                <h3 class="font-comic-title text-2xl text-white mb-3">${currentLang === 'ar' ? 'لقطات من داخل العدد' : 'ENVIRONMENT & STORY PREVIEW'}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  ${(iss.readerPanels && iss.readerPanels.length ? iss.readerPanels : [
+                    { caption: 'PREVIEW PANEL 01', dialog: '"Exclusive Egyptian story preview slot."', variant: 'env-cairo' },
+                    { caption: 'PREVIEW PANEL 02', dialog: '"Temple mystery environment study."', variant: 'env-temple' }
+                  ]).map(panel => `
+                    <div class="bg-inkBlack border-2 border-white/20 p-2.5">
+                      <div class="aspect-square overflow-hidden mb-2">${renderArtworkSurface({ artVariant: panel.variant }, 'universe')}</div>
+                      <div class="text-[10px] font-black uppercase text-comicYellow">${panel.caption}</div>
+                      <div class="text-xs text-gray-300 italic mt-1">${panel.dialog}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('main-experience').classList.add('hidden');
+      document.getElementById('character-profile-view').classList.add('hidden');
+      view.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Interactive Online Comic Reader Modal
+    function openReaderModal(issueId) {
+      const iss = studioData.comics.find(i => i.id === issueId);
+      if (!iss || !iss.readerPanels || !iss.readerPanels.length) {
+        showToast('Digital preview pages will be uploaded soon.');
+        return;
+      }
+      currentReaderIssue = iss;
+      currentReaderPageIdx = 0;
+      document.getElementById('reader-title').textContent = tField(iss, 'title');
+      renderReaderPage();
+      document.getElementById('reader-modal').classList.remove('hidden');
+    }
+
+    function renderReaderPage() {
+      if (!currentReaderIssue) return;
+      const pages = currentReaderIssue.readerPanels;
+      const page = pages[currentReaderPageIdx];
+      document.getElementById('reader-page-indicator').textContent = `Page ${currentReaderPageIdx + 1} / ${pages.length}`;
+      document.getElementById('reader-canvas').innerHTML = `
+        <div class="bg-comicYellow text-inkBlack px-3 py-1.5 font-black text-xs uppercase border-2 border-inkBlack mb-3">
+          ${page.caption}
+        </div>
+        <div class="aspect-[16/11] bg-inkBlack border-2 border-inkBlack overflow-hidden mb-4">
+          ${renderArtworkSurface({ artVariant: page.variant }, 'universe')}
+        </div>
+        <div class="speech-bubble p-4 text-sm sm:text-base font-extrabold">
+          ${page.dialog}
+        </div>
+      `;
+    }
+
+    function changeReaderPage(delta) {
+      if (!currentReaderIssue) return;
+      const total = currentReaderIssue.readerPanels.length;
+      currentReaderPageIdx = (currentReaderPageIdx + delta + total) % total;
+      renderReaderPage();
+    }
+
+    function closeReaderModal() {
+      document.getElementById('reader-modal').classList.add('hidden');
+    }
+
+    function openBuyIssueModal(issueId) {
+      const iss = studioData.comics.find(i => i.id === issueId);
+      if (!iss) return;
+      document.getElementById('generic-modal-tag').textContent = 'COMICS+ PRINT EDITION ORDER';
+      document.getElementById('generic-modal-body').innerHTML = `
+        <div class="space-y-4">
+          <h3 class="font-comic-title text-3xl text-white">${tField(iss, 'title')}</h3>
+          <p class="text-sm text-gray-300">Reserve your collector print copy or request distributor availability in Egypt & MENA.</p>
+          <form onsubmit="handleOrderReservation(event, '${tField(iss, 'title').replace(/'/g, "\\'")}')" class="space-y-3">
+            <input type="text" required placeholder="Full Name" class="w-full bg-inkBlack border border-white/25 px-3.5 py-2.5 text-sm text-white outline-none focus:border-comicYellow" />
+            <input type="email" required placeholder="Email Address" class="w-full bg-inkBlack border border-white/25 px-3.5 py-2.5 text-sm text-white outline-none focus:border-comicYellow" />
+            <input type="text" required placeholder="City / Governorate (e.g. Cairo, Giza, Alexandria)" class="w-full bg-inkBlack border border-white/25 px-3.5 py-2.5 text-sm text-white outline-none focus:border-comicYellow" />
+            <button type="submit" class="btn-comic-yellow w-full py-3 font-comic-title text-2xl uppercase">CONFIRM COPY RESERVATION</button>
+          </form>
+        </div>
+      `;
+      document.getElementById('generic-modal').classList.remove('hidden');
+    }
+
+    function handleOrderReservation(e, title) {
+      e.preventDefault();
+      closeGenericModal();
+      showToast(`Reservation logged for ${title}!`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. PRODUCTS & MERCHANDISE SECTION
+    // -----------------------------------------------------------------------
+    function renderProducts() {
+      const tabsContainer = document.getElementById('product-category-tabs');
+      const grid = document.getElementById('products-grid');
+      const categories = ['ALL', 'Character Merchandise', 'Posters', 'T-Shirts', 'Collectibles', 'Figurines', 'Art Prints'];
+
+      tabsContainer.innerHTML = categories.map(cat => {
+        const active = selectedProductCategory === cat;
+        return `
+          <button onclick="selectProductCategory('${cat}')" class="px-4 py-2 text-xs font-extrabold uppercase tracking-wider border transition ${active ? 'bg-comicYellow text-inkBlack border-inkBlack shadow-[3px_3px_0px_#E31B23]' : 'bg-inkBlack text-gray-300 border-white/20 hover:border-comicYellow'}">
+            ${cat === 'ALL' ? (currentLang === 'ar' ? 'الكل' : 'All Categories') : cat}
+          </button>
+        `;
+      }).join('');
+
+      const list = selectedProductCategory === 'ALL'
+        ? studioData.products
+        : studioData.products.filter(p => p.category === selectedProductCategory);
+
+      grid.innerHTML = list.map(prod => `
+        <article class="bg-charcoal comic-panel overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/3] bg-inkBlack overflow-hidden border-b border-white/15">
+            ${renderArtworkSurface(prod, 'product')}
+            <span class="absolute top-3 left-3 px-2.5 py-1 bg-inkBlack/90 border border-comicYellow text-comicYellow text-[10px] font-extrabold uppercase">
+              ${prod.category}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-comic-title text-2xl text-white mb-2">${tField(prod, 'name')}</h3>
+              <p class="text-gray-300 text-xs leading-relaxed mb-4">${tField(prod, 'desc')}</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="text-xs font-extrabold uppercase text-comicYellow">${prod.priceLabel}</span>
+              <button onclick="openProductModal('${prod.id}')" class="btn-comic-dark px-4 py-2 font-comic-title text-lg uppercase">
+                ${currentLang === 'ar' ? 'عرض المنتج' : 'VIEW PRODUCT'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function selectProductCategory(cat) {
+      selectedProductCategory = cat;
+      renderProducts();
+    }
+
+    function openProductModal(prodId) {
+      const prod = studioData.products.find(p => p.id === prodId);
+      if (!prod) return;
+      document.getElementById('generic-modal-tag').textContent = `MERCHANDISE VAULT // ${prod.category.toUpperCase()}`;
+      document.getElementById('generic-modal-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+          <div class="aspect-square bg-inkBlack border-2 border-white/20 overflow-hidden">
+            ${renderArtworkSurface(prod, 'product')}
+          </div>
+          <div class="space-y-4">
+            <span class="px-2.5 py-1 bg-brandRed text-white text-[10px] font-black uppercase">${prod.category}</span>
+            <h3 class="font-comic-title text-3xl text-white leading-tight">${tField(prod, 'name')}</h3>
+            <p class="text-sm text-gray-300 leading-relaxed">${tField(prod, 'desc')}</p>
+            <div class="p-3 bg-inkBlack border border-comicYellow/40 text-xs font-bold text-comicYellow">
+              ${prod.priceLabel} — Storefront checkout activates on official product launch.
+            </div>
+            <button onclick="closeGenericModal(); showToast('Added to launch notification watchlist!');" class="btn-comic-yellow w-full py-3 font-comic-title text-xl uppercase">
+              NOTIFY ME ON LAUNCH
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('generic-modal').classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 13. NEWS & UPDATES SECTION
+    // -----------------------------------------------------------------------
+    function renderNews() {
+      const grid = document.getElementById('news-grid');
+      if (!studioData.news.length) return;
+
+      const [lead, ...rest] = studioData.news;
+      grid.innerHTML = `
+        <!-- Lead Editorial Story -->
+        <article class="lg:col-span-7 bg-charcoal comic-panel overflow-hidden flex flex-col">
+          <div class="h-64 sm:h-80 bg-inkBlack relative overflow-hidden">
+            ${renderArtworkSurface(lead, 'news')}
+            <span class="absolute top-4 left-4 px-3 py-1 bg-brandRed text-white text-xs font-black uppercase">${tField(lead, 'tag')}</span>
+          </div>
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs text-comicYellow font-bold mb-2">${lead.date}</div>
+              <h3 class="font-comic-title text-3xl sm:text-4xl text-white mb-3">${tField(lead, 'title')}</h3>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-5">${tField(lead, 'excerpt')}</p>
+            </div>
+            <div>
+              <button onclick="openNewsModal('${lead.id}')" class="btn-comic-yellow px-6 py-2.5 font-comic-title text-xl uppercase">
+                ${currentLang === 'ar' ? 'اقرأ المقال كاملاً' : 'READ FULL DISPATCH'}
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Stories Column -->
+        <div class="lg:col-span-5 space-y-6">
+          ${rest.map(item => `
+            <article class="bg-charcoal comic-panel p-5 flex flex-col sm:flex-row gap-4 items-center">
+              <div class="w-full sm:w-32 h-32 shrink-0 bg-inkBlack overflow-hidden border border-white/15">
+                ${renderArtworkSurface(item, 'news')}
+              </div>
+              <div class="flex-1">
+                <div class="flex items-center justify-between text-[10px] font-black uppercase mb-1">
+                  <span class="text-comicYellow">${tField(item, 'tag')}</span>
+                  <span class="text-gray-400">${item.date}</span>
+                </div>
+                <h4 class="font-comic-title text-2xl text-white leading-tight mb-2">${tField(item, 'title')}</h4>
+                <p class="text-gray-300 text-xs line-clamp-2 mb-3">${tField(item, 'excerpt')}</p>
+                <button onclick="openNewsModal('${item.id}')" class="text-xs font-extrabold uppercase text-comicYellow hover:underline">
+                  ${currentLang === 'ar' ? 'اقرأ المزيد ←' : 'Read Article →'}
+                </button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openNewsModal(newsId) {
+      const item = studioData.news.find(n => n.id === newsId);
+      if (!item) return;
+      document.getElementById('generic-modal-tag').textContent = `${tField(item, 'tag')} • ${item.date}`;
+      document.getElementById('generic-modal-body').innerHTML = `
+        <div class="space-y-4">
+          <div class="h-56 bg-inkBlack overflow-hidden border border-white/20">${renderArtworkSurface(item, 'news')}</div>
+          <h3 class="font-comic-title text-3xl sm:text-4xl text-comicYellow leading-tight">${tField(item, 'title')}</h3>
+          <p class="text-sm sm:text-base text-gray-200 leading-relaxed">${tField(item, 'body')}</p>
+        </div>
+      `;
+      document.getElementById('generic-modal').classList.remove('hidden');
+    }
+
+    function closeGenericModal() {
+      document.getElementById('generic-modal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 14. CONTACT & COMMUNITY HANDLERS
+    // -----------------------------------------------------------------------
+    function selectContactTab(tabKey) {
+      const labels = {
+        general: 'General & Fan Mail',
+        collaboration: 'Creative Collaboration',
+        partnership: 'Business & IP Partnership'
+      };
+      document.getElementById('contact-inquiry-type').value = labels[tabKey] || labels.general;
+
+      document.querySelectorAll('.contact-tab').forEach(btn => {
+        btn.classList.remove('bg-comicYellow', 'text-inkBlack');
+        btn.classList.add('bg-inkBlack', 'text-gray-300');
+      });
+      const activeBtn = document.getElementById(`tab-contact-${tabKey}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-inkBlack', 'text-gray-300');
+        activeBtn.classList.add('bg-comicYellow', 'text-inkBlack');
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById('contact-inquiry-type').value;
+      const name = document.getElementById('contact-name').value;
+      e.target.reset();
+      showToast(currentLang === 'ar'
+        ? `شكراً ${name}! تم استلام رسالتك بنجاح.`
+        : `Thank you ${name}! Your ${type} message has been received by COMICS+.`
+      );
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast(currentLang === 'ar'
+        ? 'تم اشتراكك في نشرة كوميكس+ بنجاح!'
+        : 'Welcome to the COMICS+ Inner Circle! Subscribed.'
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 15. STUDIO CMS DRAWER (LIVE UPLOAD ARTWORK & ADD UNIVERSES/HEROES/COMICS)
+    // -----------------------------------------------------------------------
+    function openCmsDrawer() {
+      document.getElementById('cms-drawer').classList.remove('hidden');
+      switchCmsTab(currentCmsTab);
+    }
+
+    function closeCmsDrawer() {
+      document.getElementById('cms-drawer').classList.add('hidden');
+    }
+
+    function switchCmsTab(tab) {
+      currentCmsTab = tab;
+      document.querySelectorAll('.cms-tab-btn').forEach(b => {
+        b.classList.remove('bg-comicYellow', 'text-inkBlack');
+        b.classList.add('bg-inkBlack', 'text-gray-300');
+      });
+      const active = document.getElementById(`cms-tab-${tab}`);
+      if (active) {
+        active.classList.remove('bg-inkBlack', 'text-gray-300');
+        active.classList.add('bg-comicYellow', 'text-inkBlack');
+      }
+
+      const box = document.getElementById('cms-form-container');
+      const univOptions = studioData.universes.map(u => `<option value="${u.id}">${u.titleEn}</option>`).join('');
+      const envOptions = `
+        <option value="env-cairo">Modern Cairo Nights Environment</option>
+        <option value="env-temple">Ancient Egyptian Temple Environment</option>
+        <option value="env-desert">Solar Desert Realm Environment</option>
+      `;
+
+      if (tab === 'universe') {
+        box.innerHTML = `
+          <h4 class="font-comic-title text-2xl text-white">CREATE NEW EGYPTIAN UNIVERSE</h4>
+          <form onsubmit="cmsAddUniverse(event)" class="space-y-3">
+            <input name="titleEn" required placeholder="Universe Title (English)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <input name="titleAr" required placeholder="اسم العالم (بالعربية)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <input name="genreEn" required placeholder="Genre (e.g. Temple Mystery / Sci-Fi)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <textarea name="descEn" required rows="3" placeholder="World Lore & Description (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white"></textarea>
+            <textarea name="descAr" rows="2" placeholder="وصف العالم (AR)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white"></textarea>
+            <select name="artVariant" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white">${envOptions}</select>
+            <button type="submit" class="btn-comic-yellow w-full py-2.5 font-comic-title text-xl uppercase">PUBLISH UNIVERSE</button>
+          </form>
+        `;
+      } else if (tab === 'character') {
+        box.innerHTML = `
+          <h4 class="font-comic-title text-2xl text-white">ADD ORIGINAL CHARACTER</h4>
+          <form onsubmit="cmsAddCharacter(event)" class="space-y-3">
+            <input name="nameEn" required placeholder="Character Name (English)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <input name="nameAr" required placeholder="اسم الشخصية (بالعربية)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <input name="aliasEn" required placeholder="Character Title / Epithet" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <select name="universeId" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white">${univOptions}</select>
+            <input name="categoryEn" required placeholder="Category (e.g. Hero, Guardian, Mystic)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <textarea name="shortBioEn" required rows="2" placeholder="Short Biography (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white"></textarea>
+            <textarea name="backstoryEn" required rows="2" placeholder="Origin Backstory (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white"></textarea>
+            <input name="abilities" required placeholder="Abilities (comma separated)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <div class="bg-inkBlack border border-dashed border-comicYellow/50 p-3">
+              <label class="block text-[11px] font-bold text-comicYellow uppercase mb-1">Upload Official Character Artwork (Optional)</label>
+              <input type="file" name="artFile" accept="image/*" class="text-xs text-gray-300 w-full" />
+            </div>
+            <button type="submit" class="btn-comic-yellow w-full py-2.5 font-comic-title text-xl uppercase">ADD CHARACTER TO ROSTER</button>
+          </form>
+        `;
+      } else if (tab === 'comic') {
+        const charChecks = studioData.characters.map(c => `<label class="inline-flex items-center gap-1.5 text-xs mr-3"><input type="checkbox" name="chars" value="${c.id}" checked /> ${c.nameEn}</label>`).join('');
+        box.innerHTML = `
+          <h4 class="font-comic-title text-2xl text-white">PUBLISH NEW COMIC ISSUE</h4>
+          <form onsubmit="cmsAddComic(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" name="issueNumber" required min="1" value="${studioData.comics.length + 1}" placeholder="Issue #" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+              <input type="date" name="releaseDate" required value="2026-12-09" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            </div>
+            <input name="titleEn" required placeholder="Story Title (English)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <input name="titleAr" required placeholder="عنوان القصة (بالعربية)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <select name="universeId" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white">${univOptions}</select>
+            <input name="genreEn" required placeholder="Genre (e.g. Egyptian Action / Mystery)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <div class="bg-inkBlack p-2 border border-white/15">${charChecks}</div>
+            <textarea name="synopsisEn" required rows="3" placeholder="Story Description (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white"></textarea>
+            <div class="bg-inkBlack border border-dashed border-comicYellow/50 p-3">
+              <label class="block text-[11px] font-bold text-comicYellow uppercase mb-1">Upload Official Cover Artwork (Optional)</label>
+              <input type="file" name="coverFile" accept="image/*" class="text-xs text-gray-300 w-full" />
+            </div>
+            <button type="submit" class="btn-comic-yellow w-full py-2.5 font-comic-title text-xl uppercase">PUBLISH COMIC ISSUE</button>
+          </form>
+        `;
+      } else if (tab === 'product') {
+        box.innerHTML = `
+          <h4 class="font-comic-title text-2xl text-white">ADD MERCHANDISE SLOT</h4>
+          <form onsubmit="cmsAddProduct(event)" class="space-y-3">
+            <select name="category" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white">
+              <option>Character Merchandise</option>
+              <option>Posters</option>
+              <option>T-Shirts</option>
+              <option>Collectibles</option>
+              <option>Figurines</option>
+              <option>Art Prints</option>
+            </select>
+            <input name="nameEn" required placeholder="Product Name (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <textarea name="descEn" required rows="2" placeholder="Product Description (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white"></textarea>
+            <select name="artVariant" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white">${envOptions}</select>
+            <button type="submit" class="btn-comic-yellow w-full py-2.5 font-comic-title text-xl uppercase">ADD PRODUCT SLOT</button>
+          </form>
+        `;
+      } else if (tab === 'news') {
+        box.innerHTML = `
+          <h4 class="font-comic-title text-2xl text-white">PUBLISH NEWS / ANNOUNCEMENT</h4>
+          <form onsubmit="cmsAddNews(event)" class="space-y-3">
+            <input name="tagEn" required value="STUDIO ANNOUNCEMENT" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <input name="titleEn" required placeholder="Headline (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white" />
+            <textarea name="excerptEn" required rows="2" placeholder="Short Summary (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white"></textarea>
+            <textarea name="bodyEn" required rows="3" placeholder="Full Article Body (EN)" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white"></textarea>
+            <select name="artVariant" class="w-full bg-inkBlack border border-white/25 px-3 py-2 text-xs text-white">${envOptions}</select>
+            <button type="submit" class="btn-comic-yellow w-full py-2.5 font-comic-title text-xl uppercase">PUBLISH NEWS</button>
+          </form>
+        `;
+      }
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        if (!file || !file.size) return resolve('');
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result || '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function cmsAddUniverse(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const id = 'univ-' + Date.now();
+      studioData.universes.push({
+        id,
+        titleEn: fd.get('titleEn'),
+        titleAr: fd.get('titleAr'),
+        genreEn: fd.get('genreEn'),
+        genreAr: fd.get('genreEn'),
+        descEn: fd.get('descEn'),
+        descAr: fd.get('descAr') || fd.get('descEn'),
+        artVariant: fd.get('artVariant'),
+        leadHeroId: studioData.characters[0]?.id || 'char-01'
+      });
+      selectedUniverseId = id;
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('New Egyptian Universe added to COMICS+!');
+    }
+
+    async function cmsAddCharacter(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const file = fd.get('artFile');
+      const customImage = await readFileAsDataURL(file);
+
+      studioData.characters.push({
+        id: 'char-' + Date.now(),
+        nameEn: fd.get('nameEn'),
+        nameAr: fd.get('nameAr'),
+        aliasEn: fd.get('aliasEn'),
+        aliasAr: fd.get('aliasEn'),
+        universeId: fd.get('universeId'),
+        categoryEn: fd.get('categoryEn'),
+        categoryAr: fd.get('categoryEn'),
+        shortBioEn: fd.get('shortBioEn'),
+        shortBioAr: fd.get('shortBioEn'),
+        backstoryEn: fd.get('backstoryEn'),
+        backstoryAr: fd.get('backstoryEn'),
+        personalityEn: 'Authentic, resilient, and forged in Egypt.',
+        personalityAr: 'أصيل ومصمم على حماية وطنه.',
+        abilities: String(fd.get('abilities')).split(',').map(s => s.trim()).filter(Boolean),
+        powerStats: { strength: 88, speed: 90, intellect: 86, heritage: 95 },
+        artVariant: 'slot-char-custom',
+        customImage
+      });
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('New Character added to COMICS+ roster!');
+    }
+
+    async function cmsAddComic(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const charIds = fd.getAll('chars');
+      const file = fd.get('coverFile');
+      const customImage = await readFileAsDataURL(file);
+
+      studioData.comics.unshift({
+        id: 'issue-' + Date.now(),
+        issueNumber: Number(fd.get('issueNumber')),
+        titleEn: fd.get('titleEn'),
+        titleAr: fd.get('titleAr'),
+        releaseDate: fd.get('releaseDate'),
+        universeId: fd.get('universeId'),
+        characterIds: charIds,
+        genreEn: fd.get('genreEn'),
+        genreAr: fd.get('genreEn'),
+        synopsisEn: fd.get('synopsisEn'),
+        synopsisAr: fd.get('synopsisEn'),
+        writer: 'COMICS+ Narrative Team',
+        artist: 'COMICS+ Art Studio',
+        pagesCount: 32,
+        digitalAvailable: true,
+        purchaseAvailable: true,
+        artVariant: 'slot-comic-custom',
+        customImage,
+        readerPanels: [
+          { caption: 'PAGE 01 — OPENING SCENE', dialog: `"${fd.get('titleEn')} begins now!"`, variant: 'env-cairo' }
+        ]
+      });
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('New Comic Issue published!');
+    }
+
+    function cmsAddProduct(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      studioData.products.push({
+        id: 'prod-' + Date.now(),
+        category: fd.get('category'),
+        nameEn: fd.get('nameEn'),
+        nameAr: fd.get('nameEn'),
+        descEn: fd.get('descEn'),
+        descAr: fd.get('descEn'),
+        priceLabel: 'Price: TBD / Coming Soon',
+        artVariant: fd.get('artVariant')
+      });
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('New Product slot added!');
+    }
+
+    function cmsAddNews(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      studioData.news.unshift({
+        id: 'news-' + Date.now(),
+        tagEn: fd.get('tagEn'),
+        tagAr: fd.get('tagEn'),
+        date: new Date().toISOString().slice(0, 10),
+        titleEn: fd.get('titleEn'),
+        titleAr: fd.get('titleEn'),
+        excerptEn: fd.get('excerptEn'),
+        excerptAr: fd.get('excerptEn'),
+        bodyEn: fd.get('bodyEn'),
+        bodyAr: fd.get('bodyEn'),
+        artVariant: fd.get('artVariant'),
+        featured: true
+      });
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('News article published!');
+    }
+
+    function resetCmsDemoData() {
+      localStorage.removeItem('comics_plus_egypt_studio_v2');
+      studioData = JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+      selectedUniverseId = studioData.universes[0].id;
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('Studio CMS reset to default Egyptian placeholders.');
+    }
+
+    function exportStudioJson() {
+      const jsonStr = JSON.stringify(studioData, null, 2);
+      const tempArea = document.createElement('textarea');
+      tempArea.value = jsonStr;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('Studio CMS JSON copied to clipboard!');
+    }
+
+    // -----------------------------------------------------------------------
+    // 16. NON-INTRUSIVE TOAST MESSAGE UTILITY
+    // -----------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 3400);
+    }
+  </script>
+</body>
+</html>
