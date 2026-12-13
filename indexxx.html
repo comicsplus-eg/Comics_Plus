@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كوميكس+ | حكايات مصرية بروح عصرية</title>
+  <meta name="description" content="COMICS+ — دار نشر واستوديو إبداعي مصري يطور عوالم وشخصيات وقصصاً مصورة أصلية برؤية معاصرة." />
+
+  <!-- Brand fonts: Marhey (AR headings), Sigmar One (EN headings), Cairo (body; Araboto slot ready) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Marhey:wght@400;500;600;700&family=Sigmar+One&display=swap" rel="stylesheet" />
+
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="logo.png" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#E31B23',
+            brandBurgundy: '#8B1D25',
+            comicYellow: '#FFD100',
+            inkBlack: '#121212',
+            warmCream: '#F9E9D4'
+          },
+          fontFamily: {
+            headingAr: ['"Marhey"', '"Cairo"', 'sans-serif'],
+            bodyAr: ['"Araboto"', '"Cairo"', 'sans-serif'],
+            sansEn: ['"Sigmar One"', '"Cairo"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --red: #E31B23;
+      --burgundy: #8B1D25;
+      --yellow: #FFD100;
+      --ink: #121212;
+      --cream: #F9E9D4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: #121212;
+      color: #F9E9D4;
+      font-family: 'Araboto', 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Araboto', 'Cairo', sans-serif;
+    }
+
+    .font-editorial-title {
+      font-family: 'Marhey', 'Cairo', sans-serif;
+    }
+
+    .editorial-card {
+      background-color: #19181A;
+      border: 1px solid rgba(249, 233, 212, 0.16);
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .editorial-card:hover {
+      border-color: #FFD100;
+      transform: translateY(-2px);
+    }
+
+    .cream-sheet {
+      background-color: #F9E9D4;
+      color: #121212;
+    }
+
+    .official-logo-badge {
+      background: #FFFFFF;
+      border-radius: 9999px;
+      padding: 4px;
+      border: 2px solid #FFD100;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .official-logo-badge img,
+    img.official-brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .btn-primary-red {
+      background-color: #E31B23;
+      color: #FFFFFF;
+      border: 1px solid #E31B23;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary-red:hover {
+      background-color: #8B1D25;
+      border-color: #FFD100;
+    }
+
+    .btn-accent-yellow {
+      background-color: #FFD100;
+      color: #121212;
+      border: 1px solid #FFD100;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-accent-yellow:hover {
+      background-color: #F9E9D4;
+      color: #121212;
+    }
+
+    .btn-outline-cream {
+      background-color: transparent;
+      color: #F9E9D4;
+      border: 1px solid rgba(249, 233, 212, 0.35);
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-outline-cream:hover {
+      border-color: #FFD100;
+      color: #FFD100;
+      background-color: rgba(255, 209, 0, 0.06);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: #121212; }
+    ::-webkit-scrollbar-thumb { background: #8B1D25; }
+    ::-webkit-scrollbar-thumb:hover { background: #E31B23; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+    }
+  
+    /* ===== Brand typography: Marhey (AR headings) / Sigmar One (EN headings) / Cairo body ===== */
+    /* To use Araboto: add @font-face { font-family:'Araboto'; src:url('fonts/Araboto-Regular.woff2') format('woff2'); font-weight:400; } (+ other weights) */
+    h1,h2,h3{font-family:'Marhey','Cairo',sans-serif;font-weight:700}
+    html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,html[lang="en"] .font-editorial-title{
+      font-family:'Sigmar One','Cairo',sans-serif;font-weight:400;letter-spacing:0;line-height:1.2;overflow-wrap:anywhere}
+    h4,h5,h6{font-family:'Araboto','Cairo',sans-serif}
+</style>
+</head>
+<body class="bg-inkBlack text-warmCream selection:bg-comicYellow selection:text-inkBlack">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[90] max-w-sm pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-warmCream text-inkBlack border-r-4 border-brandRed px-4 py-3 shadow-xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 bg-brandRed shrink-0"></span>
+      <p id="toast-message" class="text-xs sm:text-sm font-semibold"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL STICKY NAVIGATION BAR                                       -->
+  <!-- ===================================================================== -->
+  <header id="main-navbar" class="sticky top-0 z-50 bg-inkBlack/95 backdrop-blur-md border-b border-warmCream/15">
+    <div class="border-b border-warmCream/10 bg-[#171618] px-4 py-2 text-xs hidden md:block">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 text-warmCream/80">
+          <span class="px-2 py-0.5 bg-brandBurgundy text-comicYellow font-bold text-[11px]">كوميكس+ • EGYPT</span>
+          <span data-i18n="topBarTagline">حكايات مصرية بروح عصرية — دار نشر وعوالم قصصية أصلية</span>
+        </div>
+        <button onclick="openCmsDrawer()" class="flex items-center gap-1.5 text-comicYellow hover:text-warmCream font-semibold text-xs transition">
+          <span>+</span>
+          <span data-i18n="cmsButton">إدارة المحتوى ورفع الرسومات</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#home" onclick="navigateToSection('home')" class="flex items-center gap-3 shrink-0 group" aria-label="COMICS+ Home">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 official-logo-badge transition-transform duration-200 group-hover:scale-105">
+          <img src="logo.png" alt="COMICS+ Official Logo" class="official-brand-logo" />
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-editorial-title font-extrabold text-lg sm:text-xl text-warmCream">كوميكس<span class="text-comicYellow">+</span></span>
+          <span class="text-[11px] text-warmCream/65 font-medium tracking-wide">COMICS+ PUBLISHING</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1">
+        <a href="#home" onclick="navigateToSection('home')" class="px-2.5 py-2 text-xs font-semibold text-warmCream hover:text-comicYellow transition" data-i18n="navHome">الرئيسية</a>
+        <a href="#about" onclick="navigateToSection('about')" class="px-2.5 py-2 text-xs font-semibold text-warmCream/80 hover:text-comicYellow transition" data-i18n="navAbout">عن الدار</a>
+        <a href="#vision" onclick="navigateToSection('vision')" class="px-2.5 py-2 text-xs font-semibold text-warmCream/80 hover:text-comicYellow transition" data-i18n="navVision">الرؤية والرسالة</a>
+        <a href="#universe" onclick="navigateToSection('universe')" class="px-2.5 py-2 text-xs font-semibold text-warmCream/80 hover:text-comicYellow transition" data-i18n="navUniverse">العوالم</a>
+        <a href="#characters" onclick="navigateToSection('characters')" class="px-2.5 py-2 text-xs font-semibold text-warmCream/80 hover:text-comicYellow transition" data-i18n="navCharacters">الشخصيات</a>
+        <a href="#comics" onclick="navigateToSection('comics')" class="px-2.5 py-2 text-xs font-semibold text-warmCream/80 hover:text-comicYellow transition" data-i18n="navComics">الإصدارات</a>
+        <a href="#products" onclick="navigateToSection('products')" class="px-2.5 py-2 text-xs font-semibold text-warmCream/80 hover:text-comicYellow transition" data-i18n="navProducts">المنتجات</a>
+        <a href="#news" onclick="navigateToSection('news')" class="px-2.5 py-2 text-xs font-semibold text-warmCream/80 hover:text-comicYellow transition" data-i18n="navNews">الأخبار</a>
+        <a href="#contact" onclick="navigateToSection('contact')" class="px-2.5 py-2 text-xs font-semibold text-warmCream/80 hover:text-comicYellow transition" data-i18n="navContact">تواصل معنا</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-3 py-1.5 bg-[#1E1C20] border border-comicYellow/70 text-comicYellow hover:bg-comicYellow hover:text-inkBlack font-semibold text-xs transition" aria-label="Switch Language">
+          <span id="lang-toggle-label">EN</span>
+        </button>
+        <button onclick="openCmsDrawer()" class="xl:hidden px-3 py-1.5 bg-[#1E1C20] border border-warmCream/25 text-comicYellow text-xs font-semibold">
+          CMS
+        </button>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden p-2 bg-brandBurgundy text-warmCream border border-warmCream/25" aria-label="Toggle Menu">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden bg-[#171618] border-t border-warmCream/15 px-4 py-4 space-y-2">
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+        <a href="#home" onclick="navigateToSection('home'); toggleMobileMenu()" class="px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navHome">الرئيسية</a>
+        <a href="#about" onclick="navigateToSection('about'); toggleMobileMenu()" class="px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navAbout">عن الدار</a>
+        <a href="#vision" onclick="navigateToSection('vision'); toggleMobileMenu()" class="px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navVision">الرؤية والرسالة</a>
+        <a href="#universe" onclick="navigateToSection('universe'); toggleMobileMenu()" class="px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navUniverse">العوالم</a>
+        <a href="#characters" onclick="navigateToSection('characters'); toggleMobileMenu()" class="px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navCharacters">الشخصيات</a>
+        <a href="#comics" onclick="navigateToSection('comics'); toggleMobileMenu()" class="px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navComics">الإصدارات</a>
+        <a href="#products" onclick="navigateToSection('products'); toggleMobileMenu()" class="px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navProducts">المنتجات</a>
+        <a href="#news" onclick="navigateToSection('news'); toggleMobileMenu()" class="px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navNews">الأخبار</a>
+        <a href="#contact" onclick="navigateToSection('contact'); toggleMobileMenu()" class="col-span-2 px-3 py-2.5 bg-[#222024] hover:text-comicYellow" data-i18n="navContact">تواصل معنا</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SUB-VIEW: CHARACTER PROFILE & MODEL SHEET                             -->
+  <!-- ===================================================================== -->
+  <section id="character-profile-view" class="hidden min-h-screen bg-inkBlack pb-20">
+    <div id="character-profile-content"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SUB-VIEW: COMIC ISSUE DETAILS                                         -->
+  <!-- ===================================================================== -->
+  <section id="issue-details-view" class="hidden min-h-screen bg-inkBlack pb-20">
+    <div id="issue-details-content"></div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN EXPERIENCE (CONCEPT 01 — INTERNATIONAL EDITORIAL)                -->
+  <!-- ===================================================================== -->
+  <main id="main-experience">
+
+    <!-- 1. HERO SECTION — EDITORIAL MAGAZINE SHOWCASE -->
+    <section id="home" class="border-b border-warmCream/15 bg-gradient-to-b from-[#171517] via-inkBlack to-inkBlack py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 bg-brandBurgundy text-comicYellow text-xs font-bold border border-comicYellow/40" data-i18n="heroEyebrow">
+              دار نشر وعوالم كوميكس مصرية
+            </span>
+            <span class="text-xs text-warmCream/65 font-medium" data-i18n="heroIssueTag">العدد الافتتاحي • الإصدار الأول</span>
+          </div>
+
+          <h1 class="font-editorial-title font-black text-4xl sm:text-6xl lg:text-[4.15rem] leading-[1.15] text-warmCream">
+            <span class="block" data-i18n="heroTitleLine1">حكايات مصرية</span>
+            <span class="block text-comicYellow" data-i18n="heroTitleLine2">بروح عصرية.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-warmCream/80 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+            نقدم قصصاً مصورة وعوالم وشخصيات أصلية تستلهم ذاكرة مصر وتفاصيل حياتها المعاصرة، في تجربة تحريرية وبصرية رصينة تجمع بين عمق السرد ووضوح التصميم.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#comics" onclick="navigateToSection('comics')" class="btn-primary-red px-6 py-3.5 font-editorial-title font-bold text-sm sm:text-base inline-flex items-center gap-2">
+              <span data-i18n="ctaDiscoverComics">استكشف الإصدارات</span>
+              <span>←</span>
+            </a>
+            <a href="#characters" onclick="navigateToSection('characters')" class="btn-accent-yellow px-6 py-3.5 font-editorial-title font-bold text-sm sm:text-base inline-flex items-center gap-2">
+              <span data-i18n="ctaMeetCharacters">تعرف على الشخصيات</span>
+            </a>
+            <a href="#about" onclick="navigateToSection('about')" class="btn-outline-cream px-5 py-3.5 text-sm font-semibold">
+              <span data-i18n="ctaAbout">عن الدار</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-warmCream/15 max-w-xl">
+            <div>
+              <div class="font-editorial-title font-extrabold text-2xl sm:text-3xl text-comicYellow" id="stat-universes">03</div>
+              <div class="text-xs text-warmCream/70 mt-0.5" data-i18n="statWorlds">عوالم قصصية</div>
+            </div>
+            <div>
+              <div class="font-editorial-title font-extrabold text-2xl sm:text-3xl text-brandRed" id="stat-characters">05</div>
+              <div class="text-xs text-warmCream/70 mt-0.5" data-i18n="statHeroes">شخصيات أصلية</div>
+            </div>
+            <div>
+              <div class="font-editorial-title font-extrabold text-2xl sm:text-3xl text-warmCream" id="stat-issues">04</div>
+              <div class="text-xs text-warmCream/70 mt-0.5" data-i18n="statIssues">أعداد الكوميكس</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="editorial-card bg-[#1E1C20] p-3 sm:p-4">
+            <div class="flex items-center justify-between text-xs text-warmCream/70 pb-3 mb-3 border-b border-warmCream/10">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 official-logo-badge !p-[1px]">
+                  <img src="logo.png" alt="COMICS+" class="official-brand-logo" />
+                </span>
+                <span class="font-semibold text-warmCream" data-i18n="heroPlateLabel">لوحة تحريرية • عم محروس</span>
+              </div>
+              <span class="text-comicYellow font-semibold">ISSUE 01</span>
+            </div>
+
+            <div class="aspect-[3/4] bg-[#131214] overflow-hidden border border-warmCream/10">
+              <img src="332592.jpg" alt="عم محروس" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+            </div>
+
+            <div class="pt-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-editorial-title font-bold text-base text-warmCream" data-i18n="heroPlateTitle">عم محروس — حكايات القهوة والذاكرة</div>
+                <div class="text-xs text-warmCream/65" data-i18n="heroPlateSub">شخصية أصلية من عالم كوميكس+</div>
+              </div>
+              <button onclick="openCharacterProfile('char-01')" class="px-3.5 py-2 bg-brandBurgundy hover:bg-brandRed text-warmCream text-xs font-bold transition shrink-0">
+                <span data-i18n="viewProfileBtn">ملف الشخصية</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="py-16 sm:py-24 border-b border-warmCream/15 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold text-comicYellow block mb-2" data-i18n="aboutBadge">عن كوميكس+</span>
+            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream leading-tight" data-i18n="aboutTitle">
+              نعيد تقديم الحكاية المصرية بروح معاصرة
+            </h2>
+          </div>
+          <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-warmCream/80 leading-relaxed">
+            <p data-i18n="aboutP1">
+              تأسست «كوميكس+» لتقديم قصص مصورة وشخصيات أصلية نابعة من الهوية والثقافة المصرية، تجمع بين الدفء الإنساني والتشويق والغموض في عوالم مترابطة تتجاوز التقليد والسطحية.
+            </p>
+            <p data-i18n="aboutP2">
+              نحرص في كل عمل على أن تبقى الشخصية والبيئة والمفردة البصرية صادقة مع روحها المصرية، مع بناء مشروع نشر وملكية فكرية قابل للنمو عبر المطبوعات والمنصات الرقمية والوسائط المختلفة.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="editorial-card p-6">
+            <div class="text-xs font-bold text-comicYellow mb-2">01 / الأصالة</div>
+            <h3 class="font-editorial-title font-bold text-xl text-warmCream mb-2" data-i18n="aboutC1T">شخصيات وعوالم أصلية</h3>
+            <p class="text-xs sm:text-sm text-warmCream/75 leading-relaxed" data-i18n="aboutC1D">كل شخصية لها ملامحها ودوافعها وحكايتها المستقلة المستلهمة من الواقع والتراث المصري.</p>
+          </div>
+          <div class="editorial-card p-6">
+            <div class="text-xs font-bold text-comicYellow mb-2">02 / السرد والتشويق</div>
+            <h3 class="font-editorial-title font-bold text-xl text-warmCream mb-2" data-i18n="aboutC2T">حبكة متماسكة وألغاز مفتوحة</h3>
+            <p class="text-xs sm:text-sm text-warmCream/75 leading-relaxed" data-i18n="aboutC2D">أحداث متشابكة وأسرار تتكشف تدريجياً بين الأعداد لتمنح القارئ تجربة متابعة ممتعة.</p>
+          </div>
+          <div class="editorial-card p-6">
+            <div class="text-xs font-bold text-comicYellow mb-2">03 / التوسع</div>
+            <h3 class="font-editorial-title font-bold text-xl text-warmCream mb-2" data-i18n="aboutC3T">من الصفحات إلى عوالم أوسع</h3>
+            <p class="text-xs sm:text-sm text-warmCream/75 leading-relaxed" data-i18n="aboutC3D">بناء منظومة قصصية مصرية قابلة للتوسع في النشر الرقمي والمطبوع والمقتنيات والوسائط الإبداعية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VISION, MISSION & VALUES -->
+    <section id="vision" class="py-16 sm:py-24 bg-[#161517] border-b border-warmCream/15 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="mb-10">
+          <span class="text-xs font-bold text-comicYellow block mb-2" data-i18n="vmBadge">التوجه المؤسسي</span>
+          <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream" data-i18n="vmTitle">الرؤية والرسالة والقيم</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <div class="editorial-card p-6 sm:p-8">
+            <span class="inline-block px-2.5 py-0.5 bg-brandBurgundy text-comicYellow text-xs font-bold mb-3" data-i18n="visionLabel">الرؤية</span>
+            <p class="text-sm sm:text-base text-warmCream/85 leading-relaxed" data-i18n="visionText">
+              أن نكون من الرواد في صناعة العوالم والشخصيات القصصية المصرية، وإعادة تقديم التراث والهوية برؤية معاصرة تنافس إقليمياً وعالمياً.
+            </p>
+          </div>
+          <div class="cream-sheet p-6 sm:p-8 border border-inkBlack/20">
+            <span class="inline-block px-2.5 py-0.5 bg-inkBlack text-comicYellow text-xs font-bold mb-3" data-i18n="missionLabel">الرسالة</span>
+            <p class="text-sm sm:text-base text-inkBlack/90 leading-relaxed font-medium" data-i18n="missionText">
+              ابتكار وتطوير شخصيات وعوالم أصلية مستوحاة من التاريخ والتراث والحياة المصرية وتقديمها عبر قصص مصورة متقنة الجودة تربط الأجيال بهويتها.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="editorial-card p-4">
+            <h3 class="font-editorial-title font-bold text-base text-comicYellow mb-1" data-i18n="val1T">الأصالة</h3>
+            <p class="text-xs text-warmCream/75 leading-relaxed" data-i18n="val1D">شخصيات وحكايات أصلية غير مكررة أو مقتبسة.</p>
+          </div>
+          <div class="editorial-card p-4">
+            <h3 class="font-editorial-title font-bold text-base text-comicYellow mb-1" data-i18n="val2T">الهوية المصرية</h3>
+            <p class="text-xs text-warmCream/75 leading-relaxed" data-i18n="val2D">اعتزاز بثقافتنا وتنوع بيئاتنا وشخصياتنا.</p>
+          </div>
+          <div class="editorial-card p-4">
+            <h3 class="font-editorial-title font-bold text-base text-comicYellow mb-1" data-i18n="val3T">الجودة</h3>
+            <p class="text-xs text-warmCream/75 leading-relaxed" data-i18n="val3D">عناية بالتفاصيل في الكتابة والرسم والإخراج.</p>
+          </div>
+          <div class="editorial-card p-4">
+            <h3 class="font-editorial-title font-bold text-base text-comicYellow mb-1" data-i18n="val4T">الابتكار</h3>
+            <p class="text-xs text-warmCream/75 leading-relaxed" data-i18n="val4D">أفكار قصصية وتصميمية تمنح العمل حضوراً مختلفاً.</p>
+          </div>
+          <div class="editorial-card p-4">
+            <h3 class="font-editorial-title font-bold text-base text-comicYellow mb-1" data-i18n="val5T">التنوع</h3>
+            <p class="text-xs text-warmCream/75 leading-relaxed" data-i18n="val5D">تعدد الطبقات والخلفيات والأجواء داخل العوالم.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR UNIVERSE -->
+    <section id="universe" class="py-16 sm:py-24 border-b border-warmCream/15 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold text-comicYellow block mb-2" data-i18n="universeBadge">عوالم كوميكس+</span>
+            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream" data-i18n="universeTitle">استكشف العوالم القصصية</h2>
+          </div>
+          <p class="text-sm text-warmCream/75 max-w-md" data-i18n="universeLead">
+            تنقّل بين عوالم الدار وتعرّف على الشخصيات والأعداد المرتبطة بكل عالم.
+          </p>
+        </div>
+
+        <div id="featured-universe-stage" class="mb-8"></div>
+        <div id="universes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 5. CHARACTERS SECTION -->
+    <section id="characters" class="py-16 sm:py-24 bg-[#161517] border-b border-warmCream/15 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold text-comicYellow block mb-2" data-i18n="charsBadge">شخصيات كوميكس+</span>
+            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream" data-i18n="charsTitle">أبطال وحكايات الشخصيات</h2>
+            <p class="text-xs sm:text-sm text-warmCream/70 mt-2" data-i18n="charsSub">
+              اضغط على أي شخصية لاستعراض ملفها الكامل وورقة الـ Model Sheet الخاصة بها، أو ارفع صورة جديدة مباشرة.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="char-filter-universe" onchange="renderCharacters()" class="bg-[#1E1C20] border border-warmCream/25 text-warmCream text-xs font-semibold px-3.5 py-2.5 outline-none focus:border-comicYellow">
+              <option value="ALL">كل العوالم</option>
+            </select>
+            <select id="char-filter-category" onchange="renderCharacters()" class="bg-[#1E1C20] border border-warmCream/25 text-warmCream text-xs font-semibold px-3.5 py-2.5 outline-none focus:border-comicYellow">
+              <option value="ALL">كل التصنيفات</option>
+            </select>
+            <button onclick="resetCharacterFilters()" class="px-3 py-2.5 bg-inkBlack border border-warmCream/20 hover:border-comicYellow text-xs text-warmCream/80 font-semibold">
+              إعادة ضبط
+            </button>
+          </div>
+        </div>
+
+        <input type="file" id="direct-char-art-input" accept="image/*" class="hidden" onchange="handleDirectCharArtUpload(event)" />
+        <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- 6. COMIC ISSUES COLLECTION -->
+    <section id="comics" class="py-16 sm:py-24 border-b border-warmCream/15 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold text-comicYellow block mb-2" data-i18n="comicsBadge">المكتبة التحريرية</span>
+            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream" data-i18n="comicsTitle">إصدارات وأعداد الكوميكس</h2>
+          </div>
+          <p class="text-sm text-warmCream/75 max-w-md" data-i18n="comicsLead">
+            تصفح الأعداد والقصص المصورة، وافتح القارئ التفاعلي أو ارفع الغلاف الرسمي لأي عدد.
+          </p>
+        </div>
+
+        <input type="file" id="direct-comic-cover-input" accept="image/*" class="hidden" onchange="handleDirectComicCoverUpload(event)" />
+
+        <div class="editorial-card p-4 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-[11px] text-comicYellow font-semibold mb-1" data-i18n="filterUniverseLabel">العالم</label>
+            <select id="comic-filter-universe" onchange="renderComics()" class="w-full bg-inkBlack border border-warmCream/20 text-warmCream text-xs px-3 py-2 outline-none focus:border-comicYellow">
+              <option value="ALL">كل العوالم</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-comicYellow font-semibold mb-1" data-i18n="filterCharacterLabel">الشخصية</label>
+            <select id="comic-filter-character" onchange="renderComics()" class="w-full bg-inkBlack border border-warmCream/20 text-warmCream text-xs px-3 py-2 outline-none focus:border-comicYellow">
+              <option value="ALL">كل الشخصيات</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-comicYellow font-semibold mb-1" data-i18n="filterGenreLabel">التصنيف</label>
+            <select id="comic-filter-genre" onchange="renderComics()" class="w-full bg-inkBlack border border-warmCream/20 text-warmCream text-xs px-3 py-2 outline-none focus:border-comicYellow">
+              <option value="ALL">كل التصنيفات</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-comicYellow font-semibold mb-1" data-i18n="filterIssueNumLabel">رقم العدد</label>
+            <select id="comic-filter-number" onchange="renderComics()" class="w-full bg-inkBlack border border-warmCream/20 text-warmCream text-xs px-3 py-2 outline-none focus:border-comicYellow">
+              <option value="ALL">كل الأعداد</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-comicYellow font-semibold mb-1" data-i18n="filterSortLabel">الترتيب</label>
+            <select id="comic-sort" onchange="renderComics()" class="w-full bg-inkBlack border border-warmCream/20 text-warmCream text-xs px-3 py-2 outline-none focus:border-comicYellow">
+              <option value="NEWEST">الأحدث أولاً</option>
+              <option value="ISSUE_ASC">رقم العدد (تصاعدي)</option>
+              <option value="ISSUE_DESC">رقم العدد (تنازلي)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="comics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 7. PRODUCTS & EDITIONS -->
+    <section id="products" class="py-16 sm:py-24 bg-[#161517] border-b border-warmCream/15 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold text-comicYellow block mb-2" data-i18n="productsBadge">إصدارات ومقتنيات</span>
+            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream" data-i18n="productsTitle">منتجات كوميكس+</h2>
+          </div>
+          <p class="text-sm text-warmCream/75 max-w-md" data-i18n="productsLead">
+            معاينة للإصدارات الخاصة والمطبوعات والمقتنيات المرتبطة بعوالم الدار.
+          </p>
+        </div>
+
+        <div id="product-category-tabs" class="flex flex-wrap gap-2 mb-8"></div>
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 8. NEWS & UPDATES -->
+    <section id="news" class="py-16 sm:py-24 border-b border-warmCream/15 reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold text-comicYellow block mb-2" data-i18n="newsBadge">نشرة الدار</span>
+            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream" data-i18n="newsTitle">الأخبار والتحديثات</h2>
+          </div>
+          <p class="text-sm text-warmCream/75 max-w-md" data-i18n="newsLead">
+            مستجدات الإطلاق، الكشف عن الشخصيات، وكواليس الإنتاج والتحرير.
+          </p>
+        </div>
+
+        <div id="news-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT & COMMUNITY -->
+    <section id="contact" class="py-16 sm:py-24 bg-[#161517] reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold text-comicYellow block mb-2" data-i18n="contactBadge">تواصل معنا</span>
+          <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream mb-3" data-i18n="contactHeadline">
+            تبدأ الحكاية هنا، ونكملها معاً
+          </h2>
+          <p class="text-sm sm:text-base text-warmCream/75" data-i18n="contactSub">
+            للقراء، والرسامين، والكتاب، وشركاء النشر والتوزيع—تواصل مع فريق كوميكس+.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 editorial-card p-6 sm:p-8">
+            <div class="flex flex-wrap gap-2 mb-6 pb-4 border-b border-warmCream/10">
+              <button type="button" onclick="selectContactTab('general')" id="tab-contact-general" class="contact-tab px-3.5 py-2 bg-comicYellow text-inkBlack font-bold text-xs">
+                رسائل عامة
+              </button>
+              <button type="button" onclick="selectContactTab('collaboration')" id="tab-contact-collaboration" class="contact-tab px-3.5 py-2 bg-inkBlack text-warmCream/75 hover:text-comicYellow font-bold text-xs border border-warmCream/15">
+                تعاون إبداعي
+              </button>
+              <button type="button" onclick="selectContactTab('partnership')" id="tab-contact-partnership" class="contact-tab px-3.5 py-2 bg-inkBlack text-warmCream/75 hover:text-comicYellow font-bold text-xs border border-warmCream/15">
+                شراكات ونشر
+              </button>
+            </div>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <input type="hidden" id="contact-inquiry-type" value="General & Fan Mail" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-warmCream/80 mb-1.5" data-i18n="formName">الاسم *</label>
+                  <input type="text" id="contact-name" required class="w-full bg-inkBlack border border-warmCream/20 focus:border-comicYellow px-4 py-2.5 text-sm text-warmCream outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-warmCream/80 mb-1.5" data-i18n="formEmail">البريد الإلكتروني *</label>
+                  <input type="email" id="contact-email" required class="w-full bg-inkBlack border border-warmCream/20 focus:border-comicYellow px-4 py-2.5 text-sm text-warmCream outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-warmCream/80 mb-1.5" data-i18n="formSubject">الموضوع أو رابط الأعمال</label>
+                <input type="text" id="contact-subject" class="w-full bg-inkBlack border border-warmCream/20 focus:border-comicYellow px-4 py-2.5 text-sm text-warmCream outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-warmCream/80 mb-1.5" data-i18n="formMessage">الرسالة *</label>
+                <textarea id="contact-message" rows="4" required class="w-full bg-inkBlack border border-warmCream/20 focus:border-comicYellow px-4 py-2.5 text-sm text-warmCream outline-none"></textarea>
+              </div>
+              <button type="submit" class="btn-primary-red px-7 py-3 font-editorial-title font-bold text-sm">
+                <span data-i18n="formSubmit">إرسال الرسالة</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="editorial-card p-6 space-y-4">
+              <h3 class="font-editorial-title font-bold text-lg text-comicYellow" data-i18n="studioChannelsTitle">قنوات التواصل</h3>
+              <div class="text-sm space-y-3">
+                <div>
+                  <div class="font-bold text-warmCream" data-i18n="studioLocationLabel">القاهرة — جمهورية مصر العربية</div>
+                  <div class="text-xs text-warmCream/65" data-i18n="studioLocationSub">تطوير الملكية الفكرية، الرسم والنشر القصصي</div>
+                </div>
+                <div>
+                  <div class="font-semibold text-comicYellow">hello@comicsplus-studio.example</div>
+                  <div class="text-xs text-warmCream/65" data-i18n="studioEmailNote">بريد رسمي قابل للتحديث من لوحة التحكم</div>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-warmCream/10 flex flex-wrap gap-2 text-xs font-semibold">
+                <a href="#contact" onclick="showToast('Instagram slot ready')" class="px-3 py-1.5 bg-inkBlack border border-warmCream/20 hover:border-comicYellow">Instagram</a>
+                <a href="#contact" onclick="showToast('X slot ready')" class="px-3 py-1.5 bg-inkBlack border border-warmCream/20 hover:border-comicYellow">X / Twitter</a>
+                <a href="#contact" onclick="showToast('YouTube slot ready')" class="px-3 py-1.5 bg-inkBlack border border-warmCream/20 hover:border-comicYellow">YouTube</a>
+                <a href="#contact" onclick="showToast('Behance slot ready')" class="px-3 py-1.5 bg-inkBlack border border-warmCream/20 hover:border-comicYellow">Behance</a>
+              </div>
+            </div>
+
+            <div class="cream-sheet p-6 border border-inkBlack/20">
+              <span class="inline-block px-2 py-0.5 bg-brandRed text-white text-[11px] font-bold mb-2">النشرة البريدية</span>
+              <h3 class="font-editorial-title font-bold text-xl text-inkBlack mb-2" data-i18n="newsletterTitle">تابع جديد الأعداد</h3>
+              <p class="text-xs sm:text-sm text-inkBlack/75 mb-4" data-i18n="newsletterDesc">
+                احصل على إشعارات الأعداد الجديدة واللوحات الفنية والفعاليات.
+              </p>
+              <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2">
+                <input type="email" id="newsletter-email" required placeholder="name@example.com" class="flex-1 bg-white border border-inkBlack/30 px-3.5 py-2.5 text-xs sm:text-sm text-inkBlack outline-none" />
+                <button type="submit" class="btn-accent-yellow px-5 py-2.5 font-editorial-title font-bold text-xs shrink-0" data-i18n="newsletterBtn">
+                  اشتراك
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EDITORIAL FOOTER                                                      -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#100F11] border-t border-warmCream/15 py-10 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 official-logo-badge">
+          <img src="logo.png" alt="COMICS+ Official Logo" class="official-brand-logo" />
+        </div>
+        <div>
+          <div class="font-editorial-title font-bold text-base text-warmCream">كوميكس+ • COMICS+</div>
+          <div class="text-xs text-warmCream/60" data-i18n="footerTagline">حكايات مصرية بروح عصرية</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 text-xs text-warmCream/70">
+        <a href="#home" onclick="navigateToSection('home')" class="hover:text-comicYellow">الرئيسية</a>
+        <a href="#about" onclick="navigateToSection('about')" class="hover:text-comicYellow">عن الدار</a>
+        <a href="#universe" onclick="navigateToSection('universe')" class="hover:text-comicYellow">العوالم</a>
+        <a href="#characters" onclick="navigateToSection('characters')" class="hover:text-comicYellow">الشخصيات</a>
+        <a href="#comics" onclick="navigateToSection('comics')" class="hover:text-comicYellow">الإصدارات</a>
+        <a href="#contact" onclick="navigateToSection('contact')" class="hover:text-comicYellow">تواصل معنا</a>
+      </div>
+
+      <div class="text-xs text-warmCream/50">
+        © 2026 COMICS+ Egypt. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- READER MODAL & GENERIC MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="reader-modal" class="fixed inset-0 z-[80] hidden bg-inkBlack/95 flex flex-col">
+    <div class="bg-[#181719] border-b border-warmCream/15 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-0.5 bg-brandBurgundy text-comicYellow text-xs font-bold">قارئ العدد</span>
+        <h3 id="reader-title" class="font-editorial-title font-bold text-base sm:text-xl text-warmCream"></h3>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="reader-page-indicator" class="text-xs text-warmCream/75">1 / 1</span>
+        <button onclick="closeReaderModal()" class="px-3 py-1.5 bg-brandRed text-white text-xs font-bold">إغلاق ✕</button>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto flex items-center justify-center p-4 sm:p-8">
+      <div id="reader-canvas" class="max-w-3xl w-full editorial-card p-4 sm:p-6"></div>
+    </div>
+    <div class="bg-[#181719] border-t border-warmCream/15 px-4 py-3 flex items-center justify-center gap-4">
+      <button onclick="changeReaderPage(-1)" class="btn-outline-cream px-5 py-2 text-xs font-bold">السابق</button>
+      <button onclick="changeReaderPage(1)" class="btn-accent-yellow px-5 py-2 text-xs font-bold">التالي</button>
+    </div>
+  </div>
+
+  <div id="generic-modal" class="fixed inset-0 z-[75] hidden bg-inkBlack/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="editorial-card bg-[#19181A] border-comicYellow/50 max-w-2xl w-full my-8 overflow-hidden">
+      <div class="bg-[#121113] px-5 py-3.5 border-b border-warmCream/15 flex items-center justify-between">
+        <span id="generic-modal-tag" class="text-xs font-bold text-comicYellow">COMICS+</span>
+        <button onclick="closeGenericModal()" class="text-warmCream/75 hover:text-comicYellow text-sm px-2 py-1">✕</button>
+      </div>
+      <div id="generic-modal-body" class="p-6 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STUDIO CMS DRAWER                                                     -->
+  <!-- ===================================================================== -->
+  <div id="cms-drawer" class="fixed inset-0 z-[85] hidden bg-inkBlack/85 flex justify-end">
+    <div class="bg-[#181719] border-r-2 border-comicYellow w-full max-w-xl h-full flex flex-col">
+      <div class="bg-[#121113] px-5 py-4 border-b border-warmCream/15 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 official-logo-badge !p-[2px]">
+            <img src="logo.png" alt="COMICS+" class="official-brand-logo" />
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-comicYellow block">إدارة المحتوى والرسومات</span>
+            <h3 class="font-editorial-title font-bold text-lg text-warmCream">COMICS+ STUDIO CMS</h3>
+          </div>
+        </div>
+        <button onclick="closeCmsDrawer()" class="px-3 py-1.5 bg-[#222024] border border-warmCream/20 text-xs font-semibold">إغلاق ✕</button>
+      </div>
+
+      <div class="bg-[#141315] px-4 py-2.5 border-b border-warmCream/10 flex flex-wrap gap-1.5">
+        <button onclick="switchCmsTab('universe')" id="cms-tab-universe" class="cms-tab-btn px-3 py-1.5 bg-comicYellow text-inkBlack text-xs font-bold">+ عالم</button>
+        <button onclick="switchCmsTab('character')" id="cms-tab-character" class="cms-tab-btn px-3 py-1.5 bg-[#222024] text-warmCream/80 text-xs font-bold">+ شخصية</button>
+        <button onclick="switchCmsTab('comic')" id="cms-tab-comic" class="cms-tab-btn px-3 py-1.5 bg-[#222024] text-warmCream/80 text-xs font-bold">+ عدد</button>
+        <button onclick="switchCmsTab('product')" id="cms-tab-product" class="cms-tab-btn px-3 py-1.5 bg-[#222024] text-warmCream/80 text-xs font-bold">+ منتج</button>
+        <button onclick="switchCmsTab('news')" id="cms-tab-news" class="cms-tab-btn px-3 py-1.5 bg-[#222024] text-warmCream/80 text-xs font-bold">+ خبر</button>
+      </div>
+
+      <div id="cms-form-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+      <div class="bg-[#121113] px-5 py-3 border-t border-warmCream/15 flex items-center justify-between">
+        <button onclick="resetCmsDemoData()" class="text-xs text-warmCream/65 hover:text-brandRed underline">استعادة البيانات الافتراضية</button>
+        <button onclick="exportStudioJson()" class="px-3 py-1.5 bg-[#222024] border border-comicYellow text-comicYellow text-xs font-bold">نسخ JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & LOGIC                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    const OFFICIAL_LOGO_SRC = "logo.png";
+
+    function hydrateOfficialLogos() {
+      document.querySelectorAll('img.official-brand-logo').forEach(img => {
+        img.setAttribute('src', OFFICIAL_LOGO_SRC);
+      });
+      const fav = document.getElementById('dynamic-favicon');
+      if (fav) fav.href = OFFICIAL_LOGO_SRC;
+    }
+
+    const I18N = {
+      ar: {
+        topBarTagline: "حكايات مصرية بروح عصرية — دار نشر وعوالم قصصية أصلية",
+        cmsButton: "إدارة المحتوى ورفع الرسومات",
+        navHome: "الرئيسية",
+        navAbout: "عن الدار",
+        navVision: "الرؤية والرسالة",
+        navUniverse: "العوالم",
+        navCharacters: "الشخصيات",
+        navComics: "الإصدارات",
+        navProducts: "المنتجات",
+        navNews: "الأخبار",
+        navContact: "تواصل معنا",
+        heroEyebrow: "دار نشر وعوالم كوميكس مصرية",
+        heroIssueTag: "العدد الافتتاحي • الإصدار الأول",
+        heroTitleLine1: "حكايات مصرية",
+        heroTitleLine2: "بروح عصرية.",
+        heroSubtitle: "نقدم قصصاً مصورة وعوالم وشخصيات أصلية تستلهم ذاكرة مصر وتفاصيل حياتها المعاصرة، في تجربة تحريرية وبصرية رصينة تجمع بين عمق السرد ووضوح التصميم.",
+        ctaDiscoverComics: "استكشف الإصدارات",
+        ctaMeetCharacters: "تعرف على الشخصيات",
+        ctaAbout: "عن الدار",
+        statWorlds: "عوالم قصصية",
+        statHeroes: "شخصيات أصلية",
+        statIssues: "أعداد الكوميكس",
+        heroPlateLabel: "لوحة تحريرية • عم محروس",
+        heroPlateTitle: "عم محروس — حكايات القهوة والذاكرة",
+        heroPlateSub: "شخصية أصلية من عالم كوميكس+",
+        viewProfileBtn: "ملف الشخصية",
+        aboutBadge: "عن كوميكس+",
+        aboutTitle: "نعيد تقديم الحكاية المصرية بروح معاصرة",
+        aboutP1: "تأسست «كوميكس+» لتقديم قصص مصورة وشخصيات أصلية نابعة من الهوية والثقافة المصرية، تجمع بين الدفء الإنساني والتشويق والغموض في عوالم مترابطة تتجاوز التقليد والسطحية.",
+        aboutP2: "نحرص في كل عمل على أن تبقى الشخصية والبيئة والمفردة البصرية صادقة مع روحها المصرية، مع بناء مشروع نشر وملكية فكرية قابل للنمو عبر المطبوعات والمنصات الرقمية والوسائط المختلفة.",
+        aboutC1T: "شخصيات وعوالم أصلية",
+        aboutC1D: "كل شخصية لها ملامحها ودوافعها وحكايتها المستقلة المستلهمة من الواقع والتراث المصري.",
+        aboutC2T: "حبكة متماسكة وألغاز مفتوحة",
+        aboutC2D: "أحداث متشابكة وأسرار تتكشف تدريجياً بين الأعداد لتمنح القارئ تجربة متابعة ممتعة.",
+        aboutC3T: "من الصفحات إلى عوالم أوسع",
+        aboutC3D: "بناء منظومة قصصية مصرية قابلة للتوسع في النشر الرقمي والمطبوع والمقتنيات والوسائط الإبداعية.",
+        vmBadge: "التوجه المؤسسي",
+        vmTitle: "الرؤية والرسالة والقيم",
+        visionLabel: "الرؤية",
+        visionText: "أن نكون من الرواد في صناعة العوالم والشخصيات القصصية المصرية، وإعادة تقديم التراث والهوية برؤية معاصرة تنافس إقليمياً وعالمياً.",
+        missionLabel: "الرسالة",
+        missionText: "ابتكار وتطوير شخصيات وعوالم أصلية مستوحاة من التاريخ والتراث والحياة المصرية وتقديمها عبر قصص مصورة متقنة الجودة تربط الأجيال بهويتها.",
+        val1T: "الأصالة",
+        val1D: "شخصيات وحكايات أصلية غير مكررة أو مقتبسة.",
+        val2T: "الهوية المصرية",
+        val2D: "اعتزاز بثقافتنا وتنوع بيئاتنا وشخصياتنا.",
+        val3T: "الجودة",
+        val3D: "عناية بالتفاصيل في الكتابة والرسم والإخراج.",
+        val4T: "الابتكار",
+        val4D: "أفكار قصصية وتصميمية تمنح العمل حضوراً مختلفاً.",
+        val5T: "التنوع",
+        val5D: "تعدد الطبقات والخلفيات والأجواء داخل العوالم.",
+        universeBadge: "عوالم كوميكس+",
+        universeTitle: "استكشف العوالم القصصية",
+        universeLead: "تنقّل بين عوالم الدار وتعرّف على الشخصيات والأعداد المرتبطة بكل عالم.",
+        charsBadge: "شخصيات كوميكس+",
+        charsTitle: "أبطال وحكايات الشخصيات",
+        charsSub: "اضغط على أي شخصية لاستعراض ملفها الكامل وورقة الـ Model Sheet الخاصة بها، أو ارفع صورة جديدة مباشرة.",
+        comicsBadge: "المكتبة التحريرية",
+        comicsTitle: "إصدارات وأعداد الكوميكس",
+        comicsLead: "تصفح الأعداد والقصص المصورة، وافتح القارئ التفاعلي أو ارفع الغلاف الرسمي لأي عدد.",
+        filterUniverseLabel: "العالم",
+        filterCharacterLabel: "الشخصية",
+        filterGenreLabel: "التصنيف",
+        filterIssueNumLabel: "رقم العدد",
+        filterSortLabel: "الترتيب",
+        productsBadge: "إصدارات ومقتنيات",
+        productsTitle: "منتجات كوميكس+",
+        productsLead: "معاينة للإصدارات الخاصة والمطبوعات والمقتنيات المرتبطة بعوالم الدار.",
+        newsBadge: "نشرة الدار",
+        newsTitle: "الأخبار والتحديثات",
+        newsLead: "مستجدات الإطلاق، الكشف عن الشخصيات، وكواليس الإنتاج والتحرير.",
+        contactBadge: "تواصل معنا",
+        contactHeadline: "تبدأ الحكاية هنا، ونكملها معاً",
+        contactSub: "للقراء، والرسامين، والكتاب، وشركاء النشر والتوزيع—تواصل مع فريق كوميكس+.",
+        formName: "الاسم *",
+        formEmail: "البريد الإلكتروني *",
+        formSubject: "الموضوع أو رابط الأعمال",
+        formMessage: "الرسالة *",
+        formSubmit: "إرسال الرسالة",
+        studioChannelsTitle: "قنوات التواصل",
+        studioLocationLabel: "القاهرة — جمهورية مصر العربية",
+        studioLocationSub: "تطوير الملكية الفكرية، الرسم والنشر القصصي",
+        studioEmailNote: "بريد رسمي قابل للتحديث من لوحة التحكم",
+        newsletterTitle: "تابع جديد الأعداد",
+        newsletterDesc: "احصل على إشعارات الأعداد الجديدة واللوحات الفنية والفعاليات.",
+        newsletterBtn: "اشتراك",
+        footerTagline: "حكايات مصرية بروح عصرية"
+      },
+      en: {
+        topBarTagline: "Egyptian Stories with a Modern Spirit — Original Comic Book Publishing & IP",
+        cmsButton: "Studio CMS & Artwork Upload",
+        navHome: "Home",
+        navAbout: "About",
+        navVision: "Vision & Mission",
+        navUniverse: "Universes",
+        navCharacters: "Characters",
+        navComics: "Issues",
+        navProducts: "Products",
+        navNews: "News",
+        navContact: "Contact",
+        heroEyebrow: "Egyptian Comic Publishing House",
+        heroIssueTag: "Inaugural Issue • Edition 01",
+        heroTitleLine1: "Egyptian Stories",
+        heroTitleLine2: "with a Modern Spirit.",
+        heroSubtitle: "Original graphic stories, worlds, and characters rooted in Egyptian memory and contemporary life, presented through a refined editorial publishing aesthetic.",
+        ctaDiscoverComics: "Discover Issues",
+        ctaMeetCharacters: "Meet Characters",
+        ctaAbout: "About Us",
+        statWorlds: "Story Worlds",
+        statHeroes: "Original Characters",
+        statIssues: "Comic Issues",
+        heroPlateLabel: "Editorial Plate • Am Mahrous",
+        heroPlateTitle: "Am Mahrous — Tales of the Cafe & Memory",
+        heroPlateSub: "Original character from COMICS+",
+        viewProfileBtn: "Character Dossier",
+        aboutBadge: "About COMICS+",
+        aboutTitle: "Re-presenting Egyptian Storytelling with a Modern Spirit",
+        aboutP1: "COMICS+ develops original comic books and characters inspired by Egyptian identity and culture, blending warmth, suspense, and mystery across connected worlds.",
+        aboutP2: "Every character, setting, and visual detail stays faithful to its Egyptian spirit while building a scalable publishing and intellectual property catalog.",
+        aboutC1T: "Original Characters & Worlds",
+        aboutC1D: "Distinctive figures and narratives drawn from everyday life, heritage, and Egyptian imagination.",
+        aboutC2T: "Cohesive Plots & Open Mysteries",
+        aboutC2D: "Connected storylines and mysteries unfolding across issues to keep readers engaged.",
+        aboutC3T: "Beyond the Printed Page",
+        aboutC3D: "A growing Egyptian storytelling catalog built for print, digital editions, and collectibles.",
+        vmBadge: "Institutional Direction",
+        vmTitle: "Vision, Mission & Values",
+        visionLabel: "Vision",
+        visionText: "To pioneer original Egyptian comic worlds and characters, presenting heritage and identity with a contemporary vision that resonates locally and internationally.",
+        missionLabel: "Mission",
+        missionText: "To craft original characters and story worlds inspired by Egyptian history, heritage, and modern life through high-craft comic storytelling.",
+        val1T: "Authenticity",
+        val1D: "Original characters and stories with their own identity.",
+        val2T: "Egyptian Pride",
+        val2D: "Celebrating Egyptian culture and diverse settings.",
+        val3T: "Quality",
+        val3D: "Careful craft in writing, art, layout, and production.",
+        val4T: "Creativity",
+        val4D: "Fresh ideas and disciplined visual direction.",
+        val5T: "Diversity",
+        val5D: "Varied atmospheres, backgrounds, and voices.",
+        universeBadge: "COMICS+ Worlds",
+        universeTitle: "Explore Our Universes",
+        universeLead: "Switch between story worlds and explore connected characters and comic issues.",
+        charsBadge: "COMICS+ Roster",
+        charsTitle: "Original Characters & Model Sheets",
+        charsSub: "Select any character to inspect their full dossier and character sheet, or upload updated artwork directly.",
+        comicsBadge: "Editorial Catalog",
+        comicsTitle: "Comic Issues & Publications",
+        comicsLead: "Browse published issues, open the interactive reader, or upload official cover artwork.",
+        filterUniverseLabel: "Universe",
+        filterCharacterLabel: "Character",
+        filterGenreLabel: "Genre",
+        filterIssueNumLabel: "Issue #",
+        filterSortLabel: "Sort By",
+        productsBadge: "Editions & Collectibles",
+        productsTitle: "COMICS+ Products",
+        productsLead: "Preview upcoming special editions, prints, and merchandise slots.",
+        newsBadge: "Studio Dispatches",
+        newsTitle: "News & Updates",
+        newsLead: "Release announcements, character reveals, and production notes.",
+        contactBadge: "Get in Touch",
+        contactHeadline: "The Story Starts Here, and Continues Together",
+        contactSub: "For readers, artists, writers, and publishing partners—connect with COMICS+.",
+        formName: "Name *",
+        formEmail: "Email *",
+        formSubject: "Subject or Portfolio Link",
+        formMessage: "Message *",
+        formSubmit: "Send Message",
+        studioChannelsTitle: "Direct Channels",
+        studioLocationLabel: "Cairo — Arab Republic of Egypt",
+        studioLocationSub: "Original IP Development, Illustration & Publishing",
+        studioEmailNote: "Official contact address — editable in Studio CMS",
+        newsletterTitle: "Issue Alerts",
+        newsletterDesc: "Receive updates on new comic drops, artwork plates, and events.",
+        newsletterBtn: "Subscribe",
+        footerTagline: "Egyptian Stories with a Modern Spirit"
+      }
+    };
+
+    const DEFAULT_STUDIO_DATA = {
+      universes: [
+        {
+          id: "univ-01",
+          titleAr: "عالم القاهرة والحكايات اليومية",
+          titleEn: "Cairo & Everyday Chronicles",
+          genreAr: "دراما وغموض مصري معاصر",
+          genreEn: "Contemporary Egyptian Drama & Mystery",
+          descAr: "حكايات تنبض من قلب الشارع والقهوة والذاكرة المصرية، حيث تلتقي التفاصيل اليومية بالأسرار والاختبارات الإنسانية.",
+          descEn: "Stories rooted in everyday streets, neighborhood cafes, and memory where human choices intersect with unfolding mysteries.",
+          image: "332592.jpg",
+          leadHeroId: "char-01"
+        },
+        {
+          id: "univ-02",
+          titleAr: "النيل والصحراء والأسطورة",
+          titleEn: "Nile, Desert & Legend",
+          genreAr: "مغامرة وتراث وأساطير",
+          genreEn: "Adventure, Heritage & Legend",
+          descAr: "رحلات تمتد بين ضفاف النيل والصحراء والآثار القديمة، بحضور شخصيات ذات هيبة وحكايات متوارثة.",
+          descEn: "Journeys across riverbanks, desert horizons, and ancient legacies shaped by figures of stature and heritage.",
+          image: "332593.jpg",
+          leadHeroId: "char-05"
+        },
+        {
+          id: "univ-03",
+          titleAr: "الرحلة والاختبار الشخصي",
+          titleEn: "The Journey & Personal Trial",
+          genreAr: "تشويق ومغامرة إنسانية",
+          genreEn: "Suspense & Personal Adventure",
+          descAr: "مسارات تبدأ بخطوة صغيرة وتقود أبطالها إلى مواجهات تكشف طبائعهم الحقيقية.",
+          descEn: "Paths that begin with a single step and lead characters through trials that reveal who they truly are.",
+          image: "332591.jpg",
+          leadHeroId: "char-04"
+        }
+      ],
+      characters: [
+        {
+          id: "char-01",
+          nameAr: "عم محروس",
+          nameEn: "Am Mahrous",
+          aliasAr: "صاحب القهوة وحكواتي التفاصيل",
+          aliasEn: "Cafe Keeper & Keeper of Tales",
+          universeId: "univ-01",
+          categoryAr: "حكواتي",
+          categoryEn: "Storyteller",
+          shortBioAr: "شخصية مصرية أصيلة تجمع بين هدوء النظرة ودفء الحضور، تراقب تفاصيل المكان وتعرف ما وراء الحكايات.",
+          shortBioEn: "A grounded Egyptian figure combining calm observation and warmth, reading the quiet stories behind everyday life.",
+          backstoryAr: "قضى سنواته بين الناس والحكايات والقهوة الصباحية، ليصبح مرجعاً هادئاً لكل من يبحث عن معنى أو خيط يقوده في قصة أكبر.",
+          backstoryEn: "Years spent among neighbors, morning tea, and neighborhood tales turn him into a calm anchor when larger mysteries surface.",
+          personalityAr: "هادئ، متأمل، صاحب نكتة ذكية وحضور مطمئن.",
+          personalityEn: "Calm, observant, dry-witted, and steady under pressure.",
+          abilitiesAr: ["قراءة التفاصيل", "حفظ الحكايات", "الهدوء وقت الأزمات"],
+          abilitiesEn: ["Reading Details", "Oral Memory", "Composure"],
+          image: "332592.jpg",
+          sheetImage: ""
+        },
+        {
+          id: "char-02",
+          nameAr: "مراد",
+          nameEn: "Murad",
+          aliasAr: "صياد النيل والبحر",
+          aliasEn: "River & Coast Fisherman",
+          universeId: "univ-02",
+          categoryAr: "مغامر",
+          categoryEn: "Explorer",
+          shortBioAr: "صياد مخضرم يحمل شباكه وخبرته الطويلة مع الماء والريح، معتاد على قراءة الطقس والطريق قبل الآخرين.",
+          shortBioEn: "An experienced fisherman carrying his net and years of knowledge of water, wind, and shifting currents.",
+          backstoryAr: "نشأ على معرفة التيارات والبحر والصحبة، لتكون خبرته العملية هي السلاح الأول في المواقف الصعبة.",
+          backstoryEn: "Shaped by tides, nets, and long hours by the water, bringing practical instinct to every encounter.",
+          personalityAr: "صلب، عملي، قليل الكلام ومخلص لرفاقه.",
+          personalityEn: "Resilient, practical, plainspoken, and loyal.",
+          abilitiesAr: ["قراءة التيارات", "الخبرة الميدانية", "التحمل"],
+          abilitiesEn: ["Reading Currents", "Field Instinct", "Endurance"],
+          image: "332589.jpg",
+          sheetImage: "332596.jpg"
+        },
+        {
+          id: "char-03",
+          nameAr: "العمدة شاهين",
+          nameEn: "Omda Shaheen",
+          aliasAr: "صاحب الكلمة والهيبة",
+          aliasEn: "Authority & Stature",
+          universeId: "univ-02",
+          categoryAr: "قيادي",
+          categoryEn: "Authority",
+          shortBioAr: "حضور حازم وعصا تستند إليها الكلمة في اللحظات الحاسمة، يجمع بين الصرامة واحترام الأعراف.",
+          shortBioEn: "A commanding presence with a steady staff and firm resolve, balancing authority with tradition.",
+          backstoryAr: "اعتاد الفصل في المواقف الصعبة وحماية استقرار محيطه بحزم ووضوح لا يقبل الالتباس.",
+          backstoryEn: "Accustomed to decisive moments and holding his ground with clear judgment and presence.",
+          personalityAr: "حازم، واثق، واضح الموقف.",
+          personalityEn: "Firm, assured, and decisive.",
+          abilitiesAr: ["الحزم والقيادة", "الخبرة الاجتماعية", "الثبات"],
+          abilitiesEn: ["Decisive Leadership", "Social Insight", "Steadfastness"],
+          image: "332172.jpg",
+          sheetImage: "332171.jpg"
+        },
+        {
+          id: "char-04",
+          nameAr: "آدم",
+          nameEn: "Adam",
+          aliasAr: "باحث عن طريقه",
+          aliasEn: "Finding His Path",
+          universeId: "univ-03",
+          categoryAr: "بطل شاب",
+          categoryEn: "Young Lead",
+          shortBioAr: "شاب حيوي يواجه مفاجآت الطريق بعفوية وجرأة، تتنوع تعبيراته وحركته مع كل منعطف جديد في القصة.",
+          shortBioEn: "A spirited young lead meeting sudden turns with candor and motion as the story unfolds.",
+          backstoryAr: "تبدأ حكايته من مواجهة الواقع مباشرة والبحث عن إجابات واضحة وسط أحداث أسرع من التوقعات.",
+          backstoryEn: "His journey begins head-on as he searches for clear answers amidst fast-moving events.",
+          personalityAr: "مندفع بذكاء، فضولي، وسريع الاستجابة.",
+          personalityEn: "Curious, expressive, and quick to adapt.",
+          abilitiesAr: ["سرعة الحركة", "المرونة", "الملاحظة"],
+          abilitiesEn: ["Agility", "Adaptability", "Alertness"],
+          image: "332591.jpg",
+          sheetImage: "332594.jpg"
+        },
+        {
+          id: "char-05",
+          nameAr: "الملك سخيم رع",
+          nameEn: "King Sekhemre",
+          aliasAr: "إرث التاج والصولجان",
+          aliasEn: "Legacy of Crown & Scepter",
+          universeId: "univ-02",
+          categoryAr: "أسطوري",
+          categoryEn: "Mythic Sovereign",
+          shortBioAr: "شخصية ملكية فرعونية مهيبة بالزي الذهبي والأزرق وعصا العنخ، تحمل ثقل التاريخ والسلطة والسر.",
+          shortBioEn: "A regal Pharaonic figure in gold and lapis regalia holding the ankh staff, carrying history, authority, and mystery.",
+          backstoryAr: "حاضر بكل رمزيته التاريخية والأسطورية ليربط الحاضر بجذور أقدم وأعمق في سجل مصر.",
+          backstoryEn: "Carrying ancient royal symbolism that connects present events to deeper Egyptian roots.",
+          personalityAr: "مهيب، وقور، شديد الاتزان.",
+          personalityEn: "Regal, composed, and commanding.",
+          abilitiesAr: ["الرمزية التاريخية", "النفوذ", "الاتزان"],
+          abilitiesEn: ["Historic Stature", "Command", "Poise"],
+          image: "332593.jpg",
+          sheetImage: "332595.jpg"
+        }
+      ],
+      comics: [
+        {
+          id: "issue-01",
+          issueNumber: 1,
+          titleAr: "العدد 01: حكايات من القهوة والذاكرة",
+          titleEn: "Issue 01: Tales of the Cafe & Memory",
+          releaseDate: "2026-12-09",
+          universeId: "univ-01",
+          characterIds: ["char-01", "char-04"],
+          genreAr: "دراما وغموض مصري",
+          genreEn: "Egyptian Drama & Mystery",
+          synopsisAr: "افتتاحية عالم كوميكس+ حيث تبدأ خيوط الحكاية من ركن هادئ في القاهرة وتفتح باباً لأسرار أوسع.",
+          synopsisEn: "The opening chapter of COMICS+, where a quiet corner in Cairo sets wider mysteries in motion.",
+          writerAr: "فريق تحرير كوميكس+",
+          writerEn: "COMICS+ Editorial Team",
+          artistAr: "استوديو الرسم — كوميكس+",
+          artistEn: "COMICS+ Art Studio",
+          pagesCount: 24,
+          coverImage: "332592.jpg",
+          panels: [
+            { captionAr: "المشهد 01 — بداية الحكاية", captionEn: "Scene 01 — Opening", textAr: "كل حكاية لها تفصيل صغير يفتح الباب للي جاي.", textEn: "Every story begins with a detail that opens what comes next.", image: "332592.jpg" },
+            { captionAr: "المشهد 02 — خطوة في الطريق", captionEn: "Scene 02 — On the Move", textAr: "الخطوة الأولى دايماً هي اللي بتحدد الاتجاه.", textEn: "The first step sets the direction ahead.", image: "332591.jpg" }
+          ]
+        },
+        {
+          id: "issue-02",
+          issueNumber: 2,
+          titleAr: "العدد 02: على ضفاف النيل والموج",
+          titleEn: "Issue 02: Along the River & Tide",
+          releaseDate: "2026-12-10",
+          universeId: "univ-02",
+          characterIds: ["char-02", "char-03"],
+          genreAr: "مغامرة وتراث",
+          genreEn: "Adventure & Heritage",
+          synopsisAr: "مراد والعمدة شاهين في مواجهة تتقاطع فيها خبرة الطريق والموج مع القرارات الصعبة.",
+          synopsisEn: "Murad and Omda Shaheen navigate high stakes where field instinct meets firm resolve.",
+          writerAr: "فريق تحرير كوميكس+",
+          writerEn: "COMICS+ Editorial Team",
+          artistAr: "استوديو الرسم — كوميكس+",
+          artistEn: "COMICS+ Art Studio",
+          pagesCount: 24,
+          coverImage: "332589.jpg",
+          panels: [
+            { captionAr: "المشهد 01 — الشباك والموج", captionEn: "Scene 01 — Nets & Tide", textAr: "اللي عارف البحر بيعرف إمتى يستنى وإمتى يتحرك.", textEn: "Those who know the water know when to wait and when to move.", image: "332589.jpg" },
+            { captionAr: "المشهد 02 — كلمة الفصل", captionEn: "Scene 02 — The Word", textAr: "الكلمة الواضحة بتحسم الموقف.", textEn: "A clear word settles the moment.", image: "332172.jpg" }
+          ]
+        },
+        {
+          id: "issue-03",
+          issueNumber: 3,
+          titleAr: "العدد 03: ظل الصولجان",
+          titleEn: "Issue 03: Shadow of the Scepter",
+          releaseDate: "2026-12-11",
+          universeId: "univ-02",
+          characterIds: ["char-05"],
+          genreAr: "أسطورة وغموض",
+          genreEn: "Myth & Mystery",
+          synopsisAr: "حضور الملك سخيم رع ورمزية الإرث القديم في سرد بصري يوازن بين الفخامة والغموض.",
+          synopsisEn: "King Sekhemre and ancient royal symbolism come into focus in a visual study of stature and mystery.",
+          writerAr: "فريق تحرير كوميكس+",
+          writerEn: "COMICS+ Editorial Team",
+          artistAr: "استوديو الرسم — كوميكس+",
+          artistEn: "COMICS+ Art Studio",
+          pagesCount: 24,
+          coverImage: "332593.jpg",
+          panels: [
+            { captionAr: "المشهد 01 — هيبة الإرث", captionEn: "Scene 01 — Legacy", textAr: "بعض الرموز بتفضل حاضرة مهما مر الزمن.", textEn: "Certain symbols endure regardless of time.", image: "332593.jpg" }
+          ]
+        },
+        {
+          id: "issue-04",
+          issueNumber: 4,
+          titleAr: "العدد 04: ما وراء الخطوة الأولى",
+          titleEn: "Issue 04: Beyond the First Step",
+          releaseDate: "2026-12-12",
+          universeId: "univ-03",
+          characterIds: ["char-04", "char-01"],
+          genreAr: "تشويق ومغامرة",
+          genreEn: "Suspense & Adventure",
+          synopsisAr: "متابعة لتطورات الشخصيات واختباراتهم الجديدة داخل عوالم كوميكس+.",
+          synopsisEn: "Following character arcs and new trials across the COMICS+ catalog.",
+          writerAr: "فريق تحرير كوميكس+",
+          writerEn: "COMICS+ Editorial Team",
+          artistAr: "استوديو الرسم — كوميكس+",
+          artistEn: "COMICS+ Art Studio",
+          pagesCount: 24,
+          coverImage: "332591.jpg",
+          panels: [
+            { captionAr: "المشهد 01 — اختبار جديد", captionEn: "Scene 01 — New Trial", textAr: "كل مواجهة بتكشف جانب جديد.", textEn: "Every encounter reveals a new side.", image: "332594.jpg" }
+          ]
+        }
+      ],
+      products: [
+        {
+          id: "prod-01",
+          category: "Character Sheets",
+          categoryAr: "أوراق الشخصيات",
+          nameAr: "ملف شخصيات وموديل شيت كوميكس+",
+          nameEn: "COMICS+ Character & Model Sheet Folio",
+          descAr: "استعراض تفصيلي للتصميمات والوضعيات والتعبيرات المعتمدة لشخصيات الدار.",
+          descEn: "Detailed look at character turnarounds, poses, and expressions.",
+          statusAr: "معاينة حصرية",
+          statusEn: "Studio Preview",
+          image: "332594.jpg"
+        },
+        {
+          id: "prod-02",
+          category: "Art Prints",
+          categoryAr: "لوحات فنية",
+          nameAr: "لوحة عم محروس — إصدار تحريري",
+          nameEn: "Am Mahrous — Editorial Art Print",
+          descAr: "لوحة فنية مستوحاة من شخصية عم محروس بطابع تحريري واضح.",
+          descEn: "Art print featuring Am Mahrous in clean editorial framing.",
+          statusAr: "قريباً",
+          statusEn: "Coming Soon",
+          image: "332592.jpg"
+        },
+        {
+          id: "prod-03",
+          category: "Collector Editions",
+          categoryAr: "إصدارات خاصة",
+          nameAr: "مجموعة أغلفة الأعداد الأولى",
+          nameEn: "Early Issues Cover Set",
+          descAr: "مجموعة مختارة من أغلفة الأعداد الأولى لدار كوميكس+.",
+          descEn: "Curated selection of debut issue covers from COMICS+.",
+          statusAr: "قريباً",
+          statusEn: "Coming Soon",
+          image: "332595.jpg"
+        }
+      ],
+      news: [
+        {
+          id: "news-01",
+          tagAr: "تطوير الهوية",
+          tagEn: "Identity & Web",
+          date: "2026-12-13",
+          titleAr: "تطوير واجهة كوميكس+ بهوية تحريرية متوازنة",
+          titleEn: "Refining COMICS+ with an International Editorial Direction",
+          excerptAr: "تحديث التجربة البصرية للموقع لتقديم الشخصيات والأعداد بوضوح وانسيابية تليق بمشروع النشر والهوية.",
+          excerptEn: "Updating the web experience to present characters and issues with clarity and editorial balance.",
+          bodyAr: "يركز التطوير الحالي على وضوح القراءة، وتناسق الألوان الرسمية، وإبراز الشخصيات وأوراق التصميم الخاصة بها دون تشتيت بصري.",
+          bodyEn: "This direction prioritizes readability, official brand colors, and clean presentation of characters and model sheets.",
+          image: "332592.jpg"
+        },
+        {
+          id: "news-02",
+          tagAr: "الشخصيات",
+          tagEn: "Characters",
+          date: "2026-12-10",
+          titleAr: "إضافة أوراق تصميم الشخصيات (Model Sheets) إلى الملفات التعريفية",
+          titleEn: "Character Model Sheets Integrated into Character Profiles",
+          excerptAr: "إمكانية استعراض أوضاع وتعبيرات كل شخصية إلى جانب صورتها الأساسية.",
+          excerptEn: "Inspect character poses and expressions alongside primary character portraits.",
+          bodyAr: "أصبحت صفحات الشخصيات تعرض الرسم الأساسي وورقة التصميم الخاصة بالشخصية عند توفرها، مع دعم الرفع المباشر لأي صورة.",
+          bodyEn: "Character profiles now display both primary art and model sheets where available, with direct image upload support.",
+          image: "332596.jpg"
+        },
+        {
+          id: "news-03",
+          tagAr: "النشر",
+          tagEn: "Publishing",
+          date: "2026-12-09",
+          titleAr: "تجهيز مكتبة الأعداد وقارئ القصص التفاعلي",
+          titleEn: "Issue Catalog & Interactive Reader Ready for Updates",
+          excerptAr: "تصفية الأعداد حسب العالم أو الشخصية أو التصنيف، وقراءة المشاهد بسهولة.",
+          excerptEn: "Filter issues by world, character, or genre and read scenes smoothly.",
+          bodyAr: "يمكن إدارة الأعداد والشخصيات والعوالم والأخبار وإضافة محتوى جديد مباشرة عبر لوحة Studio CMS.",
+          bodyEn: "Manage issues, characters, worlds, and news directly through Studio CMS.",
+          image: "332171.jpg"
+        }
+      ]
+    };
+
+    let studioData = loadStudioData();
+    let currentLang = 'ar';
+    let selectedUniverseId = studioData.universes[0]?.id || 'univ-01';
+    let selectedProductCategory = 'ALL';
+    let currentReaderIssue = null;
+    let currentReaderPageIdx = 0;
+    let currentCmsTab = 'universe';
+    let pendingUploadTargetId = null;
+
+    function loadStudioData() {
+      try {
+        const saved = localStorage.getItem('comics_plus_editorial_v1');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+    }
+
+    function saveStudioData() {
+      try {
+        localStorage.setItem('comics_plus_editorial_v1', JSON.stringify(studioData));
+      } catch (e) {}
+    }
+
+    function tField(obj, base) {
+      if (!obj) return '';
+      return currentLang === 'ar'
+        ? (obj[base + 'Ar'] || obj[base + 'En'] || '')
+        : (obj[base + 'En'] || obj[base + 'Ar'] || '');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateOfficialLogos();
+      refreshAllViews();
+      initScrollObserver();
+    });
+
+    function initScrollObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      const html = document.documentElement;
+      html.setAttribute('lang', currentLang);
+      html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+      document.getElementById('lang-toggle-label').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      refreshAllViews();
+      showToast(currentLang === 'ar' ? 'تم التبديل إلى العربية' : 'Switched to English');
+    }
+
+    function navigateToSection(sectionId) {
+      document.getElementById('character-profile-view').classList.add('hidden');
+      document.getElementById('issue-details-view').classList.add('hidden');
+      document.getElementById('main-experience').classList.remove('hidden');
+
+      const target = document.getElementById(sectionId);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 25);
+      }
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function refreshAllViews() {
+      document.getElementById('stat-universes').textContent = String(studioData.universes.length).padStart(2, '0');
+      document.getElementById('stat-characters').textContent = String(studioData.characters.length).padStart(2, '0');
+      document.getElementById('stat-issues').textContent = String(studioData.comics.length).padStart(2, '0');
+      populateFilters();
+      renderUniverses();
+      renderCharacters();
+      renderComics();
+      renderProducts();
+      renderNews();
+    }
+
+    function populateFilters() {
+      const charUniv = document.getElementById('char-filter-universe');
+      const prevCU = charUniv.value;
+      charUniv.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل العوالم' : 'All Universes'}</option>` +
+        studioData.universes.map(u => `<option value="${u.id}">${tField(u, 'title')}</option>`).join('');
+      if ([...charUniv.options].some(o => o.value === prevCU)) charUniv.value = prevCU;
+
+      const charCat = document.getElementById('char-filter-category');
+      const prevCC = charCat.value;
+      const cats = [...new Set(studioData.characters.map(c => tField(c, 'category')))];
+      charCat.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل التصنيفات' : 'All Categories'}</option>` +
+        cats.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+      if ([...charCat.options].some(o => o.value === prevCC)) charCat.value = prevCC;
+
+      const comicUniv = document.getElementById('comic-filter-universe');
+      comicUniv.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل العوالم' : 'All Universes'}</option>` +
+        studioData.universes.map(u => `<option value="${u.id}">${tField(u, 'title')}</option>`).join('');
+
+      const comicChar = document.getElementById('comic-filter-character');
+      comicChar.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل الشخصيات' : 'All Characters'}</option>` +
+        studioData.characters.map(c => `<option value="${c.id}">${tField(c, 'name')}</option>`).join('');
+
+      const comicGenre = document.getElementById('comic-filter-genre');
+      const genres = [...new Set(studioData.comics.map(i => tField(i, 'genre')))];
+      comicGenre.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل التصنيفات' : 'All Genres'}</option>` +
+        genres.map(g => `<option value="${g}">${g}</option>`).join('');
+
+      const comicNum = document.getElementById('comic-filter-number');
+      const nums = [...new Set(studioData.comics.map(i => i.issueNumber))].sort((a, b) => a - b);
+      comicNum.innerHTML = `<option value="ALL">${currentLang === 'ar' ? 'كل الأعداد' : 'All Issues'}</option>` +
+        nums.map(n => `<option value="${n}">#${String(n).padStart(2, '0')}</option>`).join('');
+    }
+
+    function renderUniverses() {
+      const stage = document.getElementById('featured-universe-stage');
+      const grid = document.getElementById('universes-grid');
+      if (!studioData.universes.length) return;
+
+      const active = studioData.universes.find(u => u.id === selectedUniverseId) || studioData.universes[0];
+      const leadHero = studioData.characters.find(c => c.id === active.leadHeroId);
+
+      stage.innerHTML = `
+        <div class="editorial-card bg-[#1B1A1D] grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+          <div class="lg:col-span-5 bg-[#121113] aspect-[4/3] lg:aspect-auto overflow-hidden">
+            <img src="${active.image || 'logo.png'}" alt="${tField(active, 'title')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-2.5 py-0.5 bg-brandBurgundy text-comicYellow text-xs font-bold">${tField(active, 'genre')}</span>
+              </div>
+              <h3 class="font-editorial-title font-extrabold text-2xl sm:text-4xl text-warmCream mb-3">${tField(active, 'title')}</h3>
+              <p class="text-sm sm:text-base text-warmCream/80 leading-relaxed">${tField(active, 'desc')}</p>
+              ${leadHero ? `
+                <div class="mt-5 pt-4 border-t border-warmCream/10 flex items-center gap-2 text-xs">
+                  <span class="text-warmCream/60">${currentLang === 'ar' ? 'شخصية مرتبطة بالعالم:' : 'Featured Character:'}</span>
+                  <button onclick="openCharacterProfile('${leadHero.id}')" class="text-comicYellow font-bold hover:underline">
+                    ${tField(leadHero, 'name')} ←
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="filterByUniverse('${active.id}', 'characters')" class="btn-accent-yellow px-5 py-2.5 font-editorial-title font-bold text-xs sm:text-sm">
+                ${currentLang === 'ar' ? 'شخصيات العالم' : 'Universe Characters'}
+              </button>
+              <button onclick="filterByUniverse('${active.id}', 'comics')" class="btn-outline-cream px-5 py-2.5 text-xs sm:text-sm font-semibold">
+                ${currentLang === 'ar' ? 'إصدارات العالم' : 'Universe Issues'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = studioData.universes.map(u => {
+        const isSel = u.id === active.id;
+        return `
+          <div onclick="selectUniverse('${u.id}')" class="cursor-pointer editorial-card p-4 flex flex-col justify-between ${isSel ? 'border-comicYellow' : ''}">
+            <div>
+              <div class="aspect-[16/10] bg-[#121113] overflow-hidden mb-4">
+                <img src="${u.image || 'logo.png'}" alt="${tField(u, 'title')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+              </div>
+              <div class="text-[11px] font-bold text-comicYellow mb-1">${tField(u, 'genre')}</div>
+              <h4 class="font-editorial-title font-bold text-lg text-warmCream mb-2">${tField(u, 'title')}</h4>
+              <p class="text-xs text-warmCream/70 leading-relaxed line-clamp-3 mb-4">${tField(u, 'desc')}</p>
+            </div>
+            <button class="w-full py-2 text-xs font-bold ${isSel ? 'bg-comicYellow text-inkBlack' : 'bg-[#222024] text-warmCream hover:text-comicYellow'} transition">
+              ${isSel ? (currentLang === 'ar' ? 'العالم المحدد' : 'Selected') : (currentLang === 'ar' ? 'عرض العالم' : 'Select World')}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectUniverse(id) {
+      selectedUniverseId = id;
+      renderUniverses();
+    }
+
+    function filterByUniverse(univId, section) {
+      if (section === 'characters') {
+        document.getElementById('char-filter-universe').value = univId;
+        renderCharacters();
+        navigateToSection('characters');
+      } else {
+        document.getElementById('comic-filter-universe').value = univId;
+        renderComics();
+        navigateToSection('comics');
+      }
+    }
+
+    function renderCharacters() {
+      const grid = document.getElementById('characters-grid');
+      const uVal = document.getElementById('char-filter-universe').value;
+      const cVal = document.getElementById('char-filter-category').value;
+
+      const list = studioData.characters.filter(c => {
+        const mU = uVal === 'ALL' || c.universeId === uVal;
+        const mC = cVal === 'ALL' || tField(c, 'category') === cVal;
+        return mU && mC;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full editorial-card p-8 text-center text-sm text-warmCream/75">لا توجد شخصيات مطابقة.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(c => {
+        const univ = studioData.universes.find(u => u.id === c.universeId);
+        return `
+          <article class="editorial-card flex flex-col overflow-hidden group">
+            <div class="relative aspect-[3/4] bg-[#121113] overflow-hidden border-b border-warmCream/10">
+              <img src="${c.image || 'logo.png'}" alt="${tField(c, 'name')}" onclick="openCharacterProfile('${c.id}')" class="w-full h-full object-cover object-top cursor-pointer transition-transform duration-300 group-hover:scale-[1.03]" onerror="this.src='logo.png'" />
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 bg-inkBlack/85 text-comicYellow border border-comicYellow/40 text-[10px] font-bold">
+                ${tField(c, 'category')}
+              </span>
+              <button onclick="triggerDirectCharUpload('${c.id}')" class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-inkBlack/85 hover:bg-comicYellow hover:text-inkBlack text-warmCream text-[10px] font-semibold transition">
+                ${currentLang === 'ar' ? 'تغيير الصورة' : 'Upload'}
+              </button>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="text-[11px] text-warmCream/55 mb-0.5">${univ ? tField(univ, 'title') : ''}</div>
+                <h3 onclick="openCharacterProfile('${c.id}')" class="font-editorial-title font-bold text-lg text-warmCream hover:text-comicYellow cursor-pointer transition">${tField(c, 'name')}</h3>
+                <div class="text-xs text-comicYellow/90 mb-2">${tField(c, 'alias')}</div>
+                <p class="text-xs text-warmCream/70 leading-relaxed line-clamp-3">${tField(c, 'shortBio')}</p>
+              </div>
+              <button onclick="openCharacterProfile('${c.id}')" class="w-full py-2 bg-[#222024] hover:bg-brandBurgundy text-warmCream text-xs font-bold transition">
+                ${currentLang === 'ar' ? 'عرض الملف والـ Model Sheet' : 'View Profile & Sheet'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function triggerDirectCharUpload(charId) {
+      pendingUploadTargetId = charId;
+      document.getElementById('direct-char-art-input').click();
+    }
+
+    function handleDirectCharArtUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !pendingUploadTargetId) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const char = studioData.characters.find(c => c.id === pendingUploadTargetId);
+        if (char) {
+          char.image = e.target.result;
+          saveStudioData();
+          refreshAllViews();
+          if (!document.getElementById('character-profile-view').classList.contains('hidden')) {
+            openCharacterProfile(char.id);
+          }
+          showToast(currentLang === 'ar' ? 'تم تحديث صورة الشخصية' : 'Character image updated');
+        }
+        event.target.value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCharacterFilters() {
+      document.getElementById('char-filter-universe').value = 'ALL';
+      document.getElementById('char-filter-category').value = 'ALL';
+      renderCharacters();
+    }
+
+    function openCharacterProfile(charId) {
+      const char = studioData.characters.find(c => c.id === charId);
+      if (!char) return;
+      const univ = studioData.universes.find(u => u.id === char.universeId);
+      const abilities = currentLang === 'ar' ? (char.abilitiesAr || []) : (char.abilitiesEn || []);
+
+      const view = document.getElementById('character-profile-view');
+      const content = document.getElementById('character-profile-content');
+
+      content.innerHTML = `
+        <div class="bg-[#161517] border-b border-warmCream/15 px-4 sm:px-6 py-4">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateToSection('characters')" class="btn-outline-cream px-4 py-2 text-xs font-bold">
+              ${currentLang === 'ar' ? '→ العودة إلى الشخصيات' : '← Back to Characters'}
+            </button>
+            <button onclick="triggerDirectCharUpload('${char.id}')" class="btn-accent-yellow px-4 py-2 text-xs font-bold">
+              ${currentLang === 'ar' ? 'رفع صورة جديدة للشخصية' : 'Upload Character Art'}
+            </button>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 space-y-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-4 editorial-card p-3 bg-[#19181A]">
+              <div class="aspect-[3/4] bg-[#121113] overflow-hidden">
+                <img src="${char.image || 'logo.png'}" alt="${tField(char, 'name')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-6">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 bg-brandBurgundy text-comicYellow text-xs font-bold">${tField(char, 'category')}</span>
+                  ${univ ? `<span class="px-2.5 py-0.5 bg-[#222024] text-warmCream/80 text-xs font-semibold">${tField(univ, 'title')}</span>` : ''}
+                </div>
+                <h1 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream mb-1">${tField(char, 'name')}</h1>
+                <div class="text-sm font-semibold text-comicYellow mb-4">${tField(char, 'alias')}</div>
+                <p class="text-base text-warmCream/85 leading-relaxed">${tField(char, 'shortBio')}</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="editorial-card p-5">
+                  <h2 class="font-editorial-title font-bold text-base text-comicYellow mb-2">${currentLang === 'ar' ? 'الخلفية والحكاية' : 'Backstory'}</h2>
+                  <p class="text-sm text-warmCream/75 leading-relaxed">${tField(char, 'backstory')}</p>
+                </div>
+                <div class="editorial-card p-5">
+                  <h2 class="font-editorial-title font-bold text-base text-comicYellow mb-2">${currentLang === 'ar' ? 'الملامح والسمات' : 'Traits'}</h2>
+                  <p class="text-sm text-warmCream/75 leading-relaxed mb-3">${tField(char, 'personality')}</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${abilities.map(a => `<span class="px-2.5 py-1 bg-inkBlack border border-warmCream/15 text-xs text-warmCream/85">${a}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${char.sheetImage ? `
+            <div class="editorial-card p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-editorial-title font-bold text-xl text-comicYellow">
+                  ${currentLang === 'ar' ? 'ورقة تصميم الشخصية — Model Sheet' : 'Character Model Sheet'}
+                </h2>
+                <span class="text-xs text-warmCream/60">${tField(char, 'name')}</span>
+              </div>
+              <div class="bg-[#121113] border border-warmCream/10 overflow-hidden">
+                <img src="${char.sheetImage}" alt="${tField(char, 'name')} Model Sheet" class="w-full h-auto block" onerror="this.parentElement.parentElement.style.display='none'" />
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      document.getElementById('main-experience').classList.add('hidden');
+      document.getElementById('issue-details-view').classList.add('hidden');
+      view.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderComics() {
+      const grid = document.getElementById('comics-grid');
+      const uVal = document.getElementById('comic-filter-universe').value;
+      const cVal = document.getElementById('comic-filter-character').value;
+      const gVal = document.getElementById('comic-filter-genre').value;
+      const nVal = document.getElementById('comic-filter-number').value;
+      const sortVal = document.getElementById('comic-sort').value;
+
+      let list = studioData.comics.filter(iss => {
+        const mU = uVal === 'ALL' || iss.universeId === uVal;
+        const mC = cVal === 'ALL' || (iss.characterIds || []).includes(cVal);
+        const mG = gVal === 'ALL' || tField(iss, 'genre') === gVal;
+        const mN = nVal === 'ALL' || String(iss.issueNumber) === nVal;
+        return mU && mC && mG && mN;
+      });
+
+      if (sortVal === 'NEWEST') list.sort((a, b) => new Date(b.releaseDate) - new Date(a.releaseDate));
+      if (sortVal === 'ISSUE_ASC') list.sort((a, b) => a.issueNumber - b.issueNumber);
+      if (sortVal === 'ISSUE_DESC') list.sort((a, b) => b.issueNumber - a.issueNumber);
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full editorial-card p-8 text-center text-sm text-warmCream/75">لا توجد أعداد مطابقة للتصفية الحالية.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(iss => `
+        <article class="editorial-card flex flex-col overflow-hidden group">
+          <div class="relative aspect-[3/4] bg-[#121113] overflow-hidden border-b border-warmCream/10">
+            <img src="${iss.coverImage || 'logo.png'}" alt="${tField(iss, 'title')}" onclick="openIssueDetails('${iss.id}')" class="w-full h-full object-cover object-top cursor-pointer transition-transform duration-300 group-hover:scale-[1.03]" onerror="this.src='logo.png'" />
+            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 bg-comicYellow text-inkBlack text-xs font-extrabold">
+              #${String(iss.issueNumber).padStart(2, '0')}
+            </span>
+            <button onclick="triggerDirectComicCoverUpload('${iss.id}')" class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-inkBlack/85 hover:bg-comicYellow hover:text-inkBlack text-warmCream text-[10px] font-semibold transition">
+              ${currentLang === 'ar' ? 'رفع غلاف' : 'Cover'}
+            </button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-warmCream/55 mb-1">
+                <span>${tField(iss, 'genre')}</span>
+                <span>${iss.releaseDate}</span>
+              </div>
+              <h3 onclick="openIssueDetails('${iss.id}')" class="font-editorial-title font-bold text-base sm:text-lg text-warmCream hover:text-comicYellow cursor-pointer transition mb-2">${tField(iss, 'title')}</h3>
+              <p class="text-xs text-warmCream/70 leading-relaxed line-clamp-3">${tField(iss, 'synopsis')}</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openIssueDetails('${iss.id}')" class="flex-1 py-2 bg-[#222024] hover:bg-brandBurgundy text-warmCream text-xs font-bold transition">
+                ${currentLang === 'ar' ? 'التفاصيل' : 'Details'}
+              </button>
+              <button onclick="openReaderModal('${iss.id}')" class="px-3 py-2 bg-comicYellow text-inkBlack text-xs font-bold hover:bg-warmCream transition">
+                ${currentLang === 'ar' ? 'قراءة' : 'Read'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function triggerDirectComicCoverUpload(issueId) {
+      pendingUploadTargetId = issueId;
+      document.getElementById('direct-comic-cover-input').click();
+    }
+
+    function handleDirectComicCoverUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file || !pendingUploadTargetId) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const iss = studioData.comics.find(i => i.id === pendingUploadTargetId);
+        if (iss) {
+          iss.coverImage = e.target.result;
+          saveStudioData();
+          refreshAllViews();
+          if (!document.getElementById('issue-details-view').classList.contains('hidden')) {
+            openIssueDetails(iss.id);
+          }
+          showToast(currentLang === 'ar' ? 'تم تحديث غلاف العدد' : 'Cover updated');
+        }
+        event.target.value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openIssueDetails(issueId) {
+      const iss = studioData.comics.find(i => i.id === issueId);
+      if (!iss) return;
+      const univ = studioData.universes.find(u => u.id === iss.universeId);
+      const chars = studioData.characters.filter(c => (iss.characterIds || []).includes(c.id));
+
+      const view = document.getElementById('issue-details-view');
+      const content = document.getElementById('issue-details-content');
+
+      content.innerHTML = `
+        <div class="bg-[#161517] border-b border-warmCream/15 px-4 sm:px-6 py-4">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateToSection('comics')" class="btn-outline-cream px-4 py-2 text-xs font-bold">
+              ${currentLang === 'ar' ? '→ العودة إلى الإصدارات' : '← Back to Issues'}
+            </button>
+            <button onclick="triggerDirectComicCoverUpload('${iss.id}')" class="btn-accent-yellow px-4 py-2 text-xs font-bold">
+              ${currentLang === 'ar' ? 'رفع غلاف رسمي' : 'Upload Cover'}
+            </button>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4 editorial-card p-3">
+            <div class="aspect-[3/4] bg-[#121113] overflow-hidden">
+              <img src="${iss.coverImage || 'logo.png'}" alt="${tField(iss, 'title')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 bg-comicYellow text-inkBlack text-xs font-extrabold">#${String(iss.issueNumber).padStart(2, '0')}</span>
+                <span class="px-2.5 py-0.5 bg-brandBurgundy text-warmCream text-xs font-bold">${tField(iss, 'genre')}</span>
+                ${univ ? `<span class="text-xs text-warmCream/65">${tField(univ, 'title')}</span>` : ''}
+              </div>
+              <h1 class="font-editorial-title font-black text-3xl sm:text-5xl text-warmCream mb-3">${tField(iss, 'title')}</h1>
+              <p class="text-base text-warmCream/85 leading-relaxed">${tField(iss, 'synopsis')}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <button onclick="openReaderModal('${iss.id}')" class="btn-primary-red px-6 py-3 font-editorial-title font-bold text-sm">
+                ${currentLang === 'ar' ? 'فتح القارئ التفاعلي' : 'Open Reader'}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 editorial-card p-4 text-xs">
+              <div>
+                <div class="text-warmCream/55 mb-0.5">${currentLang === 'ar' ? 'السرد والتحرير' : 'Editorial'}</div>
+                <div class="font-bold text-warmCream">${tField(iss, 'writer')}</div>
+              </div>
+              <div>
+                <div class="text-warmCream/55 mb-0.5">${currentLang === 'ar' ? 'الرسم' : 'Art'}</div>
+                <div class="font-bold text-warmCream">${tField(iss, 'artist')}</div>
+              </div>
+              <div>
+                <div class="text-warmCream/55 mb-0.5">${currentLang === 'ar' ? 'عدد الصفحات' : 'Pages'}</div>
+                <div class="font-bold text-comicYellow">${iss.pagesCount || 24}</div>
+              </div>
+            </div>
+
+            ${chars.length ? `
+              <div>
+                <h2 class="font-editorial-title font-bold text-lg text-comicYellow mb-3">${currentLang === 'ar' ? 'الشخصيات في هذا العدد' : 'Characters in Issue'}</h2>
+                <div class="flex flex-wrap gap-2">
+                  ${chars.map(ch => `
+                    <button onclick="openCharacterProfile('${ch.id}')" class="px-3.5 py-2 editorial-card hover:border-comicYellow text-xs font-bold text-warmCream">
+                      ${tField(ch, 'name')} ←
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('main-experience').classList.add('hidden');
+      document.getElementById('character-profile-view').classList.add('hidden');
+      view.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openReaderModal(issueId) {
+      const iss = studioData.comics.find(i => i.id === issueId);
+      if (!iss) return;
+      currentReaderIssue = iss;
+      currentReaderPageIdx = 0;
+      document.getElementById('reader-title').textContent = tField(iss, 'title');
+      renderReaderPage();
+      document.getElementById('reader-modal').classList.remove('hidden');
+    }
+
+    function renderReaderPage() {
+      if (!currentReaderIssue) return;
+      const panels = currentReaderIssue.panels && currentReaderIssue.panels.length
+        ? currentReaderIssue.panels
+        : [{ captionAr: 'صفحة معاينة', captionEn: 'Preview', textAr: tField(currentReaderIssue, 'synopsis'), textEn: tField(currentReaderIssue, 'synopsis'), image: currentReaderIssue.coverImage || 'logo.png' }];
+      const p = panels[currentReaderPageIdx % panels.length];
+      document.getElementById('reader-page-indicator').textContent = `${currentReaderPageIdx + 1} / ${panels.length}`;
+      document.getElementById('reader-canvas').innerHTML = `
+        <div class="text-xs font-bold text-comicYellow mb-3">${currentLang === 'ar' ? p.captionAr : p.captionEn}</div>
+        <div class="aspect-[16/10] bg-[#121113] overflow-hidden mb-4 border border-warmCream/10">
+          <img src="${p.image || 'logo.png'}" alt="" class="w-full h-full object-contain block" onerror="this.src='logo.png'" />
+        </div>
+        <p class="text-sm sm:text-base text-warmCream/90 leading-relaxed">${currentLang === 'ar' ? p.textAr : p.textEn}</p>
+      `;
+    }
+
+    function changeReaderPage(delta) {
+      if (!currentReaderIssue) return;
+      const panels = currentReaderIssue.panels && currentReaderIssue.panels.length ? currentReaderIssue.panels : [{}];
+      currentReaderPageIdx = (currentReaderPageIdx + delta + panels.length) % panels.length;
+      renderReaderPage();
+    }
+
+    function closeReaderModal() {
+      document.getElementById('reader-modal').classList.add('hidden');
+    }
+
+    function renderProducts() {
+      const tabs = document.getElementById('product-category-tabs');
+      const grid = document.getElementById('products-grid');
+      const categories = ['ALL', ...new Set(studioData.products.map(p => p.category))];
+
+      tabs.innerHTML = categories.map(cat => {
+        const active = selectedProductCategory === cat;
+        const sample = studioData.products.find(p => p.category === cat);
+        const label = cat === 'ALL'
+          ? (currentLang === 'ar' ? 'الكل' : 'All')
+          : (currentLang === 'ar' ? (sample?.categoryAr || cat) : cat);
+        return `
+          <button onclick="selectProductCategory('${cat}')" class="px-3.5 py-2 text-xs font-bold border transition ${active ? 'bg-comicYellow text-inkBlack border-comicYellow' : 'bg-inkBlack text-warmCream/75 border-warmCream/20 hover:border-comicYellow'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      const list = selectedProductCategory === 'ALL'
+        ? studioData.products
+        : studioData.products.filter(p => p.category === selectedProductCategory);
+
+      grid.innerHTML = list.map(prod => `
+        <article class="editorial-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[4/3] bg-[#121113] overflow-hidden border-b border-warmCream/10">
+              <img src="${prod.image || 'logo.png'}" alt="${tField(prod, 'name')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold text-comicYellow block mb-1">${currentLang === 'ar' ? (prod.categoryAr || prod.category) : prod.category}</span>
+              <h3 class="font-editorial-title font-bold text-lg text-warmCream mb-2">${tField(prod, 'name')}</h3>
+              <p class="text-xs text-warmCream/75 leading-relaxed">${tField(prod, 'desc')}</p>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 border-t border-warmCream/10 flex items-center justify-between text-xs">
+            <span class="text-warmCream/65 font-semibold">${tField(prod, 'status')}</span>
+            <button onclick="openProductModal('${prod.id}')" class="text-comicYellow font-bold hover:underline">
+              ${currentLang === 'ar' ? 'معاينة' : 'Preview'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function selectProductCategory(cat) {
+      selectedProductCategory = cat;
+      renderProducts();
+    }
+
+    function openProductModal(id) {
+      const prod = studioData.products.find(p => p.id === id);
+      if (!prod) return;
+      document.getElementById('generic-modal-tag').textContent = tField(prod, 'status');
+      document.getElementById('generic-modal-body').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+          <div class="aspect-square bg-[#121113] overflow-hidden">
+            <img src="${prod.image || 'logo.png'}" alt="${tField(prod, 'name')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-editorial-title font-bold text-xl text-warmCream">${tField(prod, 'name')}</h3>
+            <p class="text-sm text-warmCream/80 leading-relaxed">${tField(prod, 'desc')}</p>
+            <button onclick="closeGenericModal(); showToast('${currentLang === 'ar' ? 'تم تسجيل اهتمامك بالمنتج' : 'Interest noted'}');" class="btn-accent-yellow w-full py-2.5 text-xs font-bold">
+              ${currentLang === 'ar' ? 'إشعاري عند التوفر' : 'Notify Me'}
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('generic-modal').classList.remove('hidden');
+    }
+
+    function renderNews() {
+      const grid = document.getElementById('news-grid');
+      if (!studioData.news.length) return;
+      const [lead, ...rest] = studioData.news;
+
+      grid.innerHTML = `
+        <article class="lg:col-span-7 editorial-card overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] bg-[#121113] overflow-hidden border-b border-warmCream/10">
+              <img src="${lead.image || 'logo.png'}" alt="${tField(lead, 'title')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="font-bold text-comicYellow">${tField(lead, 'tag')}</span>
+                <span class="text-warmCream/55">${lead.date}</span>
+              </div>
+              <h3 class="font-editorial-title font-bold text-xl sm:text-2xl text-warmCream mb-3">${tField(lead, 'title')}</h3>
+              <p class="text-sm text-warmCream/75 leading-relaxed mb-5">${tField(lead, 'excerpt')}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <button onclick="openNewsModal('${lead.id}')" class="btn-outline-cream px-4 py-2 text-xs font-bold">
+              ${currentLang === 'ar' ? 'قراءة الخبر' : 'Read More'}
+            </button>
+          </div>
+        </article>
+
+        <div class="lg:col-span-5 space-y-5">
+          ${rest.map(n => `
+            <article class="editorial-card p-4 flex flex-col sm:flex-row gap-4 items-center">
+              <div class="w-full sm:w-28 h-28 shrink-0 bg-[#121113] overflow-hidden">
+                <img src="${n.image || 'logo.png'}" alt="${tField(n, 'title')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+              </div>
+              <div class="flex-1">
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <span class="font-bold text-comicYellow">${tField(n, 'tag')}</span>
+                  <span class="text-warmCream/55">${n.date}</span>
+                </div>
+                <h4 class="font-editorial-title font-bold text-base text-warmCream mb-1.5">${tField(n, 'title')}</h4>
+                <p class="text-xs text-warmCream/70 line-clamp-2 mb-2">${tField(n, 'excerpt')}</p>
+                <button onclick="openNewsModal('${n.id}')" class="text-xs font-bold text-comicYellow hover:underline">
+                  ${currentLang === 'ar' ? 'التفاصيل' : 'Details'}
+                </button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openNewsModal(id) {
+      const n = studioData.news.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('generic-modal-tag').textContent = `${tField(n, 'tag')} • ${n.date}`;
+      document.getElementById('generic-modal-body').innerHTML = `
+        <div class="space-y-4">
+          <div class="aspect-[16/9] bg-[#121113] overflow-hidden">
+            <img src="${n.image || 'logo.png'}" alt="${tField(n, 'title')}" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+          </div>
+          <h3 class="font-editorial-title font-bold text-2xl text-warmCream">${tField(n, 'title')}</h3>
+          <p class="text-sm text-warmCream/85 leading-relaxed">${tField(n, 'body')}</p>
+        </div>
+      `;
+      document.getElementById('generic-modal').classList.remove('hidden');
+    }
+
+    function closeGenericModal() {
+      document.getElementById('generic-modal').classList.add('hidden');
+    }
+
+    function selectContactTab(tabKey) {
+      const map = {
+        general: 'General & Fan Mail',
+        collaboration: 'Creative Collaboration',
+        partnership: 'Business & IP Partnership'
+      };
+      document.getElementById('contact-inquiry-type').value = map[tabKey] || map.general;
+      document.querySelectorAll('.contact-tab').forEach(btn => {
+        btn.classList.remove('bg-comicYellow', 'text-inkBlack');
+        btn.classList.add('bg-inkBlack', 'text-warmCream/75');
+      });
+      const active = document.getElementById(`tab-contact-${tabKey}`);
+      if (active) {
+        active.classList.remove('bg-inkBlack', 'text-warmCream/75');
+        active.classList.add('bg-comicYellow', 'text-inkBlack');
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value;
+      e.target.reset();
+      showToast(currentLang === 'ar' ? `شكراً ${name}، تم استلام رسالتك.` : `Thank you ${name}, your message was received.`);
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast(currentLang === 'ar' ? 'تم تسجيل اشتراكك بنجاح.' : 'Subscribed successfully.');
+    }
+
+    function openCmsDrawer() {
+      document.getElementById('cms-drawer').classList.remove('hidden');
+      switchCmsTab(currentCmsTab);
+    }
+
+    function closeCmsDrawer() {
+      document.getElementById('cms-drawer').classList.add('hidden');
+    }
+
+    function switchCmsTab(tab) {
+      currentCmsTab = tab;
+      document.querySelectorAll('.cms-tab-btn').forEach(b => {
+        b.classList.remove('bg-comicYellow', 'text-inkBlack');
+        b.classList.add('bg-[#222024]', 'text-warmCream/80');
+      });
+      const active = document.getElementById(`cms-tab-${tab}`);
+      if (active) {
+        active.classList.remove('bg-[#222024]', 'text-warmCream/80');
+        active.classList.add('bg-comicYellow', 'text-inkBlack');
+      }
+
+      const box = document.getElementById('cms-form-container');
+      const univOpts = studioData.universes.map(u => `<option value="${u.id}">${tField(u, 'title')}</option>`).join('');
+
+      if (tab === 'universe') {
+        box.innerHTML = `
+          <h4 class="font-editorial-title font-bold text-lg text-warmCream">إضافة عالم جديد</h4>
+          <form onsubmit="cmsAddUniverse(event)" class="space-y-3 text-xs">
+            <input name="titleAr" required placeholder="اسم العالم (عربي)" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <input name="titleEn" required placeholder="Universe Title (EN)" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <input name="genreAr" required placeholder="التصنيف" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <textarea name="descAr" required rows="3" placeholder="وصف العالم" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream"></textarea>
+            <input type="file" name="imgFile" accept="image/*" class="w-full text-warmCream/75" />
+            <button type="submit" class="btn-accent-yellow w-full py-2.5 font-bold">حفظ العالم</button>
+          </form>
+        `;
+      } else if (tab === 'character') {
+        box.innerHTML = `
+          <h4 class="font-editorial-title font-bold text-lg text-warmCream">إضافة شخصية</h4>
+          <form onsubmit="cmsAddCharacter(event)" class="space-y-3 text-xs">
+            <input name="nameAr" required placeholder="اسم الشخصية (عربي)" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <input name="nameEn" required placeholder="Character Name (EN)" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <input name="aliasAr" required placeholder="اللقب أو الدور" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <select name="universeId" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream">${univOpts}</select>
+            <input name="categoryAr" required placeholder="التصنيف" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <textarea name="shortBioAr" required rows="2" placeholder="نبذة مختصرة" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream"></textarea>
+            <textarea name="backstoryAr" required rows="2" placeholder="الخلفية والحكاية" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream"></textarea>
+            <div class="space-y-1">
+              <span class="text-warmCream/70 block">صورة الشخصية:</span>
+              <input type="file" name="imgFile" accept="image/*" class="w-full text-warmCream/75" />
+            </div>
+            <div class="space-y-1">
+              <span class="text-warmCream/70 block">ورقة التصميم (Model Sheet - اختياري):</span>
+              <input type="file" name="sheetFile" accept="image/*" class="w-full text-warmCream/75" />
+            </div>
+            <button type="submit" class="btn-accent-yellow w-full py-2.5 font-bold">إضافة الشخصية</button>
+          </form>
+        `;
+      } else if (tab === 'comic') {
+        box.innerHTML = `
+          <h4 class="font-editorial-title font-bold text-lg text-warmCream">إضافة عدد كوميكس</h4>
+          <form onsubmit="cmsAddComic(event)" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" name="issueNumber" required min="1" value="${studioData.comics.length + 1}" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+              <input type="date" name="releaseDate" required value="2026-12-13" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            </div>
+            <input name="titleAr" required placeholder="عنوان العدد (عربي)" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <input name="titleEn" required placeholder="Issue Title (EN)" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <select name="universeId" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream">${univOpts}</select>
+            <input name="genreAr" required placeholder="التصنيف" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <textarea name="synopsisAr" required rows="3" placeholder="ملخص القصة" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream"></textarea>
+            <input type="file" name="coverFile" accept="image/*" class="w-full text-warmCream/75" />
+            <button type="submit" class="btn-accent-yellow w-full py-2.5 font-bold">نشر العدد</button>
+          </form>
+        `;
+      } else if (tab === 'product') {
+        box.innerHTML = `
+          <h4 class="font-editorial-title font-bold text-lg text-warmCream">إضافة منتج</h4>
+          <form onsubmit="cmsAddProduct(event)" class="space-y-3 text-xs">
+            <input name="categoryAr" required placeholder="التصنيف" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <input name="nameAr" required placeholder="اسم المنتج" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <textarea name="descAr" required rows="2" placeholder="وصف المنتج" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream"></textarea>
+            <input type="file" name="imgFile" accept="image/*" class="w-full text-warmCream/75" />
+            <button type="submit" class="btn-accent-yellow w-full py-2.5 font-bold">حفظ المنتج</button>
+          </form>
+        `;
+      } else if (tab === 'news') {
+        box.innerHTML = `
+          <h4 class="font-editorial-title font-bold text-lg text-warmCream">إضافة خبر</h4>
+          <form onsubmit="cmsAddNews(event)" class="space-y-3 text-xs">
+            <input name="tagAr" required value="تحديث" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <input name="titleAr" required placeholder="عنوان الخبر" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream" />
+            <textarea name="excerptAr" required rows="2" placeholder="مقدمة الخبر" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream"></textarea>
+            <textarea name="bodyAr" required rows="3" placeholder="نص الخبر" class="w-full bg-inkBlack border border-warmCream/20 px-3 py-2 text-warmCream"></textarea>
+            <input type="file" name="imgFile" accept="image/*" class="w-full text-warmCream/75" />
+            <button type="submit" class="btn-accent-yellow w-full py-2.5 font-bold">نشر الخبر</button>
+          </form>
+        `;
+      }
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        if (!file || !file.size) return resolve('');
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result || '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function cmsAddUniverse(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const img = await readFileAsDataURL(fd.get('imgFile'));
+      const id = 'univ-' + Date.now();
+      studioData.universes.push({
+        id,
+        titleAr: fd.get('titleAr'),
+        titleEn: fd.get('titleEn'),
+        genreAr: fd.get('genreAr'),
+        genreEn: fd.get('genreAr'),
+        descAr: fd.get('descAr'),
+        descEn: fd.get('descAr'),
+        image: img || 'logo.png',
+        leadHeroId: studioData.characters[0]?.id || 'char-01'
+      });
+      selectedUniverseId = id;
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('تمت إضافة العالم');
+    }
+
+    async function cmsAddCharacter(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const img = await readFileAsDataURL(fd.get('imgFile'));
+      const sheet = await readFileAsDataURL(fd.get('sheetFile'));
+      studioData.characters.push({
+        id: 'char-' + Date.now(),
+        nameAr: fd.get('nameAr'),
+        nameEn: fd.get('nameEn'),
+        aliasAr: fd.get('aliasAr'),
+        aliasEn: fd.get('aliasAr'),
+        universeId: fd.get('universeId'),
+        categoryAr: fd.get('categoryAr'),
+        categoryEn: fd.get('categoryAr'),
+        shortBioAr: fd.get('shortBioAr'),
+        shortBioEn: fd.get('shortBioAr'),
+        backstoryAr: fd.get('backstoryAr'),
+        backstoryEn: fd.get('backstoryAr'),
+        personalityAr: 'شخصية أصلية من عالم كوميكس+.',
+        personalityEn: 'Original COMICS+ character.',
+        abilitiesAr: ['حضور قصصي'],
+        abilitiesEn: ['Narrative Presence'],
+        image: img || 'logo.png',
+        sheetImage: sheet
+      });
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('تمت إضافة الشخصية');
+    }
+
+    async function cmsAddComic(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const cover = await readFileAsDataURL(fd.get('coverFile'));
+      studioData.comics.unshift({
+        id: 'issue-' + Date.now(),
+        issueNumber: Number(fd.get('issueNumber')),
+        titleAr: fd.get('titleAr'),
+        titleEn: fd.get('titleEn'),
+        releaseDate: fd.get('releaseDate'),
+        universeId: fd.get('universeId'),
+        characterIds: [],
+        genreAr: fd.get('genreAr'),
+        genreEn: fd.get('genreAr'),
+        synopsisAr: fd.get('synopsisAr'),
+        synopsisEn: fd.get('synopsisAr'),
+        writerAr: 'فريق تحرير كوميكس+',
+        writerEn: 'COMICS+ Editorial Team',
+        artistAr: 'استوديو الرسم — كوميكس+',
+        artistEn: 'COMICS+ Art Studio',
+        pagesCount: 24,
+        coverImage: cover || 'logo.png',
+        panels: []
+      });
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('تم نشر العدد');
+    }
+
+    async function cmsAddProduct(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const img = await readFileAsDataURL(fd.get('imgFile'));
+      studioData.products.push({
+        id: 'prod-' + Date.now(),
+        category: fd.get('categoryAr'),
+        categoryAr: fd.get('categoryAr'),
+        nameAr: fd.get('nameAr'),
+        nameEn: fd.get('nameAr'),
+        descAr: fd.get('descAr'),
+        descEn: fd.get('descAr'),
+        statusAr: 'قريباً',
+        statusEn: 'Coming Soon',
+        image: img || 'logo.png'
+      });
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('تم حفظ المنتج');
+    }
+
+    async function cmsAddNews(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const img = await readFileAsDataURL(fd.get('imgFile'));
+      studioData.news.unshift({
+        id: 'news-' + Date.now(),
+        tagAr: fd.get('tagAr'),
+        tagEn: fd.get('tagAr'),
+        date: new Date().toISOString().slice(0, 10),
+        titleAr: fd.get('titleAr'),
+        titleEn: fd.get('titleAr'),
+        excerptAr: fd.get('excerptAr'),
+        excerptEn: fd.get('excerptAr'),
+        bodyAr: fd.get('bodyAr'),
+        bodyEn: fd.get('bodyAr'),
+        image: img || 'logo.png'
+      });
+      saveStudioData();
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('تم نشر الخبر');
+    }
+
+    function resetCmsDemoData() {
+      localStorage.removeItem('comics_plus_editorial_v1');
+      studioData = JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+      selectedUniverseId = studioData.universes[0].id;
+      refreshAllViews();
+      closeCmsDrawer();
+      showToast('تمت استعادة البيانات الافتراضية');
+    }
+
+    function exportStudioJson() {
+      const temp = document.createElement('textarea');
+      temp.value = JSON.stringify(studioData, null, 2);
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('تم نسخ JSON');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-message');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('opacity-0', 'translate-y-3'), 3000);
+    }
+  </script>
+</body>
+</html>
