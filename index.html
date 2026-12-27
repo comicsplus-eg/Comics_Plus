@@ -279,6 +279,7 @@
        few on white) plate. Multiply drops that plate into the cream matte so
        the plates read as printed art instead of black rectangles. Issue covers
        are left alone: they already carry their own cream paper. */
+    img[src*="332"] { mix-blend-mode: multiply; }
 
     /* ===== Social links: footer icon row + contact row ===================== */
     .social-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
@@ -370,15 +371,11 @@
       </a>
 
       <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-1">
-        <a href="index.html" class="px-2.5 py-2 text-xs font-semibold text-ink hover:text-brandBurgundy transition" data-i18n="navHome">الرئيسية</a>
-        <a href="#about" onclick="navigateToSection('about')" class="px-2.5 py-2 text-xs font-semibold text-ink/85 hover:text-brandBurgundy transition" data-i18n="navAbout">عن كوميكس+</a>
-        <a href="#vision" onclick="navigateToSection('vision')" class="px-2.5 py-2 text-xs font-semibold text-ink/85 hover:text-brandBurgundy transition" data-i18n="navVision">الرؤية والرسالة</a>
-        <a href="#universe" onclick="navigateToSection('universe')" class="px-2.5 py-2 text-xs font-semibold text-ink/85 hover:text-brandBurgundy transition" data-i18n="navUniverse">العوالم</a>
-        <a href="characters.html" class="px-2.5 py-2 text-xs font-semibold text-ink/85 hover:text-brandBurgundy transition" data-i18n="navCharacters">الشخصيات</a>
-        <a href="#comics" onclick="navigateToSection('comics')" class="px-2.5 py-2 text-xs font-semibold text-ink/85 hover:text-brandBurgundy transition" data-i18n="navComics">الإصدارات</a>
-        <a href="#products" onclick="navigateToSection('products')" class="px-2.5 py-2 text-xs font-semibold text-ink/85 hover:text-brandBurgundy transition" data-i18n="navProducts">المنتجات</a>
-        <a href="#news" onclick="navigateToSection('news')" class="px-2.5 py-2 text-xs font-semibold text-ink/85 hover:text-brandBurgundy transition" data-i18n="navNews">الأخبار</a>
-        <a href="#contact" onclick="navigateToSection('contact')" class="px-2.5 py-2 text-xs font-semibold text-ink/85 hover:text-brandBurgundy transition" data-i18n="navContact">تواصل معنا</a>
+        <a href="index.html" class="px-2.5 py-2 text-xs font-semibold transition text-brandBurgundy border-b-2 border-brandBurgundy" data-i18n="navHome" aria-current="page">الرئيسية</a>
+        <a href="about.html" class="px-2.5 py-2 text-xs font-semibold transition text-ink/85 hover:text-brandBurgundy" data-i18n="navAbout">عن كوميكس+</a>
+        <a href="characters.html" class="px-2.5 py-2 text-xs font-semibold transition text-ink/85 hover:text-brandBurgundy" data-i18n="navCharacters">الشخصيات</a>
+        <a href="issues.html" class="px-2.5 py-2 text-xs font-semibold transition text-ink/85 hover:text-brandBurgundy" data-i18n="navComics">الإصدارات</a>
+        <a href="contact.html" class="px-2.5 py-2 text-xs font-semibold transition text-ink/85 hover:text-brandBurgundy" data-i18n="navContact">تواصل معنا</a>
       </nav>
 
       <div class="flex items-center gap-2">
@@ -395,25 +392,14 @@
     <!-- Mobile Menu -->
     <div id="mobile-nav-drawer" class="hidden xl:hidden bg-paperDeep border-t border-ink/15 px-4 py-4 space-y-2">
       <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-        <a href="index.html" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navHome">الرئيسية</a>
-        <a href="#about" onclick="navigateToSection('about'); toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navAbout">عن كوميكس+</a>
-        <a href="#vision" onclick="navigateToSection('vision'); toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navVision">الرؤية والرسالة</a>
-        <a href="#universe" onclick="navigateToSection('universe'); toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navUniverse">العوالم</a>
-        <a href="characters.html" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navCharacters">الشخصيات</a>
-        <a href="#comics" onclick="navigateToSection('comics'); toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navComics">الإصدارات</a>
-        <a href="#products" onclick="navigateToSection('products'); toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navProducts">المنتجات</a>
-        <a href="#news" onclick="navigateToSection('news'); toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navNews">الأخبار</a>
-        <a href="#contact" onclick="navigateToSection('contact'); toggleMobileMenu()" class="col-span-2 px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navContact">تواصل معنا</a>
+        <a href="index.html" onclick="toggleMobileMenu()" class="px-3 py-2.5 bg-paperCard text-brandBurgundy font-bold" data-i18n="navHome" aria-current="page">الرئيسية</a>
+        <a href="about.html" onclick="toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navAbout">عن كوميكس+</a>
+        <a href="characters.html" onclick="toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navCharacters">الشخصيات</a>
+        <a href="issues.html" onclick="toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navComics">الإصدارات</a>
+        <a href="contact.html" onclick="toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navContact">تواصل معنا</a>
       </div>
     </div>
   </header>
-
-  <!-- ===================================================================== -->
-  <!-- SUB-VIEW: COMIC ISSUE DETAILS                                         -->
-  <!-- ===================================================================== -->
-  <section id="issue-details-view" class="hidden min-h-screen bg-paper pb-20">
-    <div id="issue-details-content"></div>
-  </section>
 
   <!-- ===================================================================== -->
   <!-- MAIN EXPERIENCE (CONCEPT 01 — INTERNATIONAL EDITORIAL)                -->
@@ -441,14 +427,14 @@
           </p>
 
           <div class="mt-6 lg:mt-8 flex flex-wrap items-center gap-3.5">
-            <a href="#comics" onclick="navigateToSection('comics')" class="btn-primary-red px-6 py-3.5 font-editorial-title font-bold text-sm sm:text-base inline-flex items-center gap-2">
+            <a href="issues.html" class="btn-primary-red px-6 py-3.5 font-editorial-title font-bold text-sm sm:text-base inline-flex items-center gap-2">
               <span data-i18n="ctaDiscoverComics">استكشف الإصدارات</span>
               <span>←</span>
             </a>
             <a href="characters.html" class="btn-accent-yellow px-6 py-3.5 font-editorial-title font-bold text-sm sm:text-base inline-flex items-center gap-2">
               <span data-i18n="ctaMeetCharacters">تعرف على الشخصيات</span>
             </a>
-            <a href="#about" onclick="navigateToSection('about')" class="btn-outline-ink px-5 py-3.5 text-sm font-semibold">
+            <a href="about.html" class="btn-outline-ink px-5 py-3.5 text-sm font-semibold">
               <span data-i18n="ctaAbout">عن كوميكس+</span>
             </a>
           </div>
@@ -499,189 +485,59 @@
       </div>
     </section>
 
-    <!-- 2. COMIC ISSUES COLLECTION -->
-    <section id="comics" class="py-16 sm:py-24 border-b border-ink/15 reveal-on-scroll">
+    <section class="py-12 sm:py-16 border-b border-ink/15">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <p class="text-base sm:text-xl text-ink/90 leading-relaxed max-w-3xl" data-i18n="aboutP1">
+          تأسست «كوميكس+» لتقديم قصص مصورة وشخصيات أصلية نابعة من الهوية والثقافة المصرية، تجمع بين الدفء الإنساني والتشويق والغموض في عوالم مترابطة تتجاوز التقليد والسطحية.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-14 sm:py-20 border-b border-ink/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <span class="eyebrow mb-2"><span class="eyebrow-star" aria-hidden="true"></span><span class="text-xs font-bold text-brandBurgundy" data-i18n="comicsBadge">المكتبة التحريرية</span></span>
-            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-ink" data-i18n="comicsTitle">إصدارات وأعداد الكوميكس</h2>
+            <h2 class="font-editorial-title font-black text-3xl sm:text-4xl text-ink" data-i18n="homeFeaturedTitle">أول أربعة أعداد</h2>
           </div>
-          <p class="text-sm text-ink/80 max-w-md" data-i18n="comicsLead">
-            تصفح الأعداد والقصص المصورة، وافتح القارئ التفاعلي لكل عدد.
-          </p>
+          <a href="issues.html" class="btn-outline-ink px-5 py-2.5 text-sm font-semibold" data-i18n="homeAllIssues">كل الإصدارات</a>
         </div>
-
-
-        <button type="button" id="comic-filter-toggle" onclick="toggleComicFilters()" aria-expanded="false" aria-controls="comic-filter-panel"
-          class="lg:hidden w-full flex items-center justify-between gap-2 px-4 py-3 mb-4 bg-paperCard border border-ink/25 text-ink text-sm font-bold">
-          <span data-i18n="filterToggle">تصفية</span>
-          <span id="comic-filter-chevron" class="text-brandBurgundy text-xs transition-transform duration-200">▼</span>
-        </button>
-
-        <div id="comic-filter-panel" class="editorial-card p-4 mb-8 hidden lg:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div>
-            <label class="block text-[11px] text-brandBurgundy font-semibold mb-1" data-i18n="filterUniverseLabel">العالم</label>
-            <select id="comic-filter-universe" onchange="renderComics()" class="w-full bg-white border border-ink/20 text-ink text-xs px-3 py-2 outline-none focus:border-brandBurgundy">
-              <option value="ALL">كل العوالم</option>
-            </select>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <a href="issues.html" class="editorial-card panel-card overflow-hidden block group">
+          <div class="aspect-[3/4] bg-paperShade overflow-hidden border-b border-ink/10">
+            <img src="issue-01-cover.jpg" alt="العدد 01: الموعد المجهول" width="800" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.03]" onerror="coverErr(this)" />
           </div>
-          <div>
-            <label class="block text-[11px] text-brandBurgundy font-semibold mb-1" data-i18n="filterCharacterLabel">الشخصية</label>
-            <select id="comic-filter-character" onchange="renderComics()" class="w-full bg-white border border-ink/20 text-ink text-xs px-3 py-2 outline-none focus:border-brandBurgundy">
-              <option value="ALL">كل الشخصيات</option>
-            </select>
+          <div class="p-3 sm:p-4">
+            <h3 class="font-editorial-title font-bold text-sm sm:text-base text-ink group-hover:text-brandBurgundy transition">العدد 01: الموعد المجهول</h3>
           </div>
-          <div>
-            <label class="block text-[11px] text-brandBurgundy font-semibold mb-1" data-i18n="filterGenreLabel">التصنيف</label>
-            <select id="comic-filter-genre" onchange="renderComics()" class="w-full bg-white border border-ink/20 text-ink text-xs px-3 py-2 outline-none focus:border-brandBurgundy">
-              <option value="ALL">كل التصنيفات</option>
-            </select>
+        </a>
+        <a href="issues.html" class="editorial-card panel-card overflow-hidden block group">
+          <div class="aspect-[3/4] bg-paperShade overflow-hidden border-b border-ink/10">
+            <img src="issue-02-cover.jpg" alt="العدد 02: على ضفاف النيل والموج" width="800" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.03]" onerror="coverErr(this)" />
           </div>
-          <div>
-            <label class="block text-[11px] text-brandBurgundy font-semibold mb-1" data-i18n="filterIssueNumLabel">رقم العدد</label>
-            <select id="comic-filter-number" onchange="renderComics()" class="w-full bg-white border border-ink/20 text-ink text-xs px-3 py-2 outline-none focus:border-brandBurgundy">
-              <option value="ALL">كل الأعداد</option>
-            </select>
+          <div class="p-3 sm:p-4">
+            <h3 class="font-editorial-title font-bold text-sm sm:text-base text-ink group-hover:text-brandBurgundy transition">العدد 02: على ضفاف النيل والموج</h3>
           </div>
-          <div>
-            <label class="block text-[11px] text-brandBurgundy font-semibold mb-1" data-i18n="filterSortLabel">الترتيب</label>
-            <select id="comic-sort" onchange="renderComics()" class="w-full bg-white border border-ink/20 text-ink text-xs px-3 py-2 outline-none focus:border-brandBurgundy">
-              <option value="NEWEST">الأحدث أولاً</option>
-              <option value="ISSUE_ASC">رقم العدد (تصاعدي)</option>
-              <option value="ISSUE_DESC">رقم العدد (تنازلي)</option>
-            </select>
+        </a>
+        <a href="issues.html" class="editorial-card panel-card overflow-hidden block group">
+          <div class="aspect-[3/4] bg-paperShade overflow-hidden border-b border-ink/10">
+            <img src="issue-03-cover.jpg" alt="العدد 03: ظل الصولجان" width="800" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.03]" onerror="coverErr(this)" />
           </div>
-        </div>
-
-        <div class="flex items-center justify-between gap-3 mb-3">
-          <p class="text-xs text-ink/70" data-i18n="stripHint">اسحب الشريط أو استخدم الأسهم للتنقل بين الأعداد.</p>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" id="comics-prev" onclick="slideComics(-1)" aria-label="العدد السابق" data-i18n-aria="slidePrevLabel"
-              class="w-11 h-11 flex items-center justify-center bg-paperCard border border-ink/25 text-ink hover:border-brandBurgundy hover:text-brandBurgundy transition disabled:opacity-40 disabled:pointer-events-none">
-              <span aria-hidden="true" class="text-lg leading-none">→</span>
-            </button>
-            <button type="button" id="comics-next" onclick="slideComics(1)" aria-label="العدد التالي" data-i18n-aria="slideNextLabel"
-              class="w-11 h-11 flex items-center justify-center bg-paperCard border border-ink/25 text-ink hover:border-brandBurgundy hover:text-brandBurgundy transition disabled:opacity-40 disabled:pointer-events-none">
-              <span aria-hidden="true" class="text-lg leading-none">←</span>
-            </button>
+          <div class="p-3 sm:p-4">
+            <h3 class="font-editorial-title font-bold text-sm sm:text-base text-ink group-hover:text-brandBurgundy transition">العدد 03: ظل الصولجان</h3>
           </div>
-        </div>
-
-        <div id="comics-strip" class="relative">
-          <div id="comics-grid" role="group" aria-roledescription="carousel" aria-label="أعداد الكوميكس"
-            class="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
+        </a>
+        <a href="issues.html" class="editorial-card panel-card overflow-hidden block group">
+          <div class="aspect-[3/4] bg-paperShade overflow-hidden border-b border-ink/10">
+            <img src="issue-04-cover.jpg" alt="العدد 04: ما وراء الخطوة الأولى" width="800" height="1200" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.03]" onerror="coverErr(this)" />
+          </div>
+          <div class="p-3 sm:p-4">
+            <h3 class="font-editorial-title font-bold text-sm sm:text-base text-ink group-hover:text-brandBurgundy transition">العدد 04: ما وراء الخطوة الأولى</h3>
+          </div>
+        </a>
         </div>
       </div>
     </section>
-
-    <!-- 3. ABOUT SECTION -->
-    <section id="about" class="py-16 sm:py-24 border-b border-ink/15 reveal-on-scroll">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-          <div class="lg:col-span-5">
-            <span class="eyebrow mb-2"><span class="eyebrow-star" aria-hidden="true"></span><span class="text-xs font-bold text-brandBurgundy" data-i18n="aboutBadge">عن كوميكس+</span></span>
-            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-ink leading-tight" data-i18n="aboutTitle">
-              نعيد تقديم الحكاية المصرية بروح معاصرة
-            </h2>
-          </div>
-          <div class="lg:col-span-7 space-y-4 text-sm sm:text-base text-ink/85 leading-relaxed">
-            <p data-i18n="aboutP1">
-              تأسست «كوميكس+» لتقديم قصص مصورة وشخصيات أصلية نابعة من الهوية والثقافة المصرية، تجمع بين الدفء الإنساني والتشويق والغموض في عوالم مترابطة تتجاوز التقليد والسطحية.
-            </p>
-            <p data-i18n="aboutP2">
-              نحرص في كل عمل على أن تبقى الشخصية والبيئة والمفردة البصرية صادقة مع روحها المصرية، مع بناء مشروع نشر وملكية فكرية قابل للنمو عبر المطبوعات والمنصات الرقمية والوسائط المختلفة.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="editorial-card p-6">
-            <div class="text-xs font-bold text-brandBurgundy mb-2">01 / الأصالة</div>
-            <h3 class="font-editorial-title font-bold text-xl text-ink mb-2" data-i18n="aboutC1T">شخصيات وعوالم أصلية</h3>
-            <p class="text-xs sm:text-sm text-ink/80 leading-relaxed" data-i18n="aboutC1D">كل شخصية لها ملامحها ودوافعها وحكايتها المستقلة المستلهمة من الواقع والتراث المصري.</p>
-          </div>
-          <div class="editorial-card p-6">
-            <div class="text-xs font-bold text-brandBurgundy mb-2">02 / السرد والتشويق</div>
-            <h3 class="font-editorial-title font-bold text-xl text-ink mb-2" data-i18n="aboutC2T">حبكة متماسكة وألغاز مفتوحة</h3>
-            <p class="text-xs sm:text-sm text-ink/80 leading-relaxed" data-i18n="aboutC2D">أحداث متشابكة وأسرار تتكشف تدريجياً بين الأعداد لتمنح القارئ تجربة متابعة ممتعة.</p>
-          </div>
-          <div class="editorial-card p-6">
-            <div class="text-xs font-bold text-brandBurgundy mb-2">03 / التوسع</div>
-            <h3 class="font-editorial-title font-bold text-xl text-ink mb-2" data-i18n="aboutC3T">من الصفحات إلى عوالم أوسع</h3>
-            <p class="text-xs sm:text-sm text-ink/80 leading-relaxed" data-i18n="aboutC3D">بناء منظومة قصصية مصرية قابلة للتوسع في النشر الرقمي والمطبوع والمقتنيات والوسائط الإبداعية.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. VISION, MISSION & VALUES -->
-    <section id="vision" class="py-16 sm:py-24 bg-paperDeep border-b border-ink/15 reveal-on-scroll">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="mb-10">
-          <span class="eyebrow mb-2"><span class="eyebrow-star" aria-hidden="true"></span><span class="text-xs font-bold text-brandBurgundy" data-i18n="vmBadge">التوجه المؤسسي</span></span>
-          <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-ink" data-i18n="vmTitle">الرؤية والرسالة والقيم</h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <div class="editorial-card p-6 sm:p-8">
-            <span class="inline-block px-2.5 py-0.5 bg-brandBurgundy text-comicYellow text-xs font-bold mb-3" data-i18n="visionLabel">الرؤية</span>
-            <p class="text-sm sm:text-base text-ink/85 leading-relaxed" data-i18n="visionText">
-              أن نكون من الرواد في صناعة العوالم والشخصيات القصصية المصرية، وإعادة تقديم التراث والهوية برؤية معاصرة تنافس إقليمياً وعالمياً.
-            </p>
-          </div>
-          <div class="brand-panel p-6 sm:p-8 border border-brandBurgundy">
-            <span class="inline-block px-2.5 py-0.5 bg-comicYellow text-ink text-xs font-bold mb-3" data-i18n="missionLabel">الرسالة</span>
-            <p class="text-sm sm:text-base text-warmCream/90 leading-relaxed font-medium" data-i18n="missionText">
-              ابتكار وتطوير شخصيات وعوالم أصلية مستوحاة من التاريخ والتراث والحياة المصرية وتقديمها عبر قصص مصورة متقنة الجودة تربط الأجيال بهويتها.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div class="editorial-card p-4">
-            <h3 class="font-editorial-title font-bold text-base text-brandBurgundy mb-1" data-i18n="val1T">الأصالة</h3>
-            <p class="text-xs text-ink/80 leading-relaxed" data-i18n="val1D">شخصيات وحكايات أصلية غير مكررة أو مقتبسة.</p>
-          </div>
-          <div class="editorial-card p-4">
-            <h3 class="font-editorial-title font-bold text-base text-brandBurgundy mb-1" data-i18n="val2T">الهوية المصرية</h3>
-            <p class="text-xs text-ink/80 leading-relaxed" data-i18n="val2D">اعتزاز بثقافتنا وتنوع بيئاتنا وشخصياتنا.</p>
-          </div>
-          <div class="editorial-card p-4">
-            <h3 class="font-editorial-title font-bold text-base text-brandBurgundy mb-1" data-i18n="val3T">الجودة</h3>
-            <p class="text-xs text-ink/80 leading-relaxed" data-i18n="val3D">عناية بالتفاصيل في الكتابة والرسم والإخراج.</p>
-          </div>
-          <div class="editorial-card p-4">
-            <h3 class="font-editorial-title font-bold text-base text-brandBurgundy mb-1" data-i18n="val4T">الابتكار</h3>
-            <p class="text-xs text-ink/80 leading-relaxed" data-i18n="val4D">أفكار قصصية وتصميمية تمنح العمل حضوراً مختلفاً.</p>
-          </div>
-          <div class="editorial-card p-4">
-            <h3 class="font-editorial-title font-bold text-base text-brandBurgundy mb-1" data-i18n="val5T">التنوع</h3>
-            <p class="text-xs text-ink/80 leading-relaxed" data-i18n="val5D">تعدد الطبقات والخلفيات والأجواء داخل العوالم.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. OUR UNIVERSE -->
-    <section id="universe" class="py-16 sm:py-24 border-b border-ink/15 reveal-on-scroll">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="eyebrow mb-2"><span class="eyebrow-star" aria-hidden="true"></span><span class="text-xs font-bold text-brandBurgundy" data-i18n="universeBadge">عوالم كوميكس+</span></span>
-            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-ink" data-i18n="universeTitle">استكشف العوالم القصصية</h2>
-          </div>
-          <p class="text-sm text-ink/80 max-w-md" data-i18n="universeLead">
-            تنقّل بين عوالم كوميكس+ وتعرّف على الشخصيات والأعداد المرتبطة بكل عالم.
-          </p>
-        </div>
-
-        <div id="featured-universe-stage" class="mb-8"></div>
-        <div id="universes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- 6. CHARACTERS TEASER — short strip that leads into characters.html -->
     <section id="characters-teaser" class="py-14 sm:py-20 border-b border-ink/15 reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -722,138 +578,21 @@
       </div>
     </section>
 
-    <!-- 7. PRODUCTS & EDITIONS -->
-    <section id="products" class="py-16 sm:py-24 bg-paperDeep border-b border-ink/15 reveal-on-scroll">
+    <section class="py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="editorial-card panel-card p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <span class="eyebrow mb-2"><span class="eyebrow-star" aria-hidden="true"></span><span class="text-xs font-bold text-brandBurgundy" data-i18n="productsBadge">إصدارات ومقتنيات</span></span>
-            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-ink" data-i18n="productsTitle">منتجات كوميكس+</h2>
+            <span class="eyebrow mb-2"><span class="eyebrow-star" aria-hidden="true"></span><span class="text-xs font-bold text-brandBurgundy" data-i18n="aboutBadge">عن كوميكس+</span></span>
+            <h2 class="font-editorial-title font-black text-2xl sm:text-3xl text-ink mb-2" data-i18n="aboutTitle">نعيد تقديم الحكاية المصرية بروح معاصرة</h2>
+            <p class="text-sm sm:text-base text-ink/80 max-w-2xl leading-relaxed" data-i18n="aboutP2">
+              نحرص في كل عمل على أن تبقى الشخصية والبيئة والمفردة البصرية صادقة مع روحها المصرية، مع بناء مشروع نشر وملكية فكرية قابل للنمو عبر المطبوعات والمنصات الرقمية والوسائط المختلفة.
+            </p>
           </div>
-          <p class="text-sm text-ink/80 max-w-md" data-i18n="productsLead">
-            معاينة للإصدارات الخاصة والمطبوعات والمقتنيات المرتبطة بعوالم كوميكس+.
-          </p>
-        </div>
-
-        <div id="product-category-tabs" class="flex flex-wrap gap-2 mb-8"></div>
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- 8. NEWS & UPDATES -->
-    <section id="news" class="py-16 sm:py-24 border-b border-ink/15 reveal-on-scroll">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="eyebrow mb-2"><span class="eyebrow-star" aria-hidden="true"></span><span class="text-xs font-bold text-brandBurgundy" data-i18n="newsBadge">نشرة كوميكس+</span></span>
-            <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-ink" data-i18n="newsTitle">الأخبار والتحديثات</h2>
-          </div>
-          <p class="text-sm text-ink/80 max-w-md" data-i18n="newsLead">
-            مستجدات الإطلاق، الكشف عن الشخصيات، وكواليس الإنتاج والتحرير.
-          </p>
-        </div>
-
-        <div id="news-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- 9. CONTACT & COMMUNITY -->
-    <section id="contact" class="py-16 sm:py-24 bg-paperDeep reveal-on-scroll">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-12">
-          <span class="eyebrow mb-2"><span class="eyebrow-star" aria-hidden="true"></span><span class="text-xs font-bold text-brandBurgundy" data-i18n="contactBadge">تواصل معنا</span></span>
-          <h2 class="font-editorial-title font-black text-3xl sm:text-5xl text-ink mb-3" data-i18n="contactHeadline">
-            تبدأ الحكاية هنا، ونكملها معاً
-          </h2>
-          <p class="text-sm sm:text-base text-ink/80" data-i18n="contactSub">
-            للقراء، والرسامين، والكتاب، وشركاء النشر والتوزيع—تواصل مع فريق كوميكس+.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-7 editorial-card p-6 sm:p-8">
-            <div class="flex flex-wrap gap-2 mb-6 pb-4 border-b border-ink/10">
-              <button type="button" onclick="selectContactTab('general')" id="tab-contact-general" class="contact-tab px-3.5 py-2 bg-comicYellow text-ink font-bold text-xs">
-                رسائل عامة
-              </button>
-              <button type="button" onclick="selectContactTab('collaboration')" id="tab-contact-collaboration" class="contact-tab px-3.5 py-2 bg-paperCard text-ink/70 hover:text-brandBurgundy font-bold text-xs border border-ink/15">
-                تعاون إبداعي
-              </button>
-              <button type="button" onclick="selectContactTab('partnership')" id="tab-contact-partnership" class="contact-tab px-3.5 py-2 bg-paperCard text-ink/70 hover:text-brandBurgundy font-bold text-xs border border-ink/15">
-                شراكات ونشر
-              </button>
-            </div>
-
-            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-              <input type="hidden" id="contact-inquiry-type" value="General & Fan Mail" />
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold text-ink/85 mb-1.5" data-i18n="formName">الاسم *</label>
-                  <input type="text" id="contact-name" required class="w-full bg-white border border-ink/20 focus:border-brandBurgundy px-4 py-2.5 text-sm text-ink outline-none" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-ink/85 mb-1.5" data-i18n="formEmail">البريد الإلكتروني *</label>
-                  <input type="email" id="contact-email" required class="w-full bg-white border border-ink/20 focus:border-brandBurgundy px-4 py-2.5 text-sm text-ink outline-none" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-ink/85 mb-1.5" data-i18n="formSubject">الموضوع أو رابط الأعمال</label>
-                <input type="text" id="contact-subject" class="w-full bg-white border border-ink/20 focus:border-brandBurgundy px-4 py-2.5 text-sm text-ink outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-ink/85 mb-1.5" data-i18n="formMessage">الرسالة *</label>
-                <textarea id="contact-message" rows="4" required class="w-full bg-white border border-ink/20 focus:border-brandBurgundy px-4 py-2.5 text-sm text-ink outline-none"></textarea>
-              </div>
-              <button type="submit" class="btn-primary-red px-7 py-3 font-editorial-title font-bold text-sm">
-                <span data-i18n="formSubmit">إرسال الرسالة</span>
-              </button>
-              <p id="contact-form-note" role="status" aria-live="polite" aria-atomic="true"
-                 data-i18n="contactFormNote"
-                 class="hidden text-sm font-semibold text-brandBurgundy leading-relaxed"></p>
-            </form>
-          </div>
-
-          <div class="lg:col-span-5 space-y-6">
-            <div class="editorial-card p-6 space-y-4">
-              <h3 class="font-editorial-title font-bold text-lg text-brandBurgundy" data-i18n="studioChannelsTitle">قنوات التواصل</h3>
-              <div class="text-sm space-y-3">
-                <div>
-                  <div class="font-bold text-ink" data-i18n="studioLocationLabel">القاهرة — جمهورية مصر العربية</div>
-                  <div class="text-xs text-ink/75" data-i18n="studioLocationSub">تطوير الملكية الفكرية، الرسم والنشر القصصي</div>
-                </div>
-              </div>
-              <div class="pt-4 border-t border-ink/10">
-                <p class="text-xs font-semibold text-ink/80 mb-3" data-i18n="studioSocialLead">تواصل مع الاستوديو على السوشيال ميديا</p>
-                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <a href="https://www.instagram.com/comics_plus2026/" target="_blank" rel="noopener" class="social-link social-chip" aria-label="إنستجرام — كوميكس+ (يفتح في تبويب جديد)" data-i18n-aria="socialInstagramAria"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.9.423.422.682.819.9 1.382.164.421.358 1.056.414 2.226.054 1.265.07 1.646.07 4.85s-.016 3.585-.07 4.85c-.056 1.17-.25 1.805-.415 2.226-.217.563-.477.96-.9 1.383-.422.422-.819.682-1.382.9-.422.164-1.057.358-2.227.414-1.265.055-1.646.07-4.85.07s-3.585-.016-4.85-.07c-1.17-.056-1.805-.25-2.226-.415-.563-.217-.96-.477-1.383-.9-.422-.422-.682-.819-.9-1.382-.164-.422-.358-1.057-.414-2.227C2.175 15.585 2.16 15.204 2.16 12s.016-3.585.07-4.85c.056-1.17.25-1.805.415-2.226.217-.563.477-.96.9-1.383.422-.422.819-.682 1.382-.9.422-.164 1.057-.358 2.227-.414C8.415 2.175 8.796 2.16 12 2.16zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm7.846-10.405a1.441 1.441 0 01-2.88 0 1.44 1.44 0 012.88 0z"/></svg><span data-i18n="socialInstagram">إنستجرام</span></a>
-                <a href="https://www.facebook.com/share/1CdqU8FezT/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-link social-chip" aria-label="فيسبوك — كوميكس+ (يفتح في تبويب جديد)" data-i18n-aria="socialFacebookAria"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span data-i18n="socialFacebook">فيسبوك</span></a>
-                <a href="https://www.tiktok.com/@comics_plus2026" target="_blank" rel="noopener" class="social-link social-chip" aria-label="تيك توك — كوميكس+ (يفتح في تبويب جديد)" data-i18n-aria="socialTikTokAria"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span data-i18n="socialTikTok">تيك توك</span></a>
-                </div>
-              </div>
-            </div>
-
-            <div class="brand-panel p-6 border border-brandBurgundy">
-              <span class="inline-block px-2 py-0.5 bg-brandRed text-white text-[11px] font-bold mb-2">النشرة البريدية</span>
-              <h3 class="font-editorial-title font-bold text-xl text-warmCream mb-2" data-i18n="newsletterTitle">تابع جديد الأعداد</h3>
-              <p class="text-xs sm:text-sm text-warmCream/80 mb-4" data-i18n="newsletterDesc">
-                احصل على إشعارات الأعداد الجديدة واللوحات الفنية والفعاليات.
-              </p>
-              <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2">
-                <input type="email" id="newsletter-email" required placeholder="name@example.com" class="flex-1 bg-white border border-ink/25 px-3.5 py-2.5 text-xs sm:text-sm text-ink outline-none" />
-                <button type="submit" class="btn-accent-yellow px-5 py-2.5 font-editorial-title font-bold text-xs shrink-0" data-i18n="newsletterBtn">
-                  اشتراك
-                </button>
-              </form>
-            </div>
-          </div>
+          <a href="about.html" class="btn-accent-yellow px-6 py-3.5 font-editorial-title font-bold text-sm shrink-0" data-i18n="navAbout">عن كوميكس+</a>
         </div>
       </div>
     </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- EDITORIAL FOOTER                                                      -->
-  <!-- ===================================================================== -->
+</main>
   <footer class="bg-paperShade border-t border-ink/15 py-10 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row flex-wrap items-center justify-between gap-6">
       <div class="flex items-center gap-3.5">
@@ -867,12 +606,11 @@
       </div>
 
       <div class="flex flex-wrap justify-center gap-4 text-xs text-ink/75">
-        <a href="index.html" class="hover:text-brandBurgundy">الرئيسية</a>
-        <a href="#about" onclick="navigateToSection('about')" class="hover:text-brandBurgundy">عن كوميكس+</a>
-        <a href="#universe" onclick="navigateToSection('universe')" class="hover:text-brandBurgundy">العوالم</a>
-        <a href="characters.html" class="hover:text-brandBurgundy">الشخصيات</a>
-        <a href="#comics" onclick="navigateToSection('comics')" class="hover:text-brandBurgundy">الإصدارات</a>
-        <a href="#contact" onclick="navigateToSection('contact')" class="hover:text-brandBurgundy">تواصل معنا</a>
+        <a href="index.html" class="hover:text-brandBurgundy" aria-current="page" data-i18n="navHome">الرئيسية</a>
+        <a href="about.html" class="hover:text-brandBurgundy" data-i18n="navAbout">عن كوميكس+</a>
+        <a href="characters.html" class="hover:text-brandBurgundy" data-i18n="navCharacters">الشخصيات</a>
+        <a href="issues.html" class="hover:text-brandBurgundy" data-i18n="navComics">الإصدارات</a>
+        <a href="contact.html" class="hover:text-brandBurgundy" data-i18n="navContact">تواصل معنا</a>
       </div>
 
       <div class="text-xs text-ink/70">
@@ -885,40 +623,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ===================================================================== -->
-  <!-- READER MODAL & GENERIC MODAL                                          -->
-  <!-- ===================================================================== -->
-  <div id="reader-modal" class="fixed inset-0 z-[80] hidden bg-paper flex flex-col">
-    <div class="bg-paperDeep border-b border-ink/15 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="px-2 py-0.5 bg-brandBurgundy text-comicYellow text-xs font-bold">قارئ العدد</span>
-        <h3 id="reader-title" class="font-editorial-title font-bold text-base sm:text-xl text-ink"></h3>
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="reader-page-indicator" dir="ltr" class="text-xs text-ink/80">1 / 1</span>
-        <button onclick="closeReaderModal()" class="px-3 py-1.5 bg-brandRed text-white text-xs font-bold">إغلاق ✕</button>
-      </div>
-    </div>
-    <div class="flex-1 overflow-y-auto flex items-center justify-center p-4 sm:p-8">
-      <div id="reader-canvas" class="max-w-3xl w-full editorial-card p-4 sm:p-6"></div>
-    </div>
-    <div class="bg-paperDeep border-t border-ink/15 px-4 py-3 flex items-center justify-center gap-4">
-      <button onclick="changeReaderPage(-1)" class="btn-outline-ink px-5 py-2 text-xs font-bold">السابق</button>
-      <button onclick="changeReaderPage(1)" class="btn-accent-yellow px-5 py-2 text-xs font-bold">التالي</button>
-    </div>
-  </div>
-
-  <div id="generic-modal" class="fixed inset-0 z-[75] hidden bg-ink/85 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="editorial-card bg-paperCard border-ink/20 max-w-2xl w-full my-8 overflow-hidden">
-      <div class="bg-paperShade px-5 py-3.5 border-b border-ink/15 flex items-center justify-between">
-        <span id="generic-modal-tag" class="text-xs font-bold text-brandBurgundy">COMICS+</span>
-        <button onclick="closeGenericModal()" class="text-ink/80 hover:text-brandBurgundy text-sm px-2 py-1">✕</button>
-      </div>
-      <div id="generic-modal-body" class="p-6 max-h-[80vh] overflow-y-auto"></div>
-    </div>
-  </div>
-
   <!-- ===================================================================== -->
   <!-- APPLICATION DATA & LOGIC                                              -->
   <!-- ===================================================================== -->
@@ -1318,6 +1022,9 @@ const CATALOG_DATA = {
         charsTeaserName2: "مراد",
         charsTeaserName3: "شاهين",
         comicsBadge: "المكتبة التحريرية",
+        homeFeaturedTitle: "أول أربعة أعداد",
+        homeAllIssues: "كل الإصدارات",
+
         comicsTitle: "إصدارات وأعداد الكوميكس",
         comicsLead: "تصفح الأعداد والقصص المصورة، وافتح القارئ التفاعلي لكل عدد.",
         stripHint: "اسحب الشريط أو استخدم الأسهم للتنقل بين الأعداد.",
@@ -1424,6 +1131,9 @@ const CATALOG_DATA = {
         charsTeaserName2: "Murad",
         charsTeaserName3: "Shahin",
         comicsBadge: "Editorial Catalog",
+        homeFeaturedTitle: "The First Four Issues",
+        homeAllIssues: "All Issues",
+
         comicsTitle: "Comic Issues & Publications",
         comicsLead: "Browse published issues and open the interactive reader.",
         stripHint: "Swipe the strip or use the arrows to move between issues.",
@@ -1512,7 +1222,8 @@ const CATALOG_DATA = {
       const html = document.documentElement;
       html.setAttribute('lang', currentLang);
       html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
-      document.getElementById('lang-toggle-label').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+      const langLabel = document.getElementById('lang-toggle-label');
+      if (langLabel) langLabel.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
 
       const dict = I18N[currentLang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1529,8 +1240,10 @@ const CATALOG_DATA = {
     }
 
     function navigateToSection(sectionId) {
-      document.getElementById('issue-details-view').classList.add('hidden');
-      document.getElementById('main-experience').classList.remove('hidden');
+      const details = document.getElementById('issue-details-view');
+      const main = document.getElementById('main-experience');
+      if (details) details.classList.add('hidden');
+      if (main) main.classList.remove('hidden');
 
       const target = document.getElementById(sectionId);
       if (target) {
@@ -1542,6 +1255,7 @@ const CATALOG_DATA = {
       const drawer = document.getElementById('mobile-nav-drawer');
       const openIcon = document.getElementById('menu-icon-open');
       const closeIcon = document.getElementById('menu-icon-close');
+      if (!drawer || !openIcon || !closeIcon) return;
       const isHidden = drawer.classList.contains('hidden');
       drawer.classList.toggle('hidden', !isHidden);
       openIcon.classList.toggle('hidden', isHidden);
@@ -1549,14 +1263,15 @@ const CATALOG_DATA = {
     }
 
     function refreshAllViews() {
-      document.getElementById('stat-universes').textContent = String(catalogData.universes.length).padStart(2, '0');
-      document.getElementById('stat-characters').textContent = String(catalogData.characters.length).padStart(2, '0');
-      document.getElementById('stat-issues').textContent = String(catalogData.comics.length).padStart(2, '0');
-      populateFilters();
-      renderUniverses();
-      renderComics();
-      renderProducts();
-      renderNews();
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('stat-universes', String(catalogData.universes.length).padStart(2, '0'));
+      set('stat-characters', String(catalogData.characters.length).padStart(2, '0'));
+      set('stat-issues', String(catalogData.comics.length).padStart(2, '0'));
+      if (document.getElementById('comic-filter-universe')) populateFilters();
+      if (document.getElementById('universes-grid')) renderUniverses();
+      if (document.getElementById('comics-grid')) renderComics();
+      if (document.getElementById('products-grid')) renderProducts();
+      if (document.getElementById('news-grid')) renderNews();
     }
 
     function populateFilters() {
@@ -1842,6 +1557,7 @@ const CATALOG_DATA = {
     }
 
     function openIssueDetails(issueId) {
+      if (!document.getElementById('issue-details-view')) { window.location.href = 'issues.html'; return; }
       const iss = catalogData.comics.find(i => i.id === issueId);
       if (!iss) return;
       const univ = catalogData.universes.find(u => u.id === iss.universeId);
