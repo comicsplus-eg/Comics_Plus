@@ -25,14 +25,14 @@
   <meta property="og:url" content="https://comicsplus-eg.github.io/Comics_Plus/" />
   <meta property="og:title" content="كوميكس+ | حكايات مصرية بروح عصرية" />
   <meta property="og:description" content="دار نشر واستوديو إبداعي مصري يطور عوالم وشخصيات وقصصاً مصورة أصلية برؤية معاصرة." />
-  <meta property="og:image" content="https://comicsplus-eg.github.io/Comics_Plus/332592.jpg" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1536" />
-  <meta property="og:image:alt" content="كوميكس+ — عم محروس، العدد الأول" />
+  <meta property="og:image" content="https://comicsplus-eg.github.io/Comics_Plus/issue-01-cover.jpg" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="كوميكس+ — غلاف العدد الأول: الموعد المجهول" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="كوميكس+ | حكايات مصرية بروح عصرية" />
   <meta name="twitter:description" content="دار نشر واستوديو إبداعي مصري يطور عوالم وشخصيات وقصصاً مصورة أصلية برؤية معاصرة." />
-  <meta name="twitter:image" content="https://comicsplus-eg.github.io/Comics_Plus/332592.jpg" />
+  <meta name="twitter:image" content="https://comicsplus-eg.github.io/Comics_Plus/issue-01-cover.jpg" />
 
   <script type="application/ld+json">
   {
@@ -201,6 +201,25 @@
     @keyframes pageIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
     .page-in { animation: pageIn 0.26s ease-out both; }
 
+    /* ===== Hero tagline: soft mask reveal just after the headline, then a slow glow ===== */
+    .hero-tagline { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-tagline {
+        animation:
+          taglineReveal 1.05s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s both,
+          taglineGlow 7s ease-in-out 1.7s infinite alternate;
+      }
+    }
+    @keyframes taglineReveal {
+      from { opacity: 0; transform: translateY(0.26em); clip-path: inset(0 0 100% 0); }
+      60% { opacity: 1; }
+      to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+    }
+    @keyframes taglineGlow {
+      from { text-shadow: 0 0 0 rgba(255, 209, 0, 0); }
+      to { text-shadow: 0 0 22px rgba(255, 209, 0, 0.22); }
+    }
+
     /* Reader opens and closes cleanly instead of snapping */
     #reader-modal { opacity: 0; transition: opacity 0.22s ease; }
     #reader-modal.is-open { opacity: 1; }
@@ -352,7 +371,7 @@
 
           <h1 class="font-editorial-title font-black text-4xl sm:text-6xl lg:text-[4.15rem] leading-[1.15] text-warmCream">
             <span class="block" data-i18n="heroTitleLine1">حكايات مصرية</span>
-            <span class="block text-comicYellow" data-i18n="heroTitleLine2">بروح عصرية.</span>
+            <span class="hero-tagline block text-comicYellow" data-i18n="heroTitleLine2">بروح عصرية</span>
           </h1>
 
           <p class="text-base sm:text-lg text-warmCream/80 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
@@ -395,18 +414,18 @@
                 <span class="w-6 h-6 official-logo-badge !p-[1px]">
                   <span class="official-logo-mark" role="img" aria-label="COMICS+"></span>
                 </span>
-                <span class="font-semibold text-warmCream" data-i18n="heroPlateLabel">لوحة تحريرية • عم محروس</span>
+                <span class="font-semibold text-warmCream" data-i18n="heroPlateLabel">لوحة تحريرية • عم راضي</span>
               </div>
               <span class="text-comicYellow font-semibold">ISSUE 01</span>
             </div>
 
-            <div class="aspect-[3/4] bg-[#131214] overflow-hidden border border-warmCream/10">
-              <img src="332592.jpg" alt="عم محروس" width="1024" height="1536" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+            <div class="aspect-[2/3] bg-[#131214] overflow-hidden border border-warmCream/10">
+              <img src="issue-01-cover.jpg" alt="غلاف العدد الأول — عم راضي، الموعد المجهول" width="800" height="1200" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover block" data-fallback="logo.png" onerror="coverErr(this)" />
             </div>
 
             <div class="pt-3.5 flex items-center justify-between gap-3">
               <div>
-                <div class="font-editorial-title font-bold text-base text-warmCream" data-i18n="heroPlateTitle">عم محروس — حكايات القهوة والذاكرة</div>
+                <div class="font-editorial-title font-bold text-base text-warmCream" data-i18n="heroPlateTitle">عم راضي — الموعد المجهول</div>
                 <div class="text-xs text-warmCream/65" data-i18n="heroPlateSub">شخصية أصلية من عالم كوميكس+</div>
               </div>
               <button onclick="openCharacterProfile('char-01')" class="px-3.5 py-2 bg-brandBurgundy hover:bg-brandRed text-warmCream text-xs font-bold transition shrink-0">
@@ -848,8 +867,8 @@ const CATALOG_DATA = {
   characters: [
     {
       id: "char-01",
-      nameAr: "عم محروس",
-      nameEn: "Am Mahrous",
+      nameAr: "عم راضي",
+      nameEn: "Am Rady",
       aliasAr: "صاحب القهوة وحكواتي التفاصيل",
       aliasEn: "Cafe Keeper & Keeper of Tales",
       universeId: "univ-01",
@@ -928,7 +947,7 @@ const CATALOG_DATA = {
     },
     {
       id: "char-05",
-      nameAr: "الملك سخيم رع",
+      nameAr: "الملك سخم رع",
       nameEn: "King Sekhemre",
       aliasAr: "إرث التاج والصولجان",
       aliasEn: "Legacy of Crown & Scepter",
@@ -951,21 +970,23 @@ const CATALOG_DATA = {
     {
       id: "issue-01",
       issueNumber: 1,
-      titleAr: "العدد 01: حكايات من القهوة والذاكرة",
-      titleEn: "Issue 01: Tales of the Cafe & Memory",
+      titleAr: "العدد 01: الموعد المجهول",
+      titleEn: "Issue 01: The Unknown Appointment",
       releaseDate: "2026-12-09",
       universeId: "univ-01",
-      characterIds: ["char-01", "char-04"],
+      characterIds: ["char-01", "char-02", "char-03", "char-04"],
       genreAr: "دراما وغموض مصري",
       genreEn: "Egyptian Drama & Mystery",
-      synopsisAr: "افتتاحية عالم كوميكس+ حيث تبدأ خيوط الحكاية من ركن هادئ في القاهرة وتفتح باباً لأسرار أوسع.",
-      synopsisEn: "The opening chapter of COMICS+, where a quiet corner in Cairo sets wider mysteries in motion.",
+      synopsisAr: "مراد وشاهين وآدم ميعرفوش بعض، لكن نفس الرسالة بتوصلهم التلاتة: قهوة عم راضي جنب الأهرامات في الجيزة، 15 ديسمبر، 8 بالليل.",
+      synopsisEn: "Murad, Shaheen and Adam have never met, yet the same message brings all three to one place: Am Rady's cafe by the pyramids in Giza, 15 December, 8 PM.",
       writerAr: "فريق تحرير كوميكس+",
       writerEn: "COMICS+ Editorial Team",
       artistAr: "استوديو الرسم — كوميكس+",
       artistEn: "COMICS+ Art Studio",
-      pagesCount: 24,
-      coverImage: "332592.jpg",
+      pagesCount: 20,
+      coverImage: "issue-01-cover.jpg",
+      coverFit: "contain",
+      artImage: "logo.png",
       panels: [
         { captionAr: "المشهد 01 — بداية الحكاية", captionEn: "Scene 01 — Opening", textAr: "كل حكاية لها تفصيل صغير يفتح الباب للي جاي.", textEn: "Every story begins with a detail that opens what comes next.", image: "332592.jpg" },
         { captionAr: "المشهد 02 — خطوة في الطريق", captionEn: "Scene 02 — On the Move", textAr: "الخطوة الأولى دايماً هي اللي بتحدد الاتجاه.", textEn: "The first step sets the direction ahead.", image: "332591.jpg" }
@@ -988,7 +1009,9 @@ const CATALOG_DATA = {
       artistAr: "استوديو الرسم — كوميكس+",
       artistEn: "COMICS+ Art Studio",
       pagesCount: 24,
-      coverImage: "332589.jpg",
+      coverImage: "issue-02-cover.jpg",
+      coverFit: "contain",
+      artImage: "332589.jpg",
       panels: [
         { captionAr: "المشهد 01 — الشباك والموج", captionEn: "Scene 01 — Nets & Tide", textAr: "اللي عارف البحر بيعرف إمتى يستنى وإمتى يتحرك.", textEn: "Those who know the water know when to wait and when to move.", image: "332589.jpg" },
         { captionAr: "المشهد 02 — كلمة الفصل", captionEn: "Scene 02 — The Word", textAr: "الكلمة الواضحة بتحسم الموقف.", textEn: "A clear word settles the moment.", image: "332172.jpg" }
@@ -1004,14 +1027,16 @@ const CATALOG_DATA = {
       characterIds: ["char-05"],
       genreAr: "أسطورة وغموض",
       genreEn: "Myth & Mystery",
-      synopsisAr: "حضور الملك سخيم رع ورمزية الإرث القديم في سرد بصري يوازن بين الفخامة والغموض.",
+      synopsisAr: "حضور الملك سخم رع ورمزية الإرث القديم في سرد بصري يوازن بين الفخامة والغموض.",
       synopsisEn: "King Sekhemre and ancient royal symbolism come into focus in a visual study of stature and mystery.",
       writerAr: "فريق تحرير كوميكس+",
       writerEn: "COMICS+ Editorial Team",
       artistAr: "استوديو الرسم — كوميكس+",
       artistEn: "COMICS+ Art Studio",
       pagesCount: 24,
-      coverImage: "332593.jpg",
+      coverImage: "issue-03-cover.jpg",
+      coverFit: "contain",
+      artImage: "332593.jpg",
       panels: [
         { captionAr: "المشهد 01 — هيبة الإرث", captionEn: "Scene 01 — Legacy", textAr: "بعض الرموز بتفضل حاضرة مهما مر الزمن.", textEn: "Certain symbols endure regardless of time.", image: "332593.jpg" }
       ]
@@ -1033,7 +1058,9 @@ const CATALOG_DATA = {
       artistAr: "استوديو الرسم — كوميكس+",
       artistEn: "COMICS+ Art Studio",
       pagesCount: 24,
-      coverImage: "332591.jpg",
+      coverImage: "issue-04-cover.jpg",
+      coverFit: "contain",
+      artImage: "332591.jpg",
       panels: [
         { captionAr: "المشهد 01 — اختبار جديد", captionEn: "Scene 01 — New Trial", textAr: "كل مواجهة بتكشف جانب جديد.", textEn: "Every encounter reveals a new side.", image: "332594.jpg" }
       ]
@@ -1056,10 +1083,10 @@ const CATALOG_DATA = {
       id: "prod-02",
       category: "Art Prints",
       categoryAr: "لوحات فنية",
-      nameAr: "لوحة عم محروس — إصدار تحريري",
-      nameEn: "Am Mahrous — Editorial Art Print",
-      descAr: "لوحة فنية مستوحاة من شخصية عم محروس بطابع تحريري واضح.",
-      descEn: "Art print featuring Am Mahrous in clean editorial framing.",
+      nameAr: "لوحة عم راضي — إصدار تحريري",
+      nameEn: "Am Rady — Editorial Art Print",
+      descAr: "لوحة فنية مستوحاة من شخصية عم راضي بطابع تحريري واضح.",
+      descEn: "Art print featuring Am Rady in clean editorial framing.",
       statusAr: "قريباً",
       statusEn: "Coming Soon",
       image: "332592.jpg"
@@ -1136,7 +1163,7 @@ const CATALOG_DATA = {
         heroEyebrow: "دار نشر وعوالم كوميكس مصرية",
         heroIssueTag: "العدد الافتتاحي • الإصدار الأول",
         heroTitleLine1: "حكايات مصرية",
-        heroTitleLine2: "بروح عصرية.",
+        heroTitleLine2: "بروح عصرية",
         heroSubtitle: "نقدم قصصاً مصورة وعوالم وشخصيات أصلية تستلهم ذاكرة مصر وتفاصيل حياتها المعاصرة، في تجربة تحريرية وبصرية رصينة تجمع بين عمق السرد ووضوح التصميم.",
         ctaDiscoverComics: "استكشف الإصدارات",
         ctaMeetCharacters: "تعرف على الشخصيات",
@@ -1144,8 +1171,8 @@ const CATALOG_DATA = {
         statWorlds: "عوالم قصصية",
         statHeroes: "شخصيات أصلية",
         statIssues: "أعداد الكوميكس",
-        heroPlateLabel: "لوحة تحريرية • عم محروس",
-        heroPlateTitle: "عم محروس — حكايات القهوة والذاكرة",
+        heroPlateLabel: "لوحة تحريرية • عم راضي",
+        heroPlateTitle: "عم راضي — الموعد المجهول",
         heroPlateSub: "شخصية أصلية من عالم كوميكس+",
         viewProfileBtn: "ملف الشخصية",
         aboutBadge: "عن كوميكس+",
@@ -1226,7 +1253,7 @@ const CATALOG_DATA = {
         heroEyebrow: "Egyptian Comic Publishing House",
         heroIssueTag: "Inaugural Issue • Edition 01",
         heroTitleLine1: "Egyptian Stories",
-        heroTitleLine2: "with a Modern Spirit.",
+        heroTitleLine2: "with a Modern Spirit",
         heroSubtitle: "Original graphic stories, worlds, and characters rooted in Egyptian memory and contemporary life, presented through a refined editorial publishing aesthetic.",
         ctaDiscoverComics: "Discover Issues",
         ctaMeetCharacters: "Meet Characters",
@@ -1234,8 +1261,8 @@ const CATALOG_DATA = {
         statWorlds: "Story Worlds",
         statHeroes: "Original Characters",
         statIssues: "Comic Issues",
-        heroPlateLabel: "Editorial Plate • Am Mahrous",
-        heroPlateTitle: "Am Mahrous — Tales of the Cafe & Memory",
+        heroPlateLabel: "Editorial Plate • Am Rady",
+        heroPlateTitle: "Am Rady — The Unknown Appointment",
         heroPlateSub: "Original character from COMICS+",
         viewProfileBtn: "Character Dossier",
         aboutBadge: "About COMICS+",
@@ -1304,7 +1331,7 @@ const CATALOG_DATA = {
       }
     };
 
-    /* Catalogue data is loaded from catalog-data.js. */
+    /* Catalogue data lives inline in this file, below. */
 
     let catalogData = CATALOG_DATA;
     let currentLang = 'ar';
@@ -1312,6 +1339,15 @@ const CATALOG_DATA = {
     let selectedProductCategory = 'ALL';
     let currentReaderIssue = null;
     let currentReaderPageIdx = 0;
+
+    // Cover images fall back silently to the character art when a cover file is absent.
+    function coverErr(img) {
+      if (img.dataset.fbApplied === '1') return;
+      var fb = img.getAttribute('data-fallback');
+      if (!fb) return;
+      img.dataset.fbApplied = '1';
+      img.src = fb;
+    }
 
     function tField(obj, base) {
       if (!obj) return '';
@@ -1649,7 +1685,7 @@ const CATALOG_DATA = {
       grid.innerHTML = list.map(iss => `
         <article class="editorial-card flex flex-col overflow-hidden group">
           <div class="relative aspect-[3/4] bg-[#121113] overflow-hidden border-b border-warmCream/10">
-            <img src="${iss.coverImage || 'logo.png'}" alt="${tField(iss, 'title')}" width="600" height="800" loading="lazy" decoding="async" onclick="openIssueDetails('${iss.id}')" class="w-full h-full object-cover object-top cursor-pointer transition-transform duration-300 group-hover:scale-[1.03]" onerror="this.src='logo.png'" />
+            <img src="${iss.coverImage || 'logo.png'}" alt="${tField(iss, 'title')}" width="600" height="800" loading="lazy" decoding="async" onclick="openIssueDetails('${iss.id}')" class="w-full h-full ${iss.coverFit === 'contain' ? 'object-contain' : 'object-cover object-top'} cursor-pointer transition-transform duration-300 group-hover:scale-[1.03]" data-fallback="${iss.artImage || 'logo.png'}" onerror="coverErr(this)" />
             <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 bg-comicYellow text-inkBlack text-xs font-extrabold">
               #${String(iss.issueNumber).padStart(2, '0')}
             </span>
@@ -1697,7 +1733,7 @@ const CATALOG_DATA = {
         <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-4 editorial-card p-3">
             <div class="aspect-[3/4] bg-[#121113] overflow-hidden">
-              <img src="${iss.coverImage || 'logo.png'}" alt="${tField(iss, 'title')}" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
+              <img src="${iss.coverImage || 'logo.png'}" alt="${tField(iss, 'title')}" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full ${iss.coverFit === 'contain' ? 'object-contain' : 'object-cover object-top'} block" data-fallback="${iss.artImage || 'logo.png'}" onerror="coverErr(this)" />
             </div>
           </div>
 
