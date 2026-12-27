@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كوميكس+ | حكايات مصرية بروح عصرية</title>
-  <meta name="description" content="COMICS+ — مؤسسة مصرية بتعمل قصصاً مصورة وعوالم وشخصيات أصلية بروح مصرية معاصرة." />
+  <title>الإصدارات والأعداد | كوميكس+</title>
+  <meta name="description" content="تصفح أعداد وقصص كوميكس+ المصورة وافتح القارئ التفاعلي للعدد الأول «الموعد المجهول»." />
 
   <!-- Brand fonts: Marhey (AR headings), Sigmar One (EN headings), Cairo (body; Araboto slot ready) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Marhey:wght@400;500;600;700&family=Sigmar+One&display=swap" rel="stylesheet" />
 
-  <link rel="canonical" href="https://comicsplus-eg.github.io/Comics_Plus/" />
+  <link rel="canonical" href="https://comicsplus-eg.github.io/Comics_Plus/issues.html" />
   <meta name="theme-color" content="#F9E9D4" />
 
   <!-- Icons -->
@@ -22,15 +22,15 @@
   <meta property="og:site_name" content="كوميكس+ | COMICS+" />
   <meta property="og:locale" content="ar_EG" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:url" content="https://comicsplus-eg.github.io/Comics_Plus/" />
-  <meta property="og:title" content="كوميكس+ | حكايات مصرية بروح عصرية" />
+  <meta property="og:url" content="https://comicsplus-eg.github.io/Comics_Plus/issues.html" />
+  <meta property="og:title" content="الإصدارات والأعداد | كوميكس+" />
   <meta property="og:description" content="مؤسسة مصرية بتعمل قصصاً مصورة وعوالم وشخصيات أصلية بروح مصرية معاصرة." />
   <meta property="og:image" content="https://comicsplus-eg.github.io/Comics_Plus/issue-01-cover.jpg" />
   <meta property="og:image:width" content="800" />
   <meta property="og:image:height" content="1200" />
   <meta property="og:image:alt" content="كوميكس+ — غلاف العدد الأول: الموعد المجهول" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="كوميكس+ | حكايات مصرية بروح عصرية" />
+  <meta name="twitter:title" content="الإصدارات والأعداد | كوميكس+" />
   <meta name="twitter:description" content="مؤسسة مصرية بتعمل قصصاً مصورة وعوالم وشخصيات أصلية بروح مصرية معاصرة." />
   <meta name="twitter:image" content="https://comicsplus-eg.github.io/Comics_Plus/issue-01-cover.jpg" />
 
@@ -334,6 +334,288 @@
       width:9px;height:9px;flex:none;background:#E31B23;
       clip-path:polygon(50% 0%,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0% 50%,42% 42%);
     }
+
+    /* ===== Lively Comic-Editorial Motion & Micro-Interactions ===== */
+    #main-navbar {
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    #main-navbar.is-scrolled {
+      box-shadow: 0 10px 26px rgba(43, 33, 27, 0.11);
+    }
+    #scroll-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #8B1D25 0%, #E31B23 55%, #FFD100 100%);
+      transform-origin: right center;
+      transform: scaleX(0);
+      pointer-events: none;
+      transition: transform 0.08s linear;
+      z-index: 60;
+    }
+    html[dir="ltr"] #scroll-progress {
+      transform-origin: left center;
+    }
+
+    /* Animated ink underline on desktop nav links */
+    header nav a {
+      position: relative;
+    }
+    header nav a:not([aria-current="page"])::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: #E31B23;
+      transition: width 0.22s ease, left 0.22s ease;
+    }
+    header nav a:not([aria-current="page"]):hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* Playful spring tilt on brand logo */
+    a.group:hover .official-logo-badge {
+      transform: scale(1.07) rotate(-4deg);
+      box-shadow: 0 4px 12px rgba(139, 29, 37, 0.22);
+    }
+    .official-logo-badge {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    /* Page entrance */
+    main {
+      animation: pageFadeIn 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Hero staggered entrance */
+    @keyframes heroPopIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    .hero-anim { animation: heroPopIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    .hero-d1 { animation-delay: 0.05s; }
+    .hero-d2 { animation-delay: 0.14s; }
+    .hero-d3 { animation-delay: 0.26s; }
+    .hero-d4 { animation-delay: 0.36s; }
+    .hero-d5 { animation-delay: 0.46s; }
+
+    /* Subtle comic star twinkle */
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.22) rotate(18deg); opacity: 0.85; }
+    }
+    .eyebrow-star {
+      animation: starTwinkle 4.2s ease-in-out infinite;
+    }
+
+    /* Directional arrow flip for EN + hover nudge */
+    .dir-arrow {
+      display: inline-block;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html[dir="ltr"] .dir-arrow {
+      transform: scaleX(-1);
+    }
+    .group:hover .dir-arrow,
+    a:hover > .dir-arrow,
+    button:hover > .dir-arrow {
+      transform: translateX(-4px);
+    }
+    html[dir="ltr"] .group:hover .dir-arrow,
+    html[dir="ltr"] a:hover > .dir-arrow,
+    html[dir="ltr"] button:hover > .dir-arrow {
+      transform: scaleX(-1) translateX(-4px);
+    }
+
+    /* Tactile button stamp press */
+    .btn-primary-red:active,
+    .btn-accent-yellow:active,
+    .btn-outline-ink:active {
+      transform: translate(4px, 4px) !important;
+      box-shadow: 0 0 0 rgba(43, 33, 27, 0.22) !important;
+    }
+
+    /* Enhanced scroll reveals with stagger support */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-on-scroll.reveal-from-right {
+      transform: translateX(26px);
+    }
+    .reveal-on-scroll.reveal-from-left {
+      transform: translateX(-26px);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Interactive 3D tilt + warm printed-paper sheen */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.28s ease, border-color 0.22s ease;
+    }
+    .tilt-card .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 241, 198, 0.32) 0%, rgba(255, 209, 0, 0.08) 32%, transparent 68%);
+      z-index: 2;
+    }
+    .tilt-card.is-tilting .tilt-sheen {
+      opacity: 1;
+    }
+
+    /* Subtle editorial comic marquee ticker */
+    .comics-marquee-wrap {
+      direction: ltr;
+      overflow: hidden;
+      background-color: #8B1D25;
+      color: #F9E9D4;
+      border-bottom: 2px solid #2B211B;
+      user-select: none;
+    }
+    .comics-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: comicsMarquee 30s linear infinite;
+    }
+    .comics-marquee-wrap:hover .comics-marquee-track {
+      animation-play-state: paused;
+    }
+    .comics-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      padding: 0.7rem 0.9rem;
+      white-space: nowrap;
+      font-family: 'Marhey', 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    html[lang="en"] .comics-marquee-group {
+      font-family: 'Sigmar One', 'Cairo', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+    .marquee-sep {
+      color: #FFD100;
+      font-size: 0.8rem;
+    }
+    @keyframes comicsMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Subtle mobile drawer open animation */
+    @keyframes drawerDrop {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: none; }
+    }
+    #mobile-nav-drawer:not(.hidden) {
+      animation: drawerDrop 0.22s ease-out both;
+    }
+
+    /* Directional reader transitions */
+    @keyframes pageSlideNext {
+      from { opacity: 0; transform: translateX(-16px) scale(0.99); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes pageSlidePrev {
+      from { opacity: 0; transform: translateX(16px) scale(0.99); }
+      to { opacity: 1; transform: none; }
+    }
+    .page-in-next { animation: pageSlideNext 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    .page-in-prev { animation: pageSlidePrev 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+    /* Seal essence breathing dot on Characters page */
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--seal-glow, rgba(227,27,35,0.45)); }
+      50% { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(227,27,35,0); }
+    }
+    .seal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: sealBreath 2.6s ease-in-out infinite;
+    }
+
+    /* Floating Back-to-Top comic stamp */
+    #back-to-top {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 65;
+      width: 2.85rem;
+      height: 2.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFD100;
+      color: #2B211B;
+      border: 1.5px solid #2B211B;
+      box-shadow: 4px 4px 0 rgba(43, 33, 27, 0.24);
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    html[dir="ltr"] #back-to-top {
+      left: auto;
+      right: 1.25rem;
+    }
+    #back-to-top.is-shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    #back-to-top:hover {
+      background-color: #E31B23;
+      color: #FFFFFF;
+      transform: translateY(-3px);
+      box-shadow: 5px 6px 0 rgba(43, 33, 27, 0.25);
+    }
+    #back-to-top:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 rgba(43, 33, 27, 0.24);
+    }
+
+    /* Generic modal entrance */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    #generic-modal:not(.hidden) > div {
+      animation: modalPop 0.24s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .comics-marquee-track, .eyebrow-star, .seal-dot, .hero-anim, main {
+        animation: none !important;
+      }
+      .tilt-card { transform: none !important; }
+      #scroll-progress { transition: none !important; }
+    }
+
 </style>
 </head>
 <body class="bg-paper text-ink selection:bg-comicYellow selection:text-ink">
@@ -399,6 +681,7 @@
         <a href="contact.html" onclick="toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navContact">تواصل معنا</a>
       </div>
     </div>
+      <div id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <!-- ===================================================================== -->
@@ -461,9 +744,9 @@
           <div>
             <label class="block text-[11px] text-brandBurgundy font-semibold mb-1" data-i18n="filterSortLabel">الترتيب</label>
             <select id="comic-sort" onchange="renderComics()" class="w-full bg-white border border-ink/20 text-ink text-xs px-3 py-2 outline-none focus:border-brandBurgundy">
-              <option value="NEWEST">الأحدث أولاً</option>
-              <option value="ISSUE_ASC">رقم العدد (تصاعدي)</option>
-              <option value="ISSUE_DESC">رقم العدد (تنازلي)</option>
+              <option value="NEWEST" data-i18n="sortNewest">الأحدث أولاً</option>
+              <option value="ISSUE_ASC" data-i18n="sortAsc">رقم العدد (تصاعدي)</option>
+              <option value="ISSUE_DESC" data-i18n="sortDesc">رقم العدد (تنازلي)</option>
             </select>
           </div>
         </div>
@@ -535,26 +818,32 @@
       </div>
     </div>
   </footer>
+
+  <button type="button" id="back-to-top" onclick="scrollToTopSmooth()" aria-label="العودة للأعلى" data-i18n-aria="backToTopAria">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
   <!-- ===================================================================== -->
   <!-- READER MODAL & GENERIC MODAL                                          -->
   <!-- ===================================================================== -->
   <div id="reader-modal" class="fixed inset-0 z-[80] hidden bg-paper flex flex-col">
     <div class="bg-paperDeep border-b border-ink/15 px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <span class="px-2 py-0.5 bg-brandBurgundy text-comicYellow text-xs font-bold">قارئ العدد</span>
+        <span class="px-2 py-0.5 bg-brandBurgundy text-comicYellow text-xs font-bold" data-i18n="readerBadge">قارئ العدد</span>
         <h3 id="reader-title" class="font-editorial-title font-bold text-base sm:text-xl text-ink"></h3>
       </div>
       <div class="flex items-center gap-3">
         <span id="reader-page-indicator" dir="ltr" class="text-xs text-ink/80">1 / 1</span>
-        <button onclick="closeReaderModal()" class="px-3 py-1.5 bg-brandRed text-white text-xs font-bold">إغلاق ✕</button>
+        <button onclick="closeReaderModal()" class="px-3 py-1.5 bg-brandRed hover:bg-brandBurgundy text-white text-xs font-bold transition" data-i18n="readerClose">إغلاق ✕</button>
       </div>
     </div>
     <div class="flex-1 overflow-y-auto flex items-center justify-center p-4 sm:p-8">
       <div id="reader-canvas" class="max-w-3xl w-full editorial-card p-4 sm:p-6"></div>
     </div>
     <div class="bg-paperDeep border-t border-ink/15 px-4 py-3 flex items-center justify-center gap-4">
-      <button onclick="changeReaderPage(-1)" class="btn-outline-ink px-5 py-2 text-xs font-bold">السابق</button>
-      <button onclick="changeReaderPage(1)" class="btn-accent-yellow px-5 py-2 text-xs font-bold">التالي</button>
+      <button onclick="changeReaderPage(-1)" class="btn-outline-ink px-5 py-2 text-xs font-bold" data-i18n="readerPrev">السابق</button>
+      <span class="hidden sm:inline text-[11px] text-ink/65" data-i18n="readerKeyHint">استخدم أسهم الكيبورد أو اسحب للتنقل بين المشاهد</span>
+      <button onclick="changeReaderPage(1)" class="btn-accent-yellow px-5 py-2 text-xs font-bold" data-i18n="readerNext">التالي</button>
     </div>
   </div>
 
@@ -720,7 +1009,7 @@ const CATALOG_DATA = {
       titleEn: "Issue 01: The Unknown Appointment",
       releaseDate: "2026-12-09",
       universeId: "univ-01",
-      characterIds: ["char-01", "char-02", "char-03", "char-04"],
+      characterIds: ["char-01", "char-02", "char-03", "char-04", "char-05"],
       genreAr: "دراما وغموض مصري",
       genreEn: "Egyptian Drama & Mystery",
       synopsisAr: "مراد وشاهين وآدم ميعرفوش بعض، لكن نفس الرسالة بتوصلهم التلاتة: قهوة عم راضي جنب الأهرامات في الجيزة، 15 ديسمبر، 8 بالليل.",
@@ -736,8 +1025,34 @@ const CATALOG_DATA = {
       coverFit: "contain",
       artImage: "logo.png",
       panels: [
-        { captionAr: "المشهد 01 — بداية الحكاية", captionEn: "Scene 01 — Opening", textAr: "كل حكاية لها تفصيل صغير يفتح الباب للي جاي.", textEn: "Every story begins with a detail that opens what comes next.", image: "332592.png" },
-        { captionAr: "المشهد 02 — خطوة في الطريق", captionEn: "Scene 02 — On the Move", textAr: "الخطوة الأولى دايماً هي اللي بتحدد الاتجاه.", textEn: "The first step sets the direction ahead.", image: "332591.png" }
+        {
+          captionAr: "صفحة 01 — قهوة عم راضي، الجيزة (الثامنة مساءً)",
+          captionEn: "Page 01 — Am Rady's Cafe, Giza (8:00 PM)",
+          textAr: "تلاتة ما يعرفوش بعض قاعدين كل واحد على ترابيزة لوحده في القهوة الفاضية. عم راضي بيخرج من الباب الخشبي الصغير، يقفله بالمفتاح، ويبصلهم بابتسامة هادية: «يا أهلاً بالرجالة... أعرف أكتر مما تتخيلوا عن اللي بيحصل لكل واحد فيكم».",
+          textEn: "Three strangers sit at separate tables inside the quiet cafe. Am Rady steps out of the small wooden back door, locks it with his key, and greets them calmly: 'I know more than you imagine about what is happening to each of you.'",
+          image: "332592.png"
+        },
+        {
+          captionAr: "صفحة 03 — الإسكندرية، مركب مراد",
+          captionEn: "Page 03 — Alexandria, Murad's Boat",
+          textAr: "وسط البحر وقت الغروب، شبكة مراد بتسحب صندوق خشبي قديم جواه ختم النيل. أول ما صوابعه بتلمس الحجر، قطرات المياه بتتعلق في الهواء وتظهر على ظهر إيده علامة زرقاء متوهجة.",
+          textEn: "At sunset out at sea, Murad's fishing net pulls up a weathered wooden box holding the Nile seal. The moment his fingers touch the stone, drops of water hang in mid-air and a blue mark glows across his hand.",
+          image: "332589.png"
+        },
+        {
+          captionAr: "صفحة 06 — سوهاج، السرداب أسفل بيت العائلة",
+          captionEn: "Page 06 — Sohag, The Cellar Beneath the Family House",
+          textAr: "مفتاح معدني قديم في صندوق والده الراحل بيقود العمدة شاهين لباب أرضي مخفي. تحت الأرض في السرداب المظلم، لمسة واحدة لختم الأرض بتخلي الجدران تهتز وتظهر علامة نحاسية على إيده.",
+          textEn: "An old metal key inside his late father's chest leads Omda Shaheen to a hidden cellar beneath the house. In the dark stone passage, touching the Earth seal shakes the walls and ignites a copper mark on his hand.",
+          image: "332172.png"
+        },
+        {
+          captionAr: "صفحة 09 — القاهرة، البيت المهجور",
+          captionEn: "Page 09 — Cairo, The Abandoned House",
+          textAr: "شعاع شمس داخل من شباك مكسور بيكشف لآدم صندوق مخفي جوه الحيطة. أول ما يمسك ختم الشمس، الحيطان المتشققة بترجع سليمة فجأة وبيشوف نفسه وسط ناس من زمن قديم ما بيحسوش بيه.",
+          textEn: "A shaft of sunlight through a broken window leads Adam to a box hidden in the wall. Holding the Sun seal, the cracked walls seamlessly shift back in time as figures from another era walk right past him.",
+          image: "332591.png"
+        }
       ]
     },
     {
@@ -1010,6 +1325,34 @@ const CATALOG_DATA = {
         newsletterTitle: "تابع جديد الأعداد",
         newsletterDesc: "احصل على إشعارات الأعداد الجديدة واللوحات الفنية والفعاليات.",
         newsletterBtn: "اشتراك",
+        homeIssue1Title: "العدد 01: الموعد المجهول",
+        homeIssue2Title: "العدد 02: على ضفاف النيل والموج",
+        homeIssue3Title: "العدد 03: ظل الصولجان",
+        homeIssue4Title: "العدد 04: ما وراء الخطوة الأولى",
+        aboutC1Eyebrow: "01 / الأصالة",
+        aboutC2Eyebrow: "02 / السرد والتشويق",
+        aboutC3Eyebrow: "03 / التوسع",
+        sortNewest: "الأحدث أولاً",
+        sortAsc: "رقم العدد (تصاعدي)",
+        sortDesc: "رقم العدد (تنازلي)",
+        readerBadge: "قارئ العدد",
+        readerClose: "إغلاق ✕",
+        readerPrev: "السابق",
+        readerNext: "التالي",
+        readerKeyHint: "استخدم أسهم الكيبورد أو اسحب للتنقل بين المشاهد",
+        tabGeneral: "رسائل عامة",
+        tabCollab: "تعاون إبداعي",
+        tabPartner: "شراكات ونشر",
+        newsletterBadge: "النشرة البريدية",
+        newsletterNote: "النشرة البريدية غير مفعّلة بعد — تابعنا على إنستجرام أو فيسبوك أو تيك توك عشان يوصلك كل عدد جديد فور صدوره.",
+        backToTopAria: "العودة إلى الأعلى",
+        marquee1: "كوميكس+ • حكايات مصرية بروح عصرية",
+        marquee2: "العدد 01: الموعد المجهول",
+        marquee3: "عم راضي",
+        marquee4: "مراد • ختم النيل",
+        marquee5: "شاهين • ختم الأرض",
+        marquee6: "آدم • ختم الشمس",
+        marquee7: "الملك سخم رع",
         footerTagline: "قصص وعوالم كوميكس أصلية بروح مصرية"
       },
       en: {
@@ -1119,13 +1462,157 @@ const CATALOG_DATA = {
         newsletterTitle: "Issue Alerts",
         newsletterDesc: "Receive updates on new comic drops, artwork plates, and events.",
         newsletterBtn: "Subscribe",
+        homeIssue1Title: "Issue 01: The Unknown Appointment",
+        homeIssue2Title: "Issue 02: Along the River & Tide",
+        homeIssue3Title: "Issue 03: Shadow of the Scepter",
+        homeIssue4Title: "Issue 04: Beyond the First Step",
+        aboutC1Eyebrow: "01 / Authenticity",
+        aboutC2Eyebrow: "02 / Narrative & Suspense",
+        aboutC3Eyebrow: "03 / Expansion",
+        sortNewest: "Newest First",
+        sortAsc: "Issue # (Ascending)",
+        sortDesc: "Issue # (Descending)",
+        readerBadge: "Issue Reader",
+        readerClose: "Close ✕",
+        readerPrev: "Previous",
+        readerNext: "Next",
+        readerKeyHint: "Use keyboard arrows or swipe to move between scenes",
+        tabGeneral: "General Inquiries",
+        tabCollab: "Creative Collaboration",
+        tabPartner: "Publishing & Partnerships",
+        newsletterBadge: "Newsletter",
+        newsletterNote: "The newsletter is not connected yet — follow us on Instagram, Facebook, or TikTok for every new issue drop.",
+        backToTopAria: "Back to top",
+        marquee1: "COMICS+ • Egyptian Stories with a Modern Spirit",
+        marquee2: "Issue 01: The Unknown Appointment",
+        marquee3: "Am Rady",
+        marquee4: "Murad • Seal of the Nile",
+        marquee5: "Shahin • Seal of the Earth",
+        marquee6: "Adam • Seal of the Sun",
+        marquee7: "King Sekhemre",
         footerTagline: "Original Egyptian comics and worlds"
       }
     };
 
     /* Catalogue data lives inline in this file, below. */
 
+
+    const CHAR_ANCHORS = {
+      'char-01': 'am-rady',
+      'char-02': 'murad',
+      'char-03': 'shaheen',
+      'char-04': 'adam',
+      'char-05': 'sekhemre'
+    };
+
+    function getSavedLang() {
+      try {
+        const v = localStorage.getItem('comicsplus_lang');
+        return v === 'en' || v === 'ar' ? v : 'ar';
+      } catch (e) { return 'ar'; }
+    }
+
+    function saveLang(lang) {
+      try { localStorage.setItem('comicsplus_lang', lang); } catch (e) {}
+    }
+
+    function initLivelyMotion() {
+      // 1. Reading progress bar + sticky header elevation + back-to-top button
+      const nav = document.getElementById('main-navbar');
+      const bar = document.getElementById('scroll-progress');
+      const btt = document.getElementById('back-to-top');
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY || document.documentElement.scrollTop || 0;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+          if (bar) bar.style.transform = `scaleX(${ratio})`;
+          if (nav) nav.classList.toggle('is-scrolled', y > 18);
+          if (btt) btt.classList.toggle('is-shown', y > 360);
+          ticking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 2. Interactive 3D tilt + paper sheen on fine-pointer desktop devices
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (!reduceMotion && finePointer) {
+        bindTiltCards();
+      }
+
+      // 3. Stat count-up on home page
+      initStatCounters();
+    }
+
+    function bindTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        if (card.dataset.tiltBound === '1') return;
+        card.dataset.tiltBound = '1';
+        if (!card.querySelector('.tilt-sheen')) {
+          const sheen = document.createElement('div');
+          sheen.className = 'tilt-sheen';
+          sheen.setAttribute('aria-hidden', 'true');
+          card.appendChild(sheen);
+        }
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          const rotY = (x - 0.5) * 7.5;
+          const rotX = (0.5 - y) * 7.5;
+          card.classList.add('is-tilting');
+          card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
+        });
+      });
+    }
+
+    function initStatCounters() {
+      const ids = ['stat-universes', 'stat-characters', 'stat-issues'];
+      const els = ids.map(id => document.getElementById(id)).filter(Boolean);
+      if (!els.length) return;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.dataset.counted === '1') return;
+          el.dataset.counted = '1';
+          const target = parseInt(el.textContent, 10) || 0;
+          const start = performance.now();
+          const duration = 700;
+          const step = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(eased * target);
+            el.textContent = String(val).padStart(2, '0');
+            if (p < 1) requestAnimationFrame(step);
+          };
+          el.textContent = '00';
+          requestAnimationFrame(step);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      els.forEach(el => io.observe(el));
+    }
+
+    function scrollToTopSmooth() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     let catalogData = CATALOG_DATA;
+    let currentDetailsIssueId = null;
     let currentLang = 'ar';
     let selectedUniverseId = catalogData.universes[0]?.id || 'univ-01';
     let selectedProductCategory = 'ALL';
@@ -1148,25 +1635,15 @@ const CATALOG_DATA = {
         : (obj[base + 'En'] || obj[base + 'Ar'] || '');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      refreshAllViews();
-      initScrollObserver();
-    });
+    const PAGE_TITLES = { ar: "الإصدارات والأعداد | كوميكس+", en: "Issues & Catalog | COMICS+" };
 
-    function initScrollObserver() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) entry.target.classList.add('is-visible');
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
-    }
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    function applyLanguageState(lang, announce) {
+      currentLang = lang;
+      saveLang(lang);
       const html = document.documentElement;
       html.setAttribute('lang', currentLang);
       html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+      document.title = PAGE_TITLES[currentLang] || document.title;
       const langLabel = document.getElementById('lang-toggle-label');
       if (langLabel) langLabel.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
 
@@ -1181,14 +1658,68 @@ const CATALOG_DATA = {
       });
 
       refreshAllViews();
-      showToast(currentLang === 'ar' ? 'تم التبديل إلى العربية' : 'Switched to English');
+      if (currentDetailsIssueId && document.getElementById('issue-details-view') && !document.getElementById('issue-details-view').classList.contains('hidden')) {
+        openIssueDetails(currentDetailsIssueId, true);
+      }
+      if (currentReaderIssue && document.getElementById('reader-modal') && !document.getElementById('reader-modal').classList.contains('hidden')) {
+        document.getElementById('reader-title').textContent = tField(currentReaderIssue, 'title');
+        renderReaderPage(0);
+      }
+      if (announce) {
+        showToast(currentLang === 'ar' ? 'تم التبديل إلى العربية' : 'Switched to English');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = getSavedLang();
+      applyLanguageState(saved, false);
+      initScrollObserver();
+      initLivelyMotion();
+
+      // Deep-link handling on issues.html (?universe=... or ?issue=...)
+      const params = new URLSearchParams(window.location.search);
+      const uParam = params.get('universe');
+      const iParam = params.get('issue');
+      const uSelect = document.getElementById('comic-filter-universe');
+      if (uParam && uSelect && catalogData.universes.some(u => u.id === uParam)) {
+        uSelect.value = uParam;
+        renderComics();
+      }
+      if (iParam && document.getElementById('issue-details-view') && catalogData.comics.some(i => i.id === iParam)) {
+        openIssueDetails(iParam, true);
+      }
+    });
+
+    function initScrollObserver() {
+      const els = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    function toggleLanguage() {
+      applyLanguageState(currentLang === 'ar' ? 'en' : 'ar', true);
     }
 
     function navigateToSection(sectionId) {
+      currentDetailsIssueId = null;
       const details = document.getElementById('issue-details-view');
       const main = document.getElementById('main-experience');
       if (details) details.classList.add('hidden');
       if (main) main.classList.remove('hidden');
+      if (window.location.search && window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', window.location.pathname);
+      }
 
       const target = document.getElementById(sectionId);
       if (target) {
@@ -1248,7 +1779,7 @@ const CATALOG_DATA = {
       const leadHero = catalogData.characters.find(c => c.id === active.leadHeroId);
 
       stage.innerHTML = `
-        <div class="editorial-card bg-paperCard grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        <div class="editorial-card bg-paperCard grid grid-cols-1 lg:grid-cols-12 overflow-hidden view-enter">
           <div class="lg:col-span-5 bg-paperShade aspect-[4/3] lg:aspect-auto overflow-hidden">
             <img src="${active.image || 'logo.png'}" alt="${tField(active, 'title')}" width="1024" height="768" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
           </div>
@@ -1262,8 +1793,8 @@ const CATALOG_DATA = {
               ${leadHero ? `
                 <div class="mt-5 pt-4 border-t border-ink/10 flex items-center gap-2 text-xs">
                   <span class="text-ink/70">${currentLang === 'ar' ? 'شخصية مرتبطة بالعالم:' : 'Featured Character:'}</span>
-                  <a href="characters.html" class="text-brandBurgundy font-bold hover:underline">
-                    ${tField(leadHero, 'name')} ←
+                  <a href="characters.html#${CHAR_ANCHORS[leadHero.id] || ''}" class="text-brandBurgundy font-bold hover:underline inline-flex items-center gap-1">
+                    <span>${tField(leadHero, 'name')}</span> <span class="dir-arrow" aria-hidden="true">←</span>
                   </a>
                 </div>
               ` : ''}
@@ -1310,7 +1841,12 @@ const CATALOG_DATA = {
         window.location.href = 'characters.html';
         return;
       }
-      document.getElementById('comic-filter-universe').value = univId;
+      const uSel = document.getElementById('comic-filter-universe');
+      if (!uSel) {
+        window.location.href = `issues.html?universe=${encodeURIComponent(univId)}`;
+        return;
+      }
+      uSel.value = univId;
       renderComics();
       navigateToSection('comics');
     }
@@ -1463,14 +1999,14 @@ const CATALOG_DATA = {
       if (sortVal === 'ISSUE_DESC') list.sort((a, b) => b.issueNumber - a.issueNumber);
 
       if (!list.length) {
-        grid.innerHTML = `<div class="w-full editorial-card p-8 text-center text-sm text-ink/80">لا توجد أعداد مطابقة للتصفية الحالية.</div>`;
+        grid.innerHTML = `<div class="w-full editorial-card p-8 text-center text-sm text-ink/80">${currentLang === 'ar' ? 'لا توجد أعداد مطابقة للتصفية الحالية.' : 'No issues match the current filters.'}</div>`;
         updateComicArrows();
         stopComicAuto(false);
         return;
       }
 
       grid.innerHTML = list.map(iss => `
-        <article class="editorial-card panel-card flex flex-col overflow-hidden group flex-none snap-start w-[86%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+        <article class="editorial-card panel-card tilt-card flex flex-col overflow-hidden group flex-none snap-start w-[86%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
           <div class="relative aspect-[3/4] bg-paperShade overflow-hidden border-b border-ink/10">
             <img src="${iss.coverImage || 'logo.png'}" alt="${tField(iss, 'title')}" width="600" height="800" loading="lazy" decoding="async" onclick="openIssueDetails('${iss.id}')" class="w-full h-full ${iss.coverFit === 'contain' ? 'object-contain' : 'object-cover object-top'} cursor-pointer transition-transform duration-300 group-hover:scale-[1.03]" data-fallback="${iss.artImage || 'logo.png'}" onerror="coverErr(this)" />
             <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 bg-comicYellow text-ink text-xs font-extrabold">
@@ -1487,7 +2023,7 @@ const CATALOG_DATA = {
               <p class="text-xs text-ink/75 leading-relaxed line-clamp-3">${tField(iss, 'synopsis')}</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="openIssueDetails('${iss.id}')" class="flex-1 py-2 bg-paperDeep hover:bg-brandBurgundy text-ink hover:text-ink text-xs font-bold transition">
+              <button onclick="openIssueDetails('${iss.id}')" class="flex-1 py-2 bg-paperDeep hover:bg-brandBurgundy text-ink hover:text-warmCream text-xs font-bold transition">
                 ${currentLang === 'ar' ? 'التفاصيل' : 'Details'}
               </button>
               <button onclick="openReaderModal('${iss.id}')" class="px-3 py-2 bg-comicYellow text-ink text-xs font-bold hover:bg-comicYellowDeep transition">
@@ -1499,10 +2035,13 @@ const CATALOG_DATA = {
       `).join('');
 
       initComicStrip();
+      bindTiltCards();
     }
 
-    function openIssueDetails(issueId) {
-      if (!document.getElementById('issue-details-view')) { window.location.href = 'issues.html'; return; }
+    function openIssueDetails(issueId, skipHistory) {
+      if (!document.getElementById('issue-details-view')) { window.location.href = `issues.html?issue=${encodeURIComponent(issueId)}`; return; }
+      currentDetailsIssueId = issueId;
+      if (!skipHistory && window.history && window.history.replaceState) { window.history.replaceState({}, '', `?issue=${encodeURIComponent(issueId)}`); }
       const iss = catalogData.comics.find(i => i.id === issueId);
       if (!iss) return;
       const univ = catalogData.universes.find(u => u.id === iss.universeId);
@@ -1570,8 +2109,8 @@ const CATALOG_DATA = {
                 <h2 class="font-editorial-title font-bold text-lg text-brandBurgundy mb-3">${currentLang === 'ar' ? 'الشخصيات في هذا العدد' : 'Characters in Issue'}</h2>
                 <div class="flex flex-wrap gap-2">
                   ${chars.map(ch => `
-                    <a href="characters.html" class="px-3.5 py-2 editorial-card hover:border-brandBurgundy text-xs font-bold text-ink">
-                      ${tField(ch, 'name')} ←
+                    <a href="characters.html#${CHAR_ANCHORS[ch.id] || ''}" class="px-3.5 py-2 editorial-card hover:border-brandBurgundy text-xs font-bold text-ink inline-flex items-center gap-1.5">
+                      <span>${tField(ch, 'name')}</span><span class="dir-arrow" aria-hidden="true">←</span>
                     </a>
                   `).join('')}
                 </div>
@@ -1604,31 +2143,45 @@ const CATALOG_DATA = {
       if (closeBtn) closeBtn.focus({ preventScroll: true });
     }
 
-    function renderReaderPage() {
+    function renderReaderPage(direction) {
       if (!currentReaderIssue) return;
       const panels = currentReaderIssue.panels && currentReaderIssue.panels.length
         ? currentReaderIssue.panels
         : [{ captionAr: 'صفحة معاينة', captionEn: 'Preview', textAr: tField(currentReaderIssue, 'synopsis'), textEn: tField(currentReaderIssue, 'synopsis'), image: currentReaderIssue.coverImage || 'logo.png' }];
-      const p = panels[currentReaderPageIdx % panels.length];
-      document.getElementById('reader-page-indicator').textContent = `${currentReaderPageIdx + 1} / ${panels.length}`;
+      const idx = ((currentReaderPageIdx % panels.length) + panels.length) % panels.length;
+      currentReaderPageIdx = idx;
+      const p = panels[idx];
+      document.getElementById('reader-page-indicator').textContent = `${idx + 1} / ${panels.length}`;
       const canvas = document.getElementById('reader-canvas');
-      canvas.classList.remove('page-in');
+      canvas.classList.remove('page-in', 'page-in-next', 'page-in-prev');
       void canvas.offsetWidth;
-      canvas.classList.add('page-in');
+      canvas.classList.add(direction > 0 ? 'page-in-next' : direction < 0 ? 'page-in-prev' : 'page-in');
+      const dots = panels.length > 1 ? `
+        <div class="flex items-center justify-center gap-2 mt-5 pt-4 border-t border-ink/10">
+          ${panels.map((_, i) => `<button type="button" onclick="jumpReaderPage(${i})" aria-label="Scene ${i + 1}" class="h-2.5 transition-all duration-200 border border-ink/30 ${i === idx ? 'w-7 bg-brandRed border-brandRed' : 'w-2.5 bg-paperDeep hover:bg-brandBurgundy/50'}"></button>`).join('')}
+        </div>
+      ` : '';
       canvas.innerHTML = `
         <div class="text-xs font-bold text-brandBurgundy mb-3">${currentLang === 'ar' ? p.captionAr : p.captionEn}</div>
         <div class="aspect-[16/10] bg-paperShade overflow-hidden mb-4 border border-ink/10">
           <img src="${p.image || 'logo.png'}" alt="" width="1024" height="1536" loading="lazy" decoding="async" class="w-full h-full object-contain block" onerror="this.src='logo.png'" />
         </div>
         <p class="text-sm sm:text-base text-ink/90 leading-relaxed">${currentLang === 'ar' ? p.textAr : p.textEn}</p>
+        ${dots}
       `;
+    }
+
+    function jumpReaderPage(index) {
+      const dir = index >= currentReaderPageIdx ? 1 : -1;
+      currentReaderPageIdx = index;
+      renderReaderPage(dir);
     }
 
     function changeReaderPage(delta) {
       if (!currentReaderIssue) return;
       const panels = currentReaderIssue.panels && currentReaderIssue.panels.length ? currentReaderIssue.panels : [{}];
       currentReaderPageIdx = (currentReaderPageIdx + delta + panels.length) % panels.length;
-      renderReaderPage();
+      renderReaderPage(delta);
     }
 
     function closeReaderModal() {
@@ -1650,12 +2203,40 @@ const CATALOG_DATA = {
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
       const reader = document.getElementById('reader-modal');
-      if (reader && !reader.classList.contains('hidden')) closeReaderModal();
-      const modal = document.getElementById('generic-modal');
-      if (modal && !modal.classList.contains('hidden')) closeGenericModal();
+      const readerOpen = reader && !reader.classList.contains('hidden');
+      if (e.key === 'Escape') {
+        if (readerOpen) closeReaderModal();
+        const modal = document.getElementById('generic-modal');
+        if (modal && !modal.classList.contains('hidden')) closeGenericModal();
+        return;
+      }
+      if (readerOpen) {
+        const rtl = document.documentElement.getAttribute('dir') === 'rtl';
+        if (e.key === 'ArrowLeft') { e.preventDefault(); changeReaderPage(rtl ? 1 : -1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); changeReaderPage(rtl ? -1 : 1); }
+      }
     });
+
+    (function wireReaderSwipe() {
+      let sx = 0;
+      document.addEventListener('touchstart', (e) => {
+        const reader = document.getElementById('reader-modal');
+        if (reader && !reader.classList.contains('hidden') && e.touches.length === 1) {
+          sx = e.touches[0].clientX;
+        }
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        const reader = document.getElementById('reader-modal');
+        if (!reader || reader.classList.contains('hidden') || !sx) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        sx = 0;
+        if (Math.abs(dx) < 48) return;
+        const rtl = document.documentElement.getAttribute('dir') === 'rtl';
+        if (dx < 0) changeReaderPage(rtl ? -1 : 1);
+        else changeReaderPage(rtl ? 1 : -1);
+      }, { passive: true });
+    })();
 
     function renderProducts() {
       const tabs = document.getElementById('product-category-tabs');
@@ -1827,8 +2408,13 @@ const CATALOG_DATA = {
 
     function handleNewsletterSubmit(e) {
       e.preventDefault();
-      e.target.reset();
-      showToast(currentLang === 'ar' ? 'تم تسجيل اشتراكك بنجاح.' : 'Subscribed successfully.');
+      const note = document.getElementById('newsletter-form-note');
+      if (note) {
+        note.classList.remove('hidden');
+        note.textContent = I18N[currentLang].newsletterNote;
+      } else {
+        showToast(I18N[currentLang].newsletterNote);
+      }
     }
 
     let toastTimer = null;

@@ -334,10 +334,301 @@
       width:9px;height:9px;flex:none;background:#E31B23;
       clip-path:polygon(50% 0%,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0% 50%,42% 42%);
     }
+
+    /* ===== Lively Comic-Editorial Motion & Micro-Interactions ===== */
+    #main-navbar {
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    #main-navbar.is-scrolled {
+      box-shadow: 0 10px 26px rgba(43, 33, 27, 0.11);
+    }
+    #scroll-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #8B1D25 0%, #E31B23 55%, #FFD100 100%);
+      transform-origin: right center;
+      transform: scaleX(0);
+      pointer-events: none;
+      transition: transform 0.08s linear;
+      z-index: 60;
+    }
+    html[dir="ltr"] #scroll-progress {
+      transform-origin: left center;
+    }
+
+    /* Animated ink underline on desktop nav links */
+    header nav a {
+      position: relative;
+    }
+    header nav a:not([aria-current="page"])::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: #E31B23;
+      transition: width 0.22s ease, left 0.22s ease;
+    }
+    header nav a:not([aria-current="page"]):hover::after {
+      width: 100%;
+      left: 0;
+    }
+
+    /* Playful spring tilt on brand logo */
+    a.group:hover .official-logo-badge {
+      transform: scale(1.07) rotate(-4deg);
+      box-shadow: 0 4px 12px rgba(139, 29, 37, 0.22);
+    }
+    .official-logo-badge {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    /* Page entrance */
+    main {
+      animation: pageFadeIn 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Hero staggered entrance */
+    @keyframes heroPopIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    .hero-anim { animation: heroPopIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    .hero-d1 { animation-delay: 0.05s; }
+    .hero-d2 { animation-delay: 0.14s; }
+    .hero-d3 { animation-delay: 0.26s; }
+    .hero-d4 { animation-delay: 0.36s; }
+    .hero-d5 { animation-delay: 0.46s; }
+
+    /* Subtle comic star twinkle */
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.22) rotate(18deg); opacity: 0.85; }
+    }
+    .eyebrow-star {
+      animation: starTwinkle 4.2s ease-in-out infinite;
+    }
+
+    /* Directional arrow flip for EN + hover nudge */
+    .dir-arrow {
+      display: inline-block;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html[dir="ltr"] .dir-arrow {
+      transform: scaleX(-1);
+    }
+    .group:hover .dir-arrow,
+    a:hover > .dir-arrow,
+    button:hover > .dir-arrow {
+      transform: translateX(-4px);
+    }
+    html[dir="ltr"] .group:hover .dir-arrow,
+    html[dir="ltr"] a:hover > .dir-arrow,
+    html[dir="ltr"] button:hover > .dir-arrow {
+      transform: scaleX(-1) translateX(-4px);
+    }
+
+    /* Tactile button stamp press */
+    .btn-primary-red:active,
+    .btn-accent-yellow:active,
+    .btn-outline-ink:active {
+      transform: translate(4px, 4px) !important;
+      box-shadow: 0 0 0 rgba(43, 33, 27, 0.22) !important;
+    }
+
+    /* Enhanced scroll reveals with stagger support */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-on-scroll.reveal-from-right {
+      transform: translateX(26px);
+    }
+    .reveal-on-scroll.reveal-from-left {
+      transform: translateX(-26px);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Interactive 3D tilt + warm printed-paper sheen */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.28s ease, border-color 0.22s ease;
+    }
+    .tilt-card .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 241, 198, 0.32) 0%, rgba(255, 209, 0, 0.08) 32%, transparent 68%);
+      z-index: 2;
+    }
+    .tilt-card.is-tilting .tilt-sheen {
+      opacity: 1;
+    }
+
+    /* Subtle editorial comic marquee ticker */
+    .comics-marquee-wrap {
+      direction: ltr;
+      overflow: hidden;
+      background-color: #8B1D25;
+      color: #F9E9D4;
+      border-bottom: 2px solid #2B211B;
+      user-select: none;
+    }
+    .comics-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: comicsMarquee 30s linear infinite;
+    }
+    .comics-marquee-wrap:hover .comics-marquee-track {
+      animation-play-state: paused;
+    }
+    .comics-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      padding: 0.7rem 0.9rem;
+      white-space: nowrap;
+      font-family: 'Marhey', 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    html[lang="en"] .comics-marquee-group {
+      font-family: 'Sigmar One', 'Cairo', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+    .marquee-sep {
+      color: #FFD100;
+      font-size: 0.8rem;
+    }
+    @keyframes comicsMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Subtle mobile drawer open animation */
+    @keyframes drawerDrop {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: none; }
+    }
+    #mobile-nav-drawer:not(.hidden) {
+      animation: drawerDrop 0.22s ease-out both;
+    }
+
+    /* Directional reader transitions */
+    @keyframes pageSlideNext {
+      from { opacity: 0; transform: translateX(-16px) scale(0.99); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes pageSlidePrev {
+      from { opacity: 0; transform: translateX(16px) scale(0.99); }
+      to { opacity: 1; transform: none; }
+    }
+    .page-in-next { animation: pageSlideNext 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    .page-in-prev { animation: pageSlidePrev 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+    /* Seal essence breathing dot on Characters page */
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--seal-glow, rgba(227,27,35,0.45)); }
+      50% { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(227,27,35,0); }
+    }
+    .seal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: sealBreath 2.6s ease-in-out infinite;
+    }
+
+    /* Floating Back-to-Top comic stamp */
+    #back-to-top {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 65;
+      width: 2.85rem;
+      height: 2.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFD100;
+      color: #2B211B;
+      border: 1.5px solid #2B211B;
+      box-shadow: 4px 4px 0 rgba(43, 33, 27, 0.24);
+      opacity: 0;
+      transform: translateY(14px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    html[dir="ltr"] #back-to-top {
+      left: auto;
+      right: 1.25rem;
+    }
+    #back-to-top.is-shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    #back-to-top:hover {
+      background-color: #E31B23;
+      color: #FFFFFF;
+      transform: translateY(-3px);
+      box-shadow: 5px 6px 0 rgba(43, 33, 27, 0.25);
+    }
+    #back-to-top:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 rgba(43, 33, 27, 0.24);
+    }
+
+    /* Generic modal entrance */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    #generic-modal:not(.hidden) > div {
+      animation: modalPop 0.24s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .comics-marquee-track, .eyebrow-star, .seal-dot, .hero-anim, main {
+        animation: none !important;
+      }
+      .tilt-card { transform: none !important; }
+      #scroll-progress { transition: none !important; }
+    }
+
 </style>
 </head>
 <body class="bg-paper text-ink selection:bg-comicYellow selection:text-ink">
   <noscript><style>.reveal-on-scroll{opacity:1 !important;transform:none !important}</style></noscript>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[90] max-w-sm pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-warmCream text-ink border-r-4 border-brandRed px-4 py-3 shadow-xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 bg-brandRed shrink-0"></span>
+      <p id="toast-message" class="text-xs sm:text-sm font-semibold"></p>
+    </div>
+  </div>
+
 
   <header id="main-navbar" class="sticky top-0 z-50 bg-paperCard/95 backdrop-blur-md border-b border-ink/15">
     <div class="border-b border-ink/10 bg-paperDeep px-4 py-2 text-xs hidden md:block">
@@ -389,6 +680,7 @@
         <a href="contact.html" onclick="toggleMobileMenu()" class="px-3 py-2.5 bg-paperDeep hover:text-brandBurgundy" data-i18n="navContact">تواصل معنا</a>
       </div>
     </div>
+      <div id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="characters-page">
@@ -397,21 +689,21 @@
     <section id="characters-top" class="border-b border-ink/15 bg-gradient-to-b from-paperCard via-paper to-paper py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="max-w-3xl">
-          <div class="flex flex-wrap items-center gap-3 mb-5">
+          <div class="flex flex-wrap items-center gap-3 mb-5 hero-anim hero-d1">
             <span class="px-3 py-1 bg-brandBurgundy text-comicYellow text-xs font-bold border border-comicYellow/40" data-i18n="charsPageEyebrow">شخصيات كوميكس+</span>
             <span class="text-xs text-ink/75 font-medium" data-i18n="charsPageCount">خمس شخصيات • العدد الأول</span>
           </div>
-          <h1 class="font-editorial-title font-black text-4xl sm:text-6xl leading-[1.15] text-ink">
+          <h1 class="hero-anim hero-d2 font-editorial-title font-black text-4xl sm:text-6xl leading-[1.15] text-ink">
             <span class="block" data-i18n="charsPageTitle1">أبطال وحكايات</span>
             <span class="hero-tagline block text-brandBurgundy" data-i18n="charsPageTitle2">الشخصيات</span>
           </h1>
-          <p class="text-base sm:text-lg text-ink/85 max-w-2xl leading-relaxed mt-6" data-i18n="charsPageLead">
+          <p class="hero-anim hero-d3 text-base sm:text-lg text-ink/85 max-w-2xl leading-relaxed mt-6" data-i18n="charsPageLead">
             من قهوة جنب الأهرامات لمركب في الإسكندرية وسرداب تحت بيت في سوهاج، خمس شخصيات بيجمعهم ختم قديم وحكاية واحدة. دي حكاية كل واحد فيهم من أول العدد.
           </p>
-          <div class="flex flex-wrap items-center gap-3 mt-7">
-            <a href="issues.html" class="btn-primary-red px-6 py-3.5 font-editorial-title font-bold text-sm inline-flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-3 mt-7 hero-anim hero-d4">
+            <a href="issues.html?issue=issue-01" class="btn-primary-red px-6 py-3.5 font-editorial-title font-bold text-sm inline-flex items-center gap-2">
               <span data-i18n="charsCtaIssues">اقرأ العدد الأول</span>
-              <span aria-hidden="true">←</span>
+              <span class="dir-arrow" aria-hidden="true">←</span>
             </a>
             <a href="index.html" class="btn-outline-ink px-5 py-3.5 text-sm font-semibold" data-i18n="charsCtaHome">الرئيسية</a>
           </div>
@@ -422,9 +714,9 @@
     <!-- 2. CHARACTERS -->
     <section id="characters-list" class="py-14 sm:py-20 border-b border-ink/15">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-14 sm:space-y-20">
-      <article id="murad" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll">
+      <article id="murad" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll reveal-from-right">
         <div class="lg:col-span-4">
-          <div class="editorial-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
+          <div class="editorial-card panel-card tilt-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
             <div class="aspect-[3/4] bg-paperShade overflow-hidden">
               <img src="332589.png" alt="مراد" width="1024" height="1536" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
             </div>
@@ -435,14 +727,15 @@
             <span class="text-xs font-bold text-brandBurgundy tracking-[0.2em]">01</span>
             <span class="eyebrow-star" aria-hidden="true"></span>
             <span class="text-xs font-semibold text-ink/70" data-i18n="ch01Role">صياد من الإسكندرية</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-paperCard border border-ink/15 text-[11px] font-bold text-ink/80"><span class="seal-dot" style="background:#2563EB;--seal-glow:rgba(37,99,235,0.45)" aria-hidden="true"></span><span data-i18n="ch01Seal">ختم النيل</span></span>
           </div>
           <h2 class="font-editorial-title font-black text-3xl sm:text-4xl text-ink mb-3" data-i18n="ch01Name">مراد</h2>
           <p class="text-sm sm:text-base text-ink/85 leading-relaxed max-w-2xl" data-i18n="ch01Bio">صياد من الإسكندرية، بيصلّح شبكه على مركبه القديم ورفض يبيعها مهما حاولوا يقنعوه. أبوه غاب في البحر من سنين، ومراد لسه بيرد على اللي بيقولوا مات: «غاب... محدش قال إنه مات». على خشب المركب سنارة محفورة وتحتها «كل غايب وليه مرسى»، حفرها أبوه بإيده. من شبكة طلعت صندوق فيه ختم النيل، وأول ما لمسه ظهرت العلامة على إيده وبقى الماية تتحرك بأمره. عشان كده هو داخل الرحلة بدافع تاني: بيدور على أبوه.</p>
         </div>
       </article>
-      <article id="shaheen" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll">
+      <article id="shaheen" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll reveal-from-left">
         <div class="lg:col-span-4 lg:order-2">
-          <div class="editorial-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
+          <div class="editorial-card panel-card tilt-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
             <div class="aspect-[3/4] bg-paperShade overflow-hidden">
               <img src="332172.png" alt="شاهين" width="1024" height="1536" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
             </div>
@@ -453,14 +746,15 @@
             <span class="text-xs font-bold text-brandBurgundy tracking-[0.2em]">02</span>
             <span class="eyebrow-star" aria-hidden="true"></span>
             <span class="text-xs font-semibold text-ink/70" data-i18n="ch02Role">عمدة قرية في سوهاج</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-paperCard border border-ink/15 text-[11px] font-bold text-ink/80"><span class="seal-dot" style="background:#B45309;--seal-glow:rgba(180,83,9,0.45)" aria-hidden="true"></span><span data-i18n="ch02Seal">ختم الأرض</span></span>
           </div>
           <h2 class="font-editorial-title font-black text-3xl sm:text-4xl text-ink mb-3" data-i18n="ch02Name">شاهين</h2>
           <p class="text-sm sm:text-base text-ink/85 leading-relaxed max-w-2xl" data-i18n="ch02Bio">عمدة قرية في سوهاج، بيحكم بالكلمة والعصا، وبياخد قراره على طول من غير ما يستشير. لما حيطة بيت في القرية مالت، دفع تكاليف ترميمها من جيبه وقال لأهلها ما يباتوش تحتها، بس طريقته في القرار بانت فيها رغبة إن كل حاجة تمشي على كيفه. أبوه الراحل ساب له صندوق ومفتاح معدني، ومن المفتاح وصل لباب أرضي مخفي وسرداب تحت البيت، وفيه لقى ختم الأرض. الأرض بقت تتحرك تحت إيده، بس غضبه هو اللي بيخليها تنقلب عليه، وهو مشغول بأهل قريته اللي سايبهم وراه.</p>
         </div>
       </article>
-      <article id="adam" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll">
+      <article id="adam" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll reveal-from-right">
         <div class="lg:col-span-4">
-          <div class="editorial-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
+          <div class="editorial-card panel-card tilt-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
             <div class="aspect-[3/4] bg-paperShade overflow-hidden">
               <img src="332591.png" alt="آدم" width="1024" height="1536" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
             </div>
@@ -471,14 +765,15 @@
             <span class="text-xs font-bold text-brandBurgundy tracking-[0.2em]">03</span>
             <span class="eyebrow-star" aria-hidden="true"></span>
             <span class="text-xs font-semibold text-ink/70" data-i18n="ch03Role">بيدور في البيوت القديمة</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-paperCard border border-ink/15 text-[11px] font-bold text-ink/80"><span class="seal-dot" style="background:#D97706;--seal-glow:rgba(217,119,6,0.45)" aria-hidden="true"></span><span data-i18n="ch03Seal">ختم الشمس</span></span>
           </div>
           <h2 class="font-editorial-title font-black text-3xl sm:text-4xl text-ink mb-3" data-i18n="ch03Name">آدم</h2>
           <p class="text-sm sm:text-base text-ink/85 leading-relaxed max-w-2xl" data-i18n="ch03Bio">من القاهرة، بيدور في البيوت المهجورة على حاجة تستاهل، وبيقول في التليفون: «لو لقيت حاجة تستاهل هكلمك». في بيت قديم لقي صندوق مخبي في الحيطة، وفيه ختم الشمس، ومن يومها بقى يشوف حاجات غيره ميشوفهاش: الغرفة بترجع لحياتها القديمة، وناس من زمن تاني بيمشوا حواليه وما بيحسوش بيه. رؤياه متقطعة ومش دايمًا بتقول الحقيقة كاملة، وهو خايف يفقد ذكرياته وهويته، ومع كده هو اللي وقف بين مراد وشاهين في أول خلاف جدّي بينهم.</p>
         </div>
       </article>
-      <article id="am-rady" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll">
+      <article id="am-rady" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll reveal-from-left">
         <div class="lg:col-span-4 lg:order-2">
-          <div class="editorial-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
+          <div class="editorial-card panel-card tilt-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
             <div class="aspect-[3/4] bg-paperShade overflow-hidden">
               <img src="332592.png" alt="عم راضي" width="1024" height="1536" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
             </div>
@@ -489,14 +784,15 @@
             <span class="text-xs font-bold text-brandBurgundy tracking-[0.2em]">04</span>
             <span class="eyebrow-star" aria-hidden="true"></span>
             <span class="text-xs font-semibold text-ink/70" data-i18n="ch04Role">صاحب القهوة</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-paperCard border border-ink/15 text-[11px] font-bold text-ink/80"><span class="seal-dot" style="background:#8B1D25;--seal-glow:rgba(139,29,37,0.45)" aria-hidden="true"></span><span data-i18n="ch04Seal">قهوة الجيزة</span></span>
           </div>
           <h2 class="font-editorial-title font-black text-3xl sm:text-4xl text-ink mb-3" data-i18n="ch04Name">عم راضي</h2>
           <p class="text-sm sm:text-base text-ink/85 leading-relaxed max-w-2xl" data-i18n="ch04Bio">صاحب القهوة الشعبية جنب الأهرامات في الجيزة، الراجل اللي بيقفل بابه الصغير بمفتاحه ويرحب باللي قاعدين لوحدهم. في ليلة ١٥ ديسمبر جمع مراد وشاهين وآدم على ترابيزة واحدة، وقالهم: «أعرف أكتر مما تتخيلوا»، وطلب منهم يوروه العلامات اللي على إيديهم. هو اللي فسّر لهم الأختام التلاتة، ورسم على ورقة قديمة باب المقبرة بتلات تجاويف، وقالهم إن الباب مش هيتفتح إلا لما الأختام تجتمع وكل واحد فيهم يفعل ختمه بنفسه. من أول لحظة وهو ماسك الخيوط بهدوء، وبيعرف عن الحكاية أكتر مما بيقوله.</p>
         </div>
       </article>
-      <article id="sekhemre" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll">
+      <article id="sekhemre" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center reveal-on-scroll reveal-from-right">
         <div class="lg:col-span-4">
-          <div class="editorial-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
+          <div class="editorial-card panel-card tilt-card p-2.5 sm:p-3 w-48 sm:w-56 lg:w-full mx-auto lg:mx-0">
             <div class="aspect-[3/4] bg-paperShade overflow-hidden">
               <img src="332593.png" alt="الملك سخم رع" width="1024" height="1536" loading="lazy" decoding="async" class="w-full h-full object-cover object-top block" onerror="this.src='logo.png'" />
             </div>
@@ -507,6 +803,7 @@
             <span class="text-xs font-bold text-brandBurgundy tracking-[0.2em]">05</span>
             <span class="eyebrow-star" aria-hidden="true"></span>
             <span class="text-xs font-semibold text-ink/70" data-i18n="ch05Role">ملك المملكة القديمة</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-paperCard border border-ink/15 text-[11px] font-bold text-ink/80"><span class="seal-dot" style="background:#C89B3C;--seal-glow:rgba(200,155,60,0.45)" aria-hidden="true"></span><span data-i18n="ch05Seal">المملكة القديمة</span></span>
           </div>
           <h2 class="font-editorial-title font-black text-3xl sm:text-4xl text-ink mb-3" data-i18n="ch05Name">الملك سخم رع</h2>
           <p class="text-sm sm:text-base text-ink/85 leading-relaxed max-w-2xl" data-i18n="ch05Bio">ملك المملكة القديمة اللي بانت في رؤى آدم، واقف في صرح مفتوح من فوق، والنهر والصحراء وراه. ائتمن تلاتة من رجاله على الأختام التلاتة وسلّم كل واحد ختمه بإيده، وقالهم: «أستودعكم ما يحفظ توازن المملكة... فلا تخونوا الأمانة». خبى سر فك اللعنة في مقبرة محدش قدر يوصلها، وبابها محتاج الأختام التلاتة مع بعض. ظهوره في الحكاية مش ذكرى بعيدة، ده أصل كل اللي بيحصل لحاملي الأختام النهاردة.</p>
@@ -518,7 +815,7 @@
     <!-- 3. END CAP -->
     <section class="py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="editorial-card p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="editorial-card panel-card p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 reveal-on-scroll">
           <div>
             <h2 class="font-editorial-title font-black text-2xl sm:text-3xl text-ink" data-i18n="charsEndTitle">الحكاية كاملة في العدد الأول</h2>
             <p class="text-sm text-ink/80 mt-2 max-w-xl" data-i18n="charsEndText">
@@ -561,6 +858,11 @@
       </div>
     </div>
   </footer>
+
+  <button type="button" id="back-to-top" onclick="scrollToTopSmooth()" aria-label="العودة للأعلى" data-i18n-aria="backToTopAria">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
 
   <script>
     const I18N = {
@@ -607,6 +909,12 @@
             "ch04Bio": "صاحب القهوة الشعبية جنب الأهرامات في الجيزة، الراجل اللي بيقفل بابه الصغير بمفتاحه ويرحب باللي قاعدين لوحدهم. في ليلة ١٥ ديسمبر جمع مراد وشاهين وآدم على ترابيزة واحدة، وقالهم: «أعرف أكتر مما تتخيلوا»، وطلب منهم يوروه العلامات اللي على إيديهم. هو اللي فسّر لهم الأختام التلاتة، ورسم على ورقة قديمة باب المقبرة بتلات تجاويف، وقالهم إن الباب مش هيتفتح إلا لما الأختام تجتمع وكل واحد فيهم يفعل ختمه بنفسه. من أول لحظة وهو ماسك الخيوط بهدوء، وبيعرف عن الحكاية أكتر مما بيقوله.",
             "ch05Name": "الملك سخم رع",
             "ch05Role": "ملك المملكة القديمة",
+            "backToTopAria": "العودة إلى الأعلى",
+            "ch01Seal": "ختم النيل",
+            "ch02Seal": "ختم الأرض",
+            "ch03Seal": "ختم الشمس",
+            "ch04Seal": "قهوة الجيزة",
+            "ch05Seal": "المملكة القديمة",
             "ch05Bio": "ملك المملكة القديمة اللي بانت في رؤى آدم، واقف في صرح مفتوح من فوق، والنهر والصحراء وراه. ائتمن تلاتة من رجاله على الأختام التلاتة وسلّم كل واحد ختمه بإيده، وقالهم: «أستودعكم ما يحفظ توازن المملكة... فلا تخونوا الأمانة». خبى سر فك اللعنة في مقبرة محدش قدر يوصلها، وبابها محتاج الأختام التلاتة مع بعض. ظهوره في الحكاية مش ذكرى بعيدة، ده أصل كل اللي بيحصل لحاملي الأختام النهاردة."
       },
       "en": {
@@ -652,11 +960,144 @@
             "ch04Bio": "He runs the neighbourhood cafe by the pyramids in Giza, the man who locks his small back door with his own key and welcomes the ones sitting alone. On the night of 15 December he brought Murad, Shahin and Adam to one table, told them \"I know more than you imagine\", and asked to see the marks on their hands. He is the one who explained the three seals, drew the tomb door with its three recesses on an old sheet of paper, and told them it opens only when the seals come together and each man uses his own. From the first moment he holds the threads calmly, and he knows more about the story than he says.",
             "ch05Name": "King Sekhemre",
             "ch05Role": "King of the old kingdom",
+            "backToTopAria": "Back to top",
+            "ch01Seal": "Seal of the Nile",
+            "ch02Seal": "Seal of the Earth",
+            "ch03Seal": "Seal of the Sun",
+            "ch04Seal": "Giza Cafe",
+            "ch05Seal": "The Old Kingdom",
             "ch05Bio": "The king of the old kingdom who appears in Adam's visions, standing in a court open to the sky with the river and the desert behind him. He entrusted three of his men with the three seals, handed each man his own, and said: \"I leave with you what keeps the kingdom in balance, so do not betray the trust.\" He hid the way to break the curse in a tomb no one has reached, behind a door that needs all three seals together. He is not a distant memory in this story: he is where everything happening to the seal bearers today begins."
       }
 };
 
+
+    const CHAR_ANCHORS = {
+      'char-01': 'am-rady',
+      'char-02': 'murad',
+      'char-03': 'shaheen',
+      'char-04': 'adam',
+      'char-05': 'sekhemre'
+    };
+
+    function getSavedLang() {
+      try {
+        const v = localStorage.getItem('comicsplus_lang');
+        return v === 'en' || v === 'ar' ? v : 'ar';
+      } catch (e) { return 'ar'; }
+    }
+
+    function saveLang(lang) {
+      try { localStorage.setItem('comicsplus_lang', lang); } catch (e) {}
+    }
+
+    function initLivelyMotion() {
+      // 1. Reading progress bar + sticky header elevation + back-to-top button
+      const nav = document.getElementById('main-navbar');
+      const bar = document.getElementById('scroll-progress');
+      const btt = document.getElementById('back-to-top');
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY || document.documentElement.scrollTop || 0;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+          if (bar) bar.style.transform = `scaleX(${ratio})`;
+          if (nav) nav.classList.toggle('is-scrolled', y > 18);
+          if (btt) btt.classList.toggle('is-shown', y > 360);
+          ticking = false;
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // 2. Interactive 3D tilt + paper sheen on fine-pointer desktop devices
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (!reduceMotion && finePointer) {
+        bindTiltCards();
+      }
+
+      // 3. Stat count-up on home page
+      initStatCounters();
+    }
+
+    function bindTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        if (card.dataset.tiltBound === '1') return;
+        card.dataset.tiltBound = '1';
+        if (!card.querySelector('.tilt-sheen')) {
+          const sheen = document.createElement('div');
+          sheen.className = 'tilt-sheen';
+          sheen.setAttribute('aria-hidden', 'true');
+          card.appendChild(sheen);
+        }
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          const rotY = (x - 0.5) * 7.5;
+          const rotX = (0.5 - y) * 7.5;
+          card.classList.add('is-tilting');
+          card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
+        });
+      });
+    }
+
+    function initStatCounters() {
+      const ids = ['stat-universes', 'stat-characters', 'stat-issues'];
+      const els = ids.map(id => document.getElementById(id)).filter(Boolean);
+      if (!els.length) return;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.dataset.counted === '1') return;
+          el.dataset.counted = '1';
+          const target = parseInt(el.textContent, 10) || 0;
+          const start = performance.now();
+          const duration = 700;
+          const step = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(eased * target);
+            el.textContent = String(val).padStart(2, '0');
+            if (p < 1) requestAnimationFrame(step);
+          };
+          el.textContent = '00';
+          requestAnimationFrame(step);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      els.forEach(el => io.observe(el));
+    }
+
+    function scrollToTopSmooth() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const PAGE_TITLES = { ar: "الشخصيات | كوميكس+", en: "Characters | COMICS+" };
     let currentLang = 'ar';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-message');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('opacity-0', 'translate-y-3'), 3000);
+    }
 
     function toggleMobileMenu() {
       const drawer = document.getElementById('mobile-nav-drawer');
@@ -669,12 +1110,15 @@
       closeIcon.classList.toggle('hidden', !isHidden);
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    function applyLanguageState(lang, announce) {
+      currentLang = lang;
+      saveLang(lang);
       const html = document.documentElement;
       html.setAttribute('lang', currentLang);
       html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
-      document.getElementById('lang-toggle-label').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+      document.title = PAGE_TITLES[currentLang] || document.title;
+      const lbl = document.getElementById('lang-toggle-label');
+      if (lbl) lbl.textContent = currentLang === 'ar' ? 'EN' : 'عربي';
       const dict = I18N[currentLang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -684,6 +1128,13 @@
         const key = el.getAttribute('data-i18n-aria');
         if (dict[key]) el.setAttribute('aria-label', dict[key]);
       });
+      if (announce) {
+        showToast(currentLang === 'ar' ? 'تم التبديل إلى العربية' : 'Switched to English');
+      }
+    }
+
+    function toggleLanguage() {
+      applyLanguageState(currentLang === 'ar' ? 'en' : 'ar', true);
     }
 
     function initReveal() {
@@ -703,7 +1154,11 @@
       els.forEach(el => observer.observe(el));
     }
 
-    window.addEventListener('DOMContentLoaded', initReveal);
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguageState(getSavedLang(), false);
+      initReveal();
+      initLivelyMotion();
+    });
   </script>
 </body>
 </html>
